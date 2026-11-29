@@ -225,5 +225,18 @@ function fdShowForm(idx){let old=document.getElementById('fdEditBox');if(old)old
 render();renderFD();renderMonthly();renderNCD();renderShare();renderPrem();renderFamily();renderFiles();
 setInterval(()=>{if(SHEET_URL)loadFromCloud();},30000);
 </script>
+  <script>
+function showTab2(n){
+  document.querySelectorAll('.tab').forEach(t=>t.style.display='none');
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  var el=document.getElementById('tab-'+n);
+  if(el) el.style.display='block';
+  var btns=document.querySelectorAll('.tbtn');
+  if(btns[n]) btns[n].classList.add('active');
+}
+document.querySelectorAll('.tbtn').forEach((b,i)=>{
+  b.onclick=function(){ showTab2(i); };
+});
+</script>
 </body>
 </html>
