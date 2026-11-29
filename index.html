@@ -226,17 +226,20 @@ render();renderFD();renderMonthly();renderNCD();renderShare();renderPrem();rende
 setInterval(()=>{if(SHEET_URL)loadFromCloud();},30000);
 </script>
   <script>
-function showTab2(n){
-  document.querySelectorAll('.tab').forEach(t=>t.style.display='none');
-  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
-  var el=document.getElementById('tab-'+n);
-  if(el) el.style.display='block';
-  var btns=document.querySelectorAll('.tbtn');
-  if(btns[n]) btns[n].classList.add('active');
+function show(n){
+  var all=['Total','MF','FD','NCD','Share','Prem','Monthly','Analysis','Family','Files'];
+  all.forEach(function(x){
+    var p=document.getElementById('p'+x);
+    if(p) p.style.display='none';
+    var t=document.getElementById('t'+x);
+    if(t) t.classList.remove('active');
+  });
+  var pp=document.getElementById('p'+n);
+  if(pp) pp.style.display='block';
+  var tt=document.getElementById('t'+n);
+  if(tt) tt.classList.add('active');
+  window.scrollTo(0,0);
 }
-document.querySelectorAll('.tbtn').forEach((b,i)=>{
-  b.onclick=function(){ showTab2(i); };
-});
 </script>
 </body>
 </html>
