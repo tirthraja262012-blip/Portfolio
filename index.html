@@ -238,6 +238,21 @@ function show(n){
   if(pp) pp.style.display='block';
   var tt=document.getElementById('t'+n);
   if(tt) tt.classList.add('active');
+  try{
+    if(typeof renderAll==='function') renderAll();
+    if(typeof renderMF==='function') renderMF();
+    if(typeof renderFD==='function') renderFD();
+    if(typeof renderNCD==='function') renderNCD();
+    if(typeof renderShare==='function') renderShare();
+    if(typeof renderPrem==='function') renderPrem();
+    if(typeof renderPremium==='function') renderPremium();
+    if(typeof renderMonthly==='function') renderMonthly();
+    if(typeof renderAnalysis==='function') renderAnalysis();
+    if(typeof renderFamily==='function') renderFamily();
+    if(typeof renderChart==='function') renderChart();
+    if(typeof updateTotal==='function') updateTotal();
+    if(typeof updateUI==='function') updateUI();
+  }catch(e){}
   window.scrollTo(0,0);
 }
 </script>
