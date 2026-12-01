@@ -568,8 +568,8 @@ function renderFD(){
   if((f.note||'').includes('MATURITY')) return;
 
   let note=f.note||'';
-  let isMonthly=note.includes('Monthly');
-  let isQuarterly=note.includes('Quarterly');
+let isMonthly=note.toLowerCase().includes('monthly');
+let isQuarterly=note.toLowerCase().includes('quarterly');
   let isMaturityOnly=note.includes('Maturity');
   if(isMaturityOnly) return;
 
