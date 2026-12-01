@@ -567,9 +567,21 @@ function renderFD(){
   let cEl=document.getElementById('fdCount'); if(cEl) cEl.textContent=FD.length;
   let tEl=document.getElementById('fdTotalInvested'); if(tEl) tEl.textContent=tot.toLocaleString('en-IN');
   let mEl=document.getElementById('fdTotalMaturity'); if(mEl) mEl.textContent=matTot.toLocaleString('en-IN');
-  let html='<button id="fdAddBtn" onclick="fdShowForm(null)" style="width:100%;background:#1565C0;color:white;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;margin:10px 0">+ ADD NEW FD</button>';
+  let today=new Date(); let tDay=today.getDate();
+  let remHtml='';
   FD.forEach((f,i)=>{
-    html+='<div class="item" data-fd-idx="'+i+'"><b>'+(i+1)+'. '+f.name+'</b><br>Name: '+(f.owner||'Rajendra')+'<br>Investment Date: '+(f.invDate||'-')+'<br>Amount: Rs '+Number(f.amt).toLocaleString('en-IN')+'<br>Rate: '+(f.rate||'-')+'%<br>Maturity Date: '+f.mat+'<br>Maturity Amount: Rs '+Number(f.matAmt||f.amt).toLocaleString('en-IN')+'<br><b style="color:#1B5E20">'+(f.note||'')+'</b><br><button class="btnEdit" onclick="fdShowForm('+i+')">EDIT - ALL</button><button class="btnDel" onclick="fdDelete('+i+')">DELETE</button></div>';
+    let d=Number(f.intDate||5);
+    let diff=d-tDay;
+    let isSoon=(diff>=0 && diff<=7) || (diff<0 && diff>=-2);
+    if(isSoon && !(f.note||'').includes('MATURITY')){
+      let intr=Number(f.matAmt||f.amt)-Number(f.amt||0);
+      let amtTxt=(f.note||'').includes('Monthly') ? Math.round(intr/12) : Math.round(intr/4);
+      remHtml+='<div style="background:#FFF3CD;border:1px solid #FFC107;border-radius:12px;padding:10px;margin-bottom:8px">⏰ <b>'+f.name+'</b> - વ્યાજ <b>'+d+' તારીખે</b> આવશે - Rs '+amtTxt.toLocaleString('en-IN')+'</div>';
+    }
+  });
+  let html=remHtml+'<button id="fdAddBtn" onclick="fdShowForm(null)" style="width:100%;background:#1565C0;color:white;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;margin:10px 0">+ ADD NEW FD</button>';
+  FD.forEach((f,i)=>{
+    html+='<div class="item" data-fd-idx="'+i+'"><b>'+(i+1)+'. '+f.name+'</b><br>Name: '+(f.owner||'Rajendra')+'<br>Investment Date: '+(f.invDate||'-')+'<br>Amount: Rs '+Number(f.amt).toLocaleString('en-IN')+'<br>Rate: '+(f.rate||'-')+'%<br>Int Date: '+(f.intDate||5)+' તારીખે<br>Maturity Date: '+f.mat+'<br>Maturity Amount: Rs '+Number(f.matAmt||f.amt).toLocaleString('en-IN')+'<br><b style="color:#1B5E20">'+(f.note||'')+'</b><br><button class="btnEdit" onclick="fdShowForm('+i+')">EDIT - ALL</button><button class="btnDel" onclick="fdDelete('+i+')">DELETE</button></div>';
   });
   box.innerHTML=html;
 }
