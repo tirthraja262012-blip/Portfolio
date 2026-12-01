@@ -583,8 +583,8 @@ function renderFD(){
     let curY=today.getFullYear();
     let totalMonths=(curY-invY)*12 + (curM-invM);
     if(totalMonths % 3 !== 0) show=false;
-  }
-
+ if(totalMonths <= 0) show=false; 
+  }   
   if(show){
     let intr=Number(f.matAmt||f.amt)-Number(f.amt||0);
     let amtTxt=isMonthly ? Math.round(intr/12) : Math.round(intr/4);
