@@ -114,19 +114,10 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 </div>
 <div id="pFD" style="display:none">
 <div class="card"><h2>FD - <span id="fdCount">11</span> FDs</h2><p><b>Total Invested:</b> Rs <span id="fdTotalInvested">0</span><br><b>Total Maturity:</b> Rs <span id="fdTotalMaturity">0</span></p>
-<button class="btnAdd" onclick="showFdForm()">+ ADD NEW FD</button>
+<button class="btnAdd" onclick="fdShowForm(null)">+ ADD NEW FD</button>
 <br><br>
 <label>કોનાના નામની? - Filter</label>
 <select id="fdFilterOwner" onchange="renderFD()" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option value="">ALL - બધા</option></select>
-</div>
-<div id="fdForm" class="formBox">
-<h3 id="fdFormTitle">ADD NEW FD</h3>
-<label>કોનાના નામની?</label><select id="fdOwner"></select>
-<label>FD નું નામ - e.g. Unity FD</label><input id="fdName" placeholder="e.g. Unity FD">
-<label>Amount</label><input id="fdAmt" type="number">
-<label>Maturity Date</label><input id="fdMat" type="date">
-<button class="btnSave" onclick="saveFdForm()">SAVE FD</button>
-<button class="btnCancel" onclick="document.getElementById('fdForm').style.display='none'">CANCEL</button>
 </div>
 <div id="fdListBox"></div>
 </div>
