@@ -114,7 +114,7 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 <div class="card"><h3>➕ SIP ADD FORM</h3>
 
 <label>Select Scheme - કયા ફંડમાં SIP?</
-<input id="sipScheme" list="sipSchemeList" placeholder="Scheme lakho - e.g. nippon" oninput="loadSipSchemes(this.value)" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+<input type="text" id="sipScheme" list="sipSchemeList" placeholder="Scheme lakho - e.g. nippon" autocomplete="off" oninput="loadSipSchemes(this.value)" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;background:#fff;position:relative;z-index:10;pointer-events:auto;">
 <datalist id="sipSchemeList"></datalist>
 <label>SIP Type</label>
 <select id="sipType" style="width:100%;padding:12px;border-radius:8px">
