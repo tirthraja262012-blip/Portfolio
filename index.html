@@ -635,5 +635,34 @@ try{ let s=localStorage.getItem('RAJA_CLOUD'); if(s){ let d=JSON.parse(s); if(d.
 render(); renderFD(); renderMonthly(); renderNCD(); renderShare(); renderPrem(); renderFamily(); renderFiles(); renderSIPs(); if(typeof checkSipReminder==='function') checkSipReminder();
 setInterval(()=>{ if(SHEET_URL && !document.hidden) loadFromCloud(); }, 300000);
 </script>
+  <!-- FD EXPORT - નવું, જૂનાને અડ્યું નથી -->
+<button onclick="exportFDOnly()" style="background:#0a7a42;color:#fff;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;margin:10px 0">EXPORT ONLY FD - 8 COLUMN</button>
+<script>
+function exportFDOnly(){
+  var headers = ["Bank","નામ","Investment Date","Amount","Rate","Type","Interest Date","Maturity Amount"];
+  var csv = headers.join(",") + "\n";
+  // FD વાળો Data સીધો App માંથી લેશે, ટેબલ માંથી નહીં - એટલે MF ભેગું નહીં થાય
+  if(typeof FD !== "undefined" && FD.length > 0){
+    FD.forEach(function(f){
+      var row = [
+        f.bank || f.Bank || "",
+        f.name || f.holder || "",
+        f.date || f.invDate || "",
+        f.amount || f.Amount || "",
+        f.rate || f.Rate || "",
+        f.type || f.Type || "",
+        f.interestDate || f.intDate || "",
+        f.maturity || f.maturityAmount || ""
+      ];
+      csv += row.join(",") + "\n";
+    });
+  }
+  var blob = new Blob(["\ufeff"+csv], {type:"text/csv"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Raja_Parivar_FD.csv";
+  a.click();
+}
+</script>
 </body>
 </html>
