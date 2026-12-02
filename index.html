@@ -110,6 +110,22 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 <button class="btnFilter" id="fLoss" onclick="setFilter('Loss')">LOSS</button>
 </div>
 <input class="searchBox" id="mfSearch" placeholder="Search Fund Name - e.g. Motilal, Nippon, Quant..." oninput="render()">
+</div><!-- POINT 1 - SIP ADD FORM -->
+<div class="card">
+<h3>SIP ADD</h3>
+<label>SIP Type</label>
+<select id="sipType" style="width:100%;padding:12px;border-radius:8px">
+<option value="Weekly">Weekly</option>
+<option value="Monthly">Monthly</option>
+<option value="Quarterly">Quarterly</option>
+</select>
+<label style="margin-top:10px;display:block">Amount</label>
+<input id="sipAmount" type="number" placeholder="Amount" style="width:100%;padding:12px;border-radius:8px">
+<label style="margin-top:10px;display:block">Kayi Tarikhe Kapay</label>
+<input id="sipDate" type="number" placeholder="e.g. 5" style="width:100%;padding:12px;border-radius:8px">
+<label style="margin-top:10px;display:block">Kyarthi Chalu</label>
+<input id="sipStart" type="date" style="width:100%;padding:12px;border-radius:8px">
+<button onclick="addSIP()" style="width:100%;padding:12px;margin-top:12px;background:#6B0F1A;color:white;border-radius:8px">ADD SIP</button>
 </div><div id="mfList"></div>
 </div>
 <div id="pFD" style="display:none">
