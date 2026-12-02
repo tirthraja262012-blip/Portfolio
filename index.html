@@ -111,21 +111,29 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 </div>
 <input class="searchBox" id="mfSearch" placeholder="Search Fund Name - e.g. Motilal, Nippon, Quant..." oninput="render()">
 </div><!-- POINT 1 - SIP ADD FORM -->
-<div class="card">
-<h3>SIP ADD</h3>
+<div class="card"><h3>➕ SIP ADD FORM</h3>
+
+<label>Select Scheme - કયા ફંડમાં SIP?</label>
+<select id="sipScheme" style="width:100%;padding:12px;border-radius:8px"></select>
+
 <label>SIP Type</label>
 <select id="sipType" style="width:100%;padding:12px;border-radius:8px">
-<option value="Weekly">Weekly</option>
 <option value="Monthly">Monthly</option>
+<option value="Weekly">Weekly</option>
 <option value="Quarterly">Quarterly</option>
 </select>
-<label style="margin-top:10px;display:block">Amount</label>
+
+<label>SIP Amount</label>
 <input id="sipAmount" type="number" placeholder="Amount" style="width:100%;padding:12px;border-radius:8px">
-<label style="margin-top:10px;display:block">Deduction Date</label>
-<input id="sipDate" type="number" placeholder="e.g. 5" style="width:100%;padding:12px;border-radius:8px">
-<label style="margin-top:10px;display:block">Starting Date</label>
+
+<label>Deduction Date</label>
+<input id="sipDate" type="number" min="1" max="31" placeholder="1 to 31 only" style="width:100%;padding:12px;border-radius:8px">
+
+<label>Starting Date</label>
 <input id="sipStart" type="date" style="width:100%;padding:12px;border-radius:8px">
-<button onclick="addSIP()" style="width:100%;padding:12px;margin-top:12px;background:#6B0F1A;color:white;border-radius:8px">ADD SIP</button>
+
+<button onclick="addSIP()" style="background:#008000;color:#fff;font-weight:bold;padding:12px;border-radius:8px;width:100%;margin-top:10px">ADD SIP</button>
+</div>
 </div><div id="mfList"></div>
 </div>
 <div id="pFD" style="display:none">
