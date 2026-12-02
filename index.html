@@ -662,6 +662,9 @@ function renderSIPs(){
   let sips = JSON.parse(localStorage.getItem('sips') || '[]');
   let box = document.getElementById('sipList');
   if(!box) return;
+  let sipTotal = sips.reduce((a,s)=>a+Number(s.amount||0),0);
+let tbox = document.getElementById('sipTotalBox');
+if(tbox) tbox.textContent = 'Total Monthly SIP: Rs ' + sipTotal;
   if(!sips.length){ box.innerHTML = 'Haju koi SIP nathi'; return; }
   box.innerHTML = sips.map((s,i)=>`<div style="border:1px solid #ccc;padding:10px;border-radius:8px;margin-bottom:8px"><b>${s.scheme}</b><br>${s.type} - Rs ${s.amount} - Date: ${s.dedDate} - Start: ${s.start}<br><button onclick="delSIP(${i})" style="background:red;color:#fff;border:none;padding:6px 12px;border-radius:6px;margin-top:6px">DELETE</button></div>`).join('');
 }
