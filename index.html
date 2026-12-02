@@ -1,760 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAJA PARIVAR - MF FINAL FIXED V2 - SHARE LIVE FIXED V4</title>
-<link rel="icon" href="icon.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
-<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
-<style>
-*{box-sizing:border-box}
-body{font-family:Arial;margin:0;padding:10px;background:#FFF8E1}
-.header{background:#6B0F1A;color:#fff;text-align:center;padding:14px;border-radius:14px}
-.header h1{color:#FFD700;margin:5px 0;font-size:20px}
-.logo{width:95px;height:95px;background:#fff;border-radius:50%;margin:0 auto;overflow:hidden;border:2px solid #FFD700}
-.logo img{width:100%;height:100%;object-fit:cover}
-.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:4px;position:relative;z-index:10}
-.tab{flex:1;min-width:78px;padding:10px 4px;background:#fff;border:2px solid #6B0F1A;border-radius:10px;text-align:center;font-weight:bold;font-size:11px;cursor:pointer;white-space:nowrap;pointer-events:auto!important;position:relative;z-index:10}
-.tab.active{background:#6B0F1A;color:#fff}
-.card{background:#fff;border:2px solid #FFD700;border-radius:12px;padding:12px;margin:10px 0}
-.item{background:#FFF8E1;border:1px solid #FFE082;border-radius:10px;padding:10px;margin:8px 0;font-size:14px;line-height:1.8;word-wrap:break-word}
-.small{font-size:12px;color:#555}
-.btn{background:#FF8C00;margin-top:20px;position:relative;z-index:1000;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
-.btnLive{background:#1B5E20;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-.btnExcel{background:#0D47A1;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-.btnBackup{background:#4A148C;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-.btnImport{background:#00695C;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-.btnAdd{background:#6A1B9A;color:#fff;border:3px solid #FFD700;padding:14px;width:100%;border-radius:10px;font-size:18px;font-weight:bold;margin-top:8px}
-.btnEdit{background:#1565C0;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:16px;font-weight:bold;margin-top:8px;margin-right:8px}
-.btnDel{background:#D32F2F;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:16px;font-weight:bold;margin-top:8px}
-.btnFilter{background:#fff;border:2px solid #6B0F1A;padding:8px 10px;border-radius:8px;font-weight:bold;font-size:13px;margin:3px;cursor:pointer}
-.btnFilter.active{background:#6B0F1A;color:#fff}
-.btnYear{background:#fff;border:2px solid #00695C;padding:10px 16px;border-radius:10px;font-weight:bold;font-size:15px;margin:4px;cursor:pointer}
-.btnYear.active{background:#00695C;color:#fff}
-.filterBar{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
-.searchBox{width:100%;padding:10px;border:2px solid #6B0F1A;border-radius:8px;font-size:15px;margin-top:8px}
-.green{color:#1B5E20;font-weight:bold}
-.red{color:#D32F2F;font-weight:bold}
-.blue{color:#0D47A1;font-weight:bold}
-.totalBox{background:#6B0F1A;color:#fff;border-radius:12px;padding:14px;margin:10px 0;font-size:16px;line-height:2}
-.totalBox b{color:#FFD700}
-#editBox{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:100;padding:12px}
-#editInner{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:16px;max-height:92vh;overflow-y:auto}
-#editInner label{font-weight:bold;font-size:13px;color:#6B0F1A;display:block;margin-top:10px}
-#editInner input{width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px;font-size:15px;margin-top:4px}
-.btnSave{background:#1B5E20;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-size:17px;font-weight:bold;margin-top:14px}
-.btnCancel{background:#fff;color:#6B0F1A;border:2px solid #6B0F1A;padding:12px;width:100%;border-radius:10px;font-size:15px;font-weight:bold;margin-top:8px}
-.btnMonth{background:#00695C;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-size:17px;font-weight:bold;margin-top:8px}
-.btnAll{background:#6B0F1A;color:#FFD700;border:3px solid #FFD700;padding:14px;width:100%;border-radius:10px;font-size:18px;font-weight:bold;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-th{background:#6B0F1A;color:#FFD700;padding:8px 4px;text-align:center}
-td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1}
-.scrollX{overflow-x:auto}
-.dailyBox{background:#E8F5E9;border:2px solid #1B5E20;border-radius:10px;padding:10px;margin-top:8px;font-size:15px;line-height:1.8}
-.formBox{display:none;background:#fff;padding:15px;border:2px solid #6B0F1A;border-radius:12px;margin:10px 0}
-.formBox label{font-weight:bold;font-size:13px;color:#6B0F1A;display:block;margin-top:10px}
-.formBox input,.formBox select{width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px;font-size:15px;margin-top:4px}
-.chip{display:inline-block;padding:6px 10px;border:2px solid #6B0F1A;border-radius:20px;font-size:12px;font-weight:bold;margin:3px;cursor:pointer;background:#fff}
-.chip.active{background:#6B0F1A;color:#fff}
-.syncBox{background:#E3F2FD;border:2px solid #1565C0;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7;text-align:center}
-.barRow{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:13px}
-.barLabel{width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barBg{flex:1;background:#eee;border-radius:8px;height:18px;overflow:hidden}
-.barFill{height:100%;background:#6B0F1A;border-radius:8px}
-</style>
-</head>
-<body>
-<div id="editBox"><div id="editInner">
-<h3 style="margin:0;color:#6B0F1A">EDIT FUND - જે બદલવું હોય એ જ બદલો, બાકીનું અડશો નહીં</h3>
-<label>Fund Name - બદલવું ના હોય તો એમનું એમ રાખો</label>
-<input id="eName">
-<label>Folio / Name - Rajendra / Komal / Folio Number</label>
-<input id="eFolio" placeholder="Rajendra / Komal / Folio No.">
-<label>Owner - કોના નામનું છે?</label>
-<select id="eOwner"><option>Rajendra</option><option>Komal</option><option>Tirth</option><option>Krisha</option><option>Sudhaben- Mother</option><option>Bhaskarbhai-Father</option><option>Renukaben- Mother in law</option></select>
-<label>Units</label>
-<input id="eUnits" type="number" step="any">
-<label>NAV</label>
-<input id="eNav" type="number" step="any">
-<label>Cost / Invested</label>
-<input id="eInv" type="number" step="any">
-<button class="btnSave" onclick="saveEdit()">SAVE - બસ આટલું જ</button>
-<button class="btnCancel" onclick="closeEdit()">CANCEL - કંઈ નથી બદલવું</button>
-</div></div>
-<div class="header"><div class="logo"><img src="logo.jpg"></div><h1>RAJA PARIVAR PORTFOLIO</h1><p>Jay Swaminarayan</p></div>
-<div class="tabs">
-<div class="tab active" id="tTotal" onclick="show('Total')">TOTAL</div>
-<div class="tab" id="tMF" onclick="show('MF')">MF</div>
-<div class="tab" id="tFD" onclick="show('FD');fillFdDropdowns()">FD</div>
-<div class="tab" id="tNCD" onclick="show('NCD')">NCD</div>
-<div class="tab" id="tShare" onclick="show('Share')">SHARE</div>
-<div class="tab" id="tPrem" onclick="show('Prem')">PREMIUM</div>
-<div class="tab" id="tMonthly" onclick="show('Monthly')">MONTHLY</div>
-<div class="tab" id="tAnalysis" onclick="show('Analysis')">ANALYSIS</div>
-<div class="tab" id="tFamily" onclick="show('Family')">FAMILY</div>
-<div class="tab" id="tFiles" onclick="show('Files')">FILES</div>
-</div>
-<div id="pTotal">
-<div class="totalBox"><b>TOTAL PORTFOLIO</b><br>MF: <span id="tMFVal">Rs 67,17,723</span><br>FD Invested: <span id="tFDVal">Rs 18,76,996</span><br>FD Maturity: Rs 20,09,008<br>NCD: <span id="tNCDVal">Rs 0</span><br>SHARE: <span id="tShareVal">Rs 0</span> <span class="small" style="color:#FFD700" id="tShareGain"></span><br>PREMIUM Yearly: <span id="tPremVal">Rs 0</span><br><hr><b>GRAND TOTAL: <span id="tAll">Rs 85,94,719</span></b><br><span class="small" style="color:#FFD700">MF Gain: <span id="tMFGain">Rs 24,91,634 (59.0%)</span></span><br><span class="small" style="color:#FFD700">Today Daily Profit: <span id="tDaily">Rs 0 - LIVE દબાવો</span></span></div>
-<div class="card"><h3>📊 CHART - MF vs FD vs NCD vs SHARE</h3><div id="chartBox"></div><div class="small">MF લીલો, FD વાદળી, NCD પીળો, SHARE જાંબલી. આ ચાર્ટ TOTAL માંથી જ બને છે, કંઈ અલગ ડેટા નથી.</div></div>
-<button class="btnAll" onclick="exportAll()">EXPORT ALL - 1 FILE, 8 SHEET - TOTAL + MF + MONTHLY + FD + NCD + SHARE + PREMIUM + ANALYSIS</button>
-</div>
-<div id="pMF" style="display:none">
-<div class="card"><h2>MF - <span id="mfCount">31</span> Schemes</h2><p><b>Total Invested:</b> Rs 42,26,089<br><b>Current Value:</b> <span id="mfTotal">Rs 67,17,723</span><br><b>Total Gain:</b> <span id="mfGain" class="green">Rs 24,91,634 (59.0%)</span></p><div class="dailyBox"><b>📅 TODAY DAILY PROFIT / LOSS - બધા ફંડ મળીને</b><br><b id="dailyTotal" style="font-size:20px">Rs 0 - LIVE દબાવો</b><br><span class="small">LIVE દબાવો એટલે ગઈકાલના NAV થી આજનો NAV કેટલો વધ્યો / ઘટ્યો એ પ્રમાણે આજનો પ્રોફિટ આવશે.</span></div><button class="btnLive" onclick="updateLive()">UPDATE LIVE NAV</button><button class="btnAdd" onclick="addMF()">+ ADD NEW FUND - SEARCH FROM MF LIST</button><button class="btnAll" onclick="exportAll()">EXPORT ALL - 1 FILE, 8 SHEET</button><button class="btnExcel" onclick="exportExcel()">EXPORT ONLY MF TO EXCEL</button><button class="btnBackup" onclick="downloadBackup()">DOWNLOAD BACKUP</button><button class="btnImport" onclick="document.getElementById('importFile').click()">IMPORT BACKUP - Bija Device No Data Lavvo</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImportFile(event)"><div class="syncBox"><b>🔄 AUTO SYNC - SHEET + APP</b><br><span id="syncStatus">SYNC: Checking...</span><br><button onclick="manualSync()" style="background:#1565C0;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin-top:6px;width:100%">SYNC NOW - બીજા મોબાઈલનો ડેટા લાવો</button><br><span class="small">App માં બદલશો તો Sheet માં જશે, Sheet માં બદલશો તો App માં આવશે.</span></div><p class="small" id="liveStatus">LIVE OFF - Your NAV is showing. Press button for LIVE NAV.<br>Motilal Midcap AS PER PORTFOLIO - 2 Folios - Rajendra + Komal - NAV 120.5351 - FIXED</p>
-<div class="filterBar">
-<button class="btnFilter active" id="fAll" onclick="setFilter('All')">ALL</button>
-<button class="btnFilter" id="fRaj" onclick="setFilter('Rajendra')">RAJENDRA</button>
-<button class="btnFilter" id="fKom" onclick="setFilter('Komal')">KOMAL</button>
-<button class="btnFilter" id="fProf" onclick="setFilter('Profit')">PROFIT</button>
-<button class="btnFilter" id="fLoss" onclick="setFilter('Loss')">LOSS</button>
-</div>
-<input class="searchBox" id="mfSearch" placeholder="Search Fund Name - e.g. Motilal, Nippon, Quant..." oninput="render()">
-</div><!-- POINT 1 - SIP ADD FORM -->
-<div class="card"><h3>➕ SIP ADD FORM</h3>
-
-<label>Select Scheme - કયા ફંડમાં SIP?</label>
-<input type="text" id="sipScheme" list="sipSchemeList" placeholder="Scheme lakho - e.g. nippon" autocomplete="off" oninput="loadSipSchemes(this.value)" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;background:#fff;position:relative;z-index:10;pointer-events:auto;">
-<datalist id="sipSchemeList"></datalist>
-<label>SIP Type</label>
-<select id="sipType" style="width:100%;padding:12px;border-radius:8px">
-<option value="Monthly">Monthly</option>
-<option value="Weekly">Weekly</option>
-<option value="Quarterly">Quarterly</option>
-</select>
-
-<label>SIP Amount</label>
-<input id="sipAmount" type="number" placeholder="Amount" style="width:100%;padding:12px;border-radius:8px">
-
-<label>Deduction Date</label>
-<input id="sipDate" type="number" min="1" max="31" placeholder="1 to 31 only" style="width:100%;padding:12px;border-radius:8px">
-
-<label>Starting Date</label>
-<input id="sipStart" type="date" style="width:100%;padding:12px;border-radius:8px">
-
-<button onclick="addSIP()" style="background:#008000;color:#fff;font-weight:bold;padding:12px;border-radius:8px;width:100%;margin-top:10px">ADD SIP</button>
-</div>
-<div id="sipTotalBox" style="font-weight:bold;margin:8px 0;">Total Monthly SIP: Rs 0</div>
-<div class="card"><h3>📋 SAVED SIP LIST</h3><div id="sipList"></div></div>
-</div><div id="mfList"></div>
-</div>
+<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>RAJA PARIVAR - 5-10 Varsh</title>
+<style>body{font-family:Arial;background:#F8F0E0;margin:0;padding:8px}h1{text-align:center;color:#6B0F1A;font-size:24px;margin:6px 0}h2{color:#6B0F1A;font-size:19px}h3{color:#6B0F1A}.card{background:#fff;border:2px solid #6B0F1A;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 6px #ccc}.item{background:#fff;border:2px solid #ccc;border-radius:12px;padding:10px;margin-bottom:8px}.btn{padding:10px 12px;border:none;border-radius:8px;color:#fff;font-weight:bold;margin:4px 3px}.btnAdd{background:#1565C0}.btnSave{background:#1B5E20}.btnCancel{background:#888}.btnEdit{background:#1565C0}.btnDel{background:#D32F2F}.btnExcel{background:#2E7D32}.btnAll{background:#6A1B9A}.btnMonth{background:#EF6C00}.btnLive{background:#FF6D00}.btnSync{background:#00897B}.chip{display:inline-block;padding:7px 13px;border-radius:20px;border:1px solid #6B0F1A;margin:3px;font-weight:bold;font-size:13px;background:#eee}.chip.active{background:#6B0F1A;color:#fff}.searchBox{width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px;margin-top:8px;box-sizing:border-box}input,select{padding:10px;border:1px solid #999;border-radius:8px;margin:4px 0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccc;padding:6px;text-align:left}.blue{color:#1565C0;font-weight:bold}.red{color:#D32F2F;font-weight:bold}.green{color:#1B5E20;font-weight:bold}.small{font-size:12px;color:#555}.scrollX{overflow-x:auto}.formBox{display:none;background:#FFF8E1;border:2px solid #6B0F1A;border-radius:12px;padding:12px;margin-bottom:10px}.formBox label{display:block;font-weight:bold;margin-top:8px}.formBox input,.formBox select{width:100%;box-sizing:border-box}.btnSave{width:100%;padding:14px;background:#1B5E20;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}.btnCancel{width:100%;padding:12px;background:#888;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px}.topBtn{padding:10px 12px;border:none;border-radius:8px;background:#6B0F1A;color:#fff;font-weight:bold}.tabBtn{padding:9px 10px;border:none;border-radius:8px;background:#eee;font-weight:bold;margin:2px}</style></head>
+<body><h1>👑 RAJA PARIVAR</h1><p style="text-align:center"><b>MF Value:</b> <span id="tMFValue">Rs 67,17,723</span> | <b>MF Invested:</b> <span id="tMFInv">Rs 42,26,089</span> | <b>FD Maturity:</b> <span id="tFDMaturity">Rs 0</span></p>
+<div style="text-align:center;margin:8px 0"><button class="tabBtn" onclick="showPage('pMF')">MF</button><button class="tabBtn" onclick="showPage('pFD')">FD</button><button class="tabBtn" onclick="showPage('pNCD')">NCD</button><button class="tabBtn" onclick="showPage('pShare')">SHARE</button><button class="tabBtn" onclick="showPage('pPrem')">PREMIUM</button><button class="tabBtn" onclick="showPage('pMonthly')">MONTHLY</button><button class="tabBtn" onclick="showPage('pAnalysis')">ANALYSIS</button><button class="tabBtn" onclick="showPage('pFamily')">FAMILY</button><button class="tabBtn" onclick="showPage('pFiles')">FILES</button></div>
+<div style="text-align:center;margin:8px 0"><button class="btnSync" onclick="syncToCloud()">☁️ SYNC TO CLOUD</button><button class="btnSync" onclick="loadFromCloud()">⬇️ LOAD FROM CLOUD</button><button class="btnSync" onclick="downloadBackup()">💾 BACKUP DOWNLOAD</button><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(event)"><button class="btnSync" onclick="document.getElementById('restoreFile').click()">📂 RESTORE BACKUP</button></div>
+<div id="pMF"><div class="card"><h2>MF PORTFOLIO</h2><p><b>Current Value:</b> Rs <span id="mfTot">0</span> | <b>Invested:</b> Rs <span id="mfInvTot">0</span><br><b>Gain:</b> Rs <span id="mfGainTot">0</span> (<span id="mfGainPct">0</span>%) | <b>XIRR (Ledger):</b> <span id="mfXirrBox">0</span>%</p><div style="background:#E3F2FD;padding:10px;border-radius:10px;margin-top:8px"><b>🔔 SIP REMINDER - 2 દિવસ પહેલા</b><br><button class="btn" style="background:#1565C0" onclick="checkSipReminder(true)">SIP REMINDER ચેક કરો</button><span class="small"> SIP ના 2 દિવસ પહેલા Email ખૂલશે.</span></div>
+<button class="btnAdd" onclick="showMFForm()">+ ADD NEW MF</button><button class="btnExcel" onclick="exportMF()">EXPORT ONLY MF TO EXCEL</button><button class="btnLive" onclick="updateLive()">UPDATE LIVE NAV - MF</button><p class="small" id="liveStatus" style="background:#E8F5E9;padding:8px;border-radius:8px;margin-top:8px">LIVE OFF - Press button for LIVE NAV.</p>
+<div style="margin-top:10px"><span class="chip active" id="mfFAll" onclick="setMFFilter('All')">ALL</span><span class="chip" id="mfFRaj" onclick="setMFFilter('Rajendra')">RAJENDRA</span><span class="chip" id="mfFKom" onclick="setMFFilter('Komal')">KOMAL</span><span class="chip" id="mfFProf" onclick="setMFFilter('Profit')">PROFIT</span><span class="chip" id="mfFLoss" onclick="setMFFilter('Loss')">LOSS</span><span class="chip" id="mfFSIP" onclick="setMFFilter('SIP')">SIP</span><span class="chip" id="mfFLump" onclick="setMFFilter('LUMPSUM')">LUMPSUM</span></div>
+<input class="searchBox" id="mfSearch" placeholder="Search MF Name..." oninput="render()"></div>
+<div id="mfForm" class="formBox"><h3 id="mfFormTitle">ADD NEW MF</h3><label>MF Name</label><input id="mfName" placeholder="e.g. Parag Parikh Flexi Cap" list="mfNameList"><datalist id="mfNameList"></datalist><label>Owner - Rajendra / Komal</label><select id="mfOwner"><option>Rajendra</option><option>Komal</option></select><label>Investment Type - Dropdown - Select Only</label><select id="mfType"><option>SIP</option><option>LUMPSUM</option></select><label>Invested Amount - You Type</label><input id="mfInv" type="number" step="any"><label>Units - You Type</label><input id="mfUnits" type="number" step="any"><label>Current Value - You Type</label><input id="mfVal" type="number" step="any"><button class="btnSave" onclick="saveMFForm()">SAVE MF</button><button class="btnCancel" onclick="document.getElementById('mfForm').style.display='none'">CANCEL</button></div>
+<div class="card"><h3>➕ SIP - નવી SIP ઉમેરો</h3><label>Scheme Name - Type કરો, List આવશે</label><input id="sipScheme" placeholder="e.g. Parag Parikh..." list="sipSchemeList" oninput="loadSipSchemes(this.value)" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><datalist id="sipSchemeList"></datalist><label>Type</label><select id="sipType" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option>SIP</option><option>STP</option><option>SWP</option></select><label>Amount</label><input id="sipAmount" type="number" placeholder="e.g. 10000" style="width:100%"><label>Deduction Date (1-31)</label><input id="sipDate" type="number" min="1" max="31" placeholder="e.g. 5" style="width:100%"><label>Starting Date</label><input id="sipStart" type="date" style="width:100%"><label>Email - Reminder માટે</label><input id="sipEmail" type="email" placeholder="rajendra@gmail.com" style="width:100%"><button class="btnSave" onclick="addSIP()">ADD SIP - સેવ કરો</button><div id="sipTotalBox" style="margin-top:8px;font-weight:bold;color:#1B5E20"></div><div id="sipList" style="margin-top:10px"></div></div>
+<div class="card"><h3>📒 MF - PURCHASE / SELL LEDGER</h3><p class="small">અહીં લખશો એટલે Portfolio + XIRR + Analysis આપોઆપ અપડેટ થશે.</p><label>Fund - કયો ફંડ?</label><select id="txnFund" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"></select><label>Type</label><select id="txnType" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option>Purchase</option><option>Sell</option></select><label>Date</label><input id="txnDate" type="date" style="width:100%"><label>Amount (Rs)</label><input id="txnAmt" type="number" placeholder="e.g. 10000" style="width:100%"><label>Units</label><input id="txnUnits" type="number" step="any" placeholder="e.g. 125.5" style="width:100%"><label>NAV (ખાલી હોય તો આપોઆપ ગણાશે)</label><input id="txnNav" type="number" step="any" placeholder="Amount / Units" style="width:100%"><button class="btnSave" onclick="addMFTransaction()">ADD TRANSACTION</button><div id="txnList" style="margin-top:10px"></div></div>
+<div id="mfList"></div></div>
 <div id="pFD" style="display:none">
-<div class="card"><h2>FD - <span id="fdCount">11</span> FDs</h2><p><b>Total Invested:</b> Rs <span id="fdTotalInvested">0</span><br><b>Total Maturity:</b> Rs <span id="fdTotalMaturity">0</span></p>
-<button class="btnAdd" onclick="fdShowForm(null)">+ ADD NEW FD</button>
-<br><br>
+<div class="card"><h2>FD - <span id="fdCount">0</span> FDs</h2><p><b>Total Invested:</b> Rs <span id="fdTotalInvested">0</span><br><b>Total Maturity:</b> Rs <span id="fdTotalMaturity">0</span></p>
+<button class="btnAdd" onclick="fdShowForm(null)">+ ADD NEW FD</button><br><br>
 <label>કોનાના નામની? - Filter</label>
 <select id="fdFilterOwner" onchange="renderFD()" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option value="">ALL - બધા</option></select>
+</div><div id="fdListBox"></div>
+<div id="fdForm" class="formBox"><h3 id="fdFormTitle">ADD NEW FD</h3><label>FD Name - Bank Name</label><input id="fdName" placeholder="e.g. Unity Bank FD"><label>Owner</label><select id="fdOwner"><option>Rajendra</option><option>Komal</option></select><label>Amount</label><input id="fdAmt" type="number"><label>Rate %</label><input id="fdRate" type="number" step="any"><label>Investment Date</label><input id="fdInv" type="date"><label>Maturity Date</label><input id="fdMat" type="date"><label>Maturity Amount</label><input id="fdMatAmt" type="number"><label>Interest Date 1-31</label><input id="fdIntDate" type="number" min="1" max="31" value="5"><label>Note - Monthly / Quarterly / On Maturity</label><input id="fdNote" placeholder="e.g. Quarterly"><button class="btnSave" onclick="saveFDForm()">SAVE FD</button><button class="btnCancel" onclick="document.getElementById('fdForm').style.display='none'">CANCEL</button></div>
 </div>
-<div id="fdListBox"></div>
-</div>
-<div id="pNCD" style="display:none"><div id="ncdReminderBox" style="background:#FEF3C7;border:2px solid #F59E0B;border-radius:10px;padding:12px;margin:10px 0;display:none"><b>🔔 NCD Interest Reminder</b><div id="ncdReminderText" style="font-size:14px;line-height:1.7;margin-top:6px"></div><button onclick="checkNcdInterestReminder(true)" style="margin-top:8px;background:#111;color:#fff;border:none;padding:8px 14px;border-radius:7px;font-weight:bold">ફરી ચેક કરો</button></div><div class="card"><h2>NCD - Total Invested: <span id="ncdTotalInvested">0</span> | Total Maturity: <span id="ncdTotalMaturity">0</span> | Total Count: <span id="ncdCount">0</span></h2><button onclick="showNcdForm()">+ ADD NEW NCD</button><br><br><label>Search By Owner Name:</label><input type="text" id="ncdSearchOwner" placeholder="Search By Owner Name" oninput="renderNCD()"> <label>Search By Company Name:</label><input type="text" id="ncdSearchCompany" placeholder="Search By Company Name" oninput="renderNCD()"><div id="ncdList"></div><h3>NCD Analysis - All NCD Combined</h3><div id="ncdAnalysis"></div><p>Total Investment: <span id="ncdAnaInvested">0</span> | Weighted Avg Yield: <span id="ncdAnaYield">0</span>% | Next Payout: <span id="ncdAnaNext">-</span></p><h3>Email Reminder</h3><input type="email" id="ncdEmail" placeholder="Enter Your Email"><button onclick="saveNcdEmail()">Save Email</button><p>Reminder: 1 Month Before Maturity + 7 Days Before Maturity + Continue Reminder</p></div>
-<div id="ncdForm" style="display:none;background:#fff;padding:15px;border:2px solid #000;margin:10px;"><h3 id="ncdFormTitle">ADD NEW NCD</h3>Owner Name:<br><select id="fOwner" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"></select><br>Company Name:<br><input id="fCompany" style="width:100%"><br>ISIN:<br><input id="fIsin" style="width:100%"><br>Coupon / Rate %:<br><input id="fCoupon" style="width:100%"><br>Rating:<br><input id="fRating" style="width:100%"><br>Quantity:<br><input id="fQty" style="width:100%"><br>Investment Amount:<br><input id="fAmount" type="number" style="width:100%"><br>Investment Date:<br><input id="fInvDate" type="date" style="width:100%"><br>Maturity Date:<br><input id="fMatDate" type="date" style="width:100%"><br>Maturity Amount:<br><input id="fMatAmount" type="number" style="width:100%"><br>Payout Type:<br><select id="fPayout" style="width:100%"><option>Monthly</option><option>Quarterly</option><option>Yearly</option><option>On Maturity</option></select><br>Interest Date - વ્યાજ કઈ તારીખે આવે? (1-31):<br><input id="fIntDate" type="number" min="1" max="31" value="5" style="width:100%" placeholder="e.g. 5 - દર મહિને 5 તારીખે" oninput="if(this.value>31) this.value=31;"><br><br><button onclick="saveNcdForm()">SAVE</button> <button onclick="document.getElementById('ncdForm').style.display='none'">CANCEL</button></div></div>
-<div id="pShare" style="display:none">
-<div class="card"><h2>SHARE - <span id="shareCount">0</span> Shares</h2>
-<p><b>Total Buy:</b> Rs <span id="shareBuyTot">0</span> | <b>Total Sell:</b> Rs <span id="shareSellTot">0</span><br><b>Remaining Value:</b> Rs <span id="shareRemVal">0</span> | <b>Realised:</b> <span id="shareRealised">0</span> | <b>Unrealised:</b> <span id="shareUnrealised">0</span></p>
-<button class="btnAdd" onclick="showShareForm()">+ ADD NEW SHARE</button>
-<button class="btnExcel" onclick="exportShare()">EXPORT ONLY SHARE TO EXCEL</button>
-<button class="btnLive" onclick="updateShareLive()">UPDATE LIVE PRICE - SHARE</button>
-<p class="small" id="shareLiveStatus" style="background:#E8F5E9;padding:8px;border-radius:8px;margin-top:8px">SHARE LIVE OFF - Press button for LIVE PRICE.</p>
-<div style="margin-top:10px">
-<span class="chip active" id="shFAll" onclick="setShareFilter('All')">ALL</span>
-<span class="chip" id="shFRaj" onclick="setShareFilter('Rajendra')">RAJENDRA</span>
-<span class="chip" id="shFKom" onclick="setShareFilter('Komal')">KOMAL</span>
-<span class="chip" id="shFProf" onclick="setShareFilter('Profit')">PROFIT</span>
-<span class="chip" id="shFLoss" onclick="setShareFilter('Loss')">LOSS</span>
-<span class="chip" id="shFHold" onclick="setShareFilter('Holding')">HOLDING</span>
-</div>
-<input class="searchBox" id="shareSearch" placeholder="Search Share Name..." oninput="renderShare()">
-</div>
-<div id="shareForm" class="formBox">
-<h3 id="shareFormTitle">ADD NEW SHARE</h3>
-<label>Share Name</label><input id="sName" placeholder="e.g. RELIANCE, TCS" list="shareNameList"><datalist id="shareNameList"></datalist>
-<label>Owner - Rajendra / Komal</label><select id="sOwner"><option>Rajendra</option><option>Komal</option></select>
-<label>Current Market Price - For Unrealised Profit (optional)</label><input id="sCMP" type="number" step="any" placeholder="e.g. 2500 - Leave blank = Last Buy Price">
-<hr><b>BUY Entries - One by One</b><div id="sBuyList"></div>
-<button class="btn" style="background:#1B5E20;margin-top:8px" onclick="addShareTxnRow('BUY')">+ ADD BUY</button>
-<hr><b>SELL Entries - One by One</b><div id="sSellList"></div>
-<button class="btn" style="background:#D32F2F;margin-top:8px" onclick="addShareTxnRow('SELL')">+ ADD SELL</button>
-<button class="btnSave" onclick="saveShareForm()">SAVE SHARE</button>
-<button class="btnCancel" onclick="document.getElementById('shareForm').style.display='none'">CANCEL</button>
-</div>
-<div id="shareList"></div>
-</div>
-<div id="pPrem" style="display:none">
-<div class="card"><h2>PREMIUM / POLICY - <span id="premCount">0</span> Policies</h2>
-<p><b>Yearly Total:</b> Rs <span id="premYearlyTot">0</span> | <b>This Month Due:</b> <span id="premThisMonth">0</span></p>
-<div id="premAlertBox"></div>
-<button class="btnAdd" onclick="showPremForm()">+ ADD NEW POLICY</button>
-<button class="btnExcel" onclick="exportPrem()">EXPORT ONLY PREMIUM TO EXCEL</button>
-<div style="margin-top:10px">
-<span class="chip active" id="prFAll" onclick="setPremFilter('All')">ALL</span>
-<span class="chip" id="prFRaj" onclick="setPremFilter('Rajendra')">RAJENDRA</span>
-<span class="chip" id="prFKom" onclick="setPremFilter('Komal')">KOMAL</span>
-<span class="chip" id="prFAuto" onclick="setPremFilter('AUTO')">AUTO</span>
-<span class="chip" id="prFMan" onclick="setPremFilter('MANUAL')">MANUAL</span>
-<span class="chip" id="prFMonth" onclick="setPremFilter('ThisMonth')">THIS MONTH DUE</span>
-</div>
-<label style="font-weight:bold;display:block;margin-top:10px">Filter By Type</label>
-<select id="premTypeFilter" onchange="renderPrem()"><option value="">ALL TYPES</option></select>
-<input class="searchBox" id="premSearch" placeholder="Search Policy Name..." oninput="renderPrem()">
-</div>
-<div id="premForm" class="formBox">
-<h3 id="premFormTitle">ADD NEW POLICY</h3>
-<label>Policy Name</label><input id="pName" placeholder="e.g. LIC Jeevan Anand" list="premNameList"><datalist id="premNameList"></datalist>
-<label>Owner - Rajendra / Komal</label><select id="pOwner"><option>Rajendra</option><option>Komal</option></select>
-<label>Premium Type - Dropdown - Select Only</label><select id="pType"></select>
-<div style="display:flex;gap:6px;margin-top:6px"><input id="pNewType" placeholder="New Type Name"><button type="button" onclick="addPremType()" style="padding:10px;background:#6A1B9A;color:#fff;border:none;border-radius:8px;font-weight:bold">+ ADD TYPE</button></div>
-<label>Premium Amount - You Type</label><input id="pAmount" type="number" step="any">
-<label>Premium Frequency - Dropdown</label><select id="pFreq"><option>MONTHLY</option><option>QUARTERLY</option><option>YEARLY</option><option>ONE TIME</option></select>
-<label>Payment Type - Dropdown</label><select id="pPay"><option>AUTO</option><option>MANUAL</option></select>
-<label>Premium Due Date - Calendar</label><input id="pDue" type="date">
-<label>Maturity Date - Calendar</label><input id="pMat" type="date">
-<label>Email - For Reminder (Optional)</label><input id="pEmail" type="email" placeholder="e.g. rajendra@gmail.com">
-<label>Note - Optional</label><input id="pNote" placeholder="e.g. Agent Rameshbhai">
-<label>Photo - Optional</label><input id="pPhoto" type="file" accept="image/*">
-<button class="btnSave" onclick="savePremForm()">SAVE POLICY</button>
-<button class="btnCancel" onclick="document.getElementById('premForm').style.display='none'">CANCEL</button>
-</div>
-<div id="premList"></div>
-<div class="card"><h3>Color Meaning</h3><p>🟢 Green - More than 1 Month Left<br>🟡 Yellow - 1 Month Left - 🔔 + Email<br>🔴 Red - 7 Days Left - 🔔 + Email<br>⚫ Dark Red - Due Date Passed</p><p class="small">Reminder: App will show + Email will be sent if Email is saved. To actually send email, use your email app / Gmail - this app prepares the reminder text.</p></div>
-</div>
-<div id="pMonthly" style="display:none">
-<div class="card"><h2>MONTHLY HISTORY</h2>
-<p><b>અત્યારે:</b> MF Value <span id="mNowVal">Rs 67,17,723</span> | Invested <span id="mNowInv">Rs 42,26,089</span> | Profit <span id="mNowGain">Rs 24,91,634</span></p>
-<button class="btnMonth" onclick="saveMonth()">SAVE THIS MONTH - આ મહિનો સેવ કરો</button>
-<button class="btnAll" onclick="exportAll()">EXPORT ALL - 1 FILE, 8 SHEET</button>
-<button class="btnExcel" onclick="exportMonthly()">EXPORT ONLY MONTHLY TO EXCEL</button>
-</div>
-<div id="monthlyList"></div>
-</div>
-<div id="pAnalysis" style="display:none">
-<div class="card"><h2>INVESTMENT ANALYSIS</h2>
-<p>નીચે વર્ષ દબાવો રાજા - એ વર્ષના 12 મહિના આખું ટેબલ ખૂલી જશે.</p>
-<div id="yearButtons" style="text-align:center"></div>
-<div id="analysisSummary"></div>
-<div class="scrollX" id="analysisTable"></div>
-<button class="btnAll" onclick="exportAll()">EXPORT ALL - ANALYSIS પણ Excel માં આવશે</button>
-</div>
-</div>
-<div id="pFamily" style="display:none">
-<div class="card"><h2>👨‍👩‍👧 FAMILY MEMBERS - 5-10 વર્ષ સુધી ચાલે એવું</h2><p class="small">અહીં નામ ઉમેરશો તો MF / SHARE / PREMIUM માં એ નામ આપોઆપ આવશે. જૂના Rajendra / Komal કંઈ બગડશે નહીં.</p>
-<div style="display:flex;gap:6px"><input id="famNewName" placeholder="નવું નામ - e.g. Harsh" style="flex:1;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><button onclick="addFamilyMember()" style="padding:12px;background:#6A1B9A;color:#fff;border:none;border-radius:8px;font-weight:bold">+ ADD</button></div>
-<div id="famList" style="margin-top:10px"></div></div>
-</div>
-<div id="pFiles" style="display:none">
-<div class="card"><h2>📎 FILES - ફોટો / PDF એટેચમેન્ટ</h2><p class="small">FD / NCD / SHARE / PREMIUM નું સર્ટિફિકેટ, ફોટો, PDF અહીં સેવ થશે. ફોનમાં જ રહેશે, Sheet માં જશે નહીં - એટલે મોટી ફાઈલથી એપ ભારે નહીં થાય.</p>
-<label>કઈ વસ્તુનું છે?</label><select id="fileCat" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option>FD</option><option>NCD</option><option>SHARE</option><option>PREMIUM</option><option>MF</option><option>OTHER</option></select>
-<label>નામ લખો</label><input id="fileName" placeholder="e.g. Unity FD Certificate" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px">
-<label>ફાઈલ પસંદ કરો - Photo / PDF</label><input id="fileInput" type="file" accept="image/*,application/pdf" style="width:100%;padding:10px">
-<button class="btnSave" onclick="saveFileAttachment()">SAVE FILE</button>
-<div id="fileList" style="margin-top:12px"></div></div>
-</div>
+
+<div id="pNCD" style="display:none"><div class="card"><h2>NCD - Total Invested: <span id="ncdTotalInvested">0</span> | Total Maturity: <span id="ncdTotalMaturity">0</span> | Count: <span id="ncdCount">0</span></h2><button class="btnAdd" onclick="showNcdForm()">+ ADD NEW NCD</button><br><br><input id="ncdSearchOwner" placeholder="Search By Owner" oninput="renderNCD()" style="width:100%"><input id="ncdSearchCompany" placeholder="Search By Company" oninput="renderNCD()" style="width:100%"></div><div id="ncdList"></div><div id="ncdAnalysis"></div>
+<div id="ncdForm" style="display:none;background:#fff;padding:15px;border:2px solid #000;margin:10px;"><h3>ADD NEW NCD</h3>Owner:<br><select id="fOwner" style="width:100%"><option>Rajendra</option><option>Komal</option></select><br>Company:<br><input id="fCompany" style="width:100%"><br>Coupon %:<br><input id="fCoupon" style="width:100%"><br>Amount:<br><input id="fAmount" type="number" style="width:100%"><br>Investment Date:<br><input id="fInvDate" type="date" style="width:100%"><br>Maturity Date:<br><input id="fMatDate" type="date" style="width:100%"><br>Maturity Amount:<br><input id="fMatAmount" type="number" style="width:100%"><br>Payout:<br><select id="fPayout" style="width:100%"><option>Monthly</option><option>Quarterly</option><option>Yearly</option><option>On Maturity</option></select><br>Interest Date 1-31:<br><input id="fIntDate" type="number" min="1" max="31" value="5" style="width:100%"><br><br><button onclick="saveNcdForm()">SAVE</button> <button onclick="document.getElementById('ncdForm').style.display='none'">CANCEL</button></div></div>
+
+<div id="pShare" style="display:none"><div class="card"><h2>SHARE - <span id="shareCount">0</span> Shares</h2><p><b>Total Buy:</b> Rs <span id="shareBuyTot">0</span> | <b>Total Sell:</b> Rs <span id="shareSellTot">0</span></p><button class="btnAdd" onclick="showShareForm()">+ ADD NEW SHARE</button><button class="btnExcel" onclick="exportShare()">EXPORT SHARE</button><input class="searchBox" id="shareSearch" placeholder="Search Share..." oninput="renderShare()"></div><div id="shareForm" class="formBox"><h3>ADD NEW SHARE</h3><label>Share Name</label><input id="sName" placeholder="e.g. RELIANCE"><label>Owner</label><select id="sOwner"><option>Rajendra</option><option>Komal</option></select><label>Buy Qty</label><input id="sBuyQty" type="number"><label>Buy Price</label><input id="sBuyPrice" type="number" step="any"><label>Sell Qty (0 if holding)</label><input id="sSellQty" type="number" value="0"><label>Sell Price</label><input id="sSellPrice" type="number" step="any" value="0"><label>Current Price (CMP)</label><input id="sCMP" type="number" step="any"><button class="btnSave" onclick="saveShareForm()">SAVE SHARE</button><button class="btnCancel" onclick="document.getElementById('shareForm').style.display='none'">CANCEL</button></div><div id="shareList"></div></div>
+
+<div id="pPrem" style="display:none"><div class="card"><h2>PREMIUM - <span id="premCount">0</span> Policies</h2><p><b>Yearly Total:</b> Rs <span id="premYearlyTot">0</span></p><div id="premAlertBox"></div><button class="btnAdd" onclick="showPremForm()">+ ADD NEW POLICY</button><button class="btnExcel" onclick="exportPrem()">EXPORT PREMIUM</button><input class="searchBox" id="premSearch" placeholder="Search Policy..." oninput="renderPrem()"></div><div id="premForm" class="formBox"><h3>ADD NEW POLICY</h3><label>Policy Name</label><input id="pName" placeholder="e.g. LIC"><label>Owner</label><select id="pOwner"><option>Rajendra</option><option>Komal</option></select><label>Type</label><select id="pType"><option>LIFE</option><option>HEALTH</option><option>VEHICLE</option><option>OTHER</option></select><label>Amount</label><input id="pAmount" type="number"><label>Frequency</label><select id="pFreq"><option>MONTHLY</option><option>QUARTERLY</option><option>YEARLY</option><option>ONE TIME</option></select><label>Payment</label><select id="pPay"><option>AUTO</option><option>MANUAL</option></select><label>Due Date</label><input id="pDue" type="date"><label>Maturity Date</label><input id="pMat" type="date"><label>Note</label><input id="pNote"><button class="btnSave" onclick="savePremForm()">SAVE POLICY</button><button class="btnCancel" onclick="document.getElementById('premForm').style.display='none'">CANCEL</button></div><div id="premList"></div></div>
+
+<div id="pMonthly" style="display:none"><div class="card"><h2>MONTHLY HISTORY</h2><p><b>અત્યારે:</b> MF Value <span id="mNowVal">Rs 67,17,723</span> | Invested <span id="mNowInv">Rs 42,26,089</span> | Profit <span id="mNowGain">Rs 24,91,634</span></p><button class="btnMonth" onclick="saveMonth()">SAVE THIS MONTH</button><button class="btnAll" onclick="exportAll()">EXPORT ALL - 1 FILE, 8 SHEET</button><button class="btnExcel" onclick="exportMonthly()">EXPORT ONLY MONTHLY</button></div><div id="monthlyList"></div></div>
+
+<div id="pAnalysis" style="display:none"><div class="card"><h2>INVESTMENT ANALYSIS</h2><div id="yearButtons" style="text-align:center"></div><div id="analysisSummary"></div><div class="scrollX" id="analysisTable"></div><div class="card"><h3>📊 POINT 3 - દરેક મહિનામાં Purchase / Sell</h3><p class="small">MF Ledger માંથી જ બને છે.</p><div id="mfMonthlyAnalysis"></div></div><button class="btnAll" onclick="exportAll()">EXPORT ALL</button></div></div>
+
+<div id="pFamily" style="display:none"><div class="card"><h2>👨‍👩‍👧 FAMILY MEMBERS</h2><div style="display:flex;gap:6px"><input id="famNewName" placeholder="નવું નામ" style="flex:1;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><button onclick="addFamilyMember()" style="padding:12px;background:#6A1B9A;color:#fff;border:none;border-radius:8px;font-weight:bold">+ ADD</button></div><div id="famList" style="margin-top:10px"></div></div></div>
+
+<div id="pFiles" style="display:none"><div class="card"><h2>📎 FILES</h2><label>કઈ વસ્તુનું છે?</label><select id="fileCat" style="width:100%;padding:12px;border:2px solid #6B0F1A;border-radius:8px"><option>FD</option><option>NCD</option><option>SHARE</option><option>PREMIUM</option><option>MF</option><option>OTHER</option></select><label>નામ</label><input id="fileName" placeholder="e.g. Unity FD Certificate" style="width:100%"><label>ફાઈલ</label><input id="fileInput" type="file" accept="image/*,application/pdf" style="width:100%"><button class="btnSave" onclick="saveFileAttachment()">SAVE FILE</button><div id="fileList" style="margin-top:12px"></div></div></div>
+
 <script>
-async function loadSipSchemes(q){
-if(!q || q.length<3) return;
-let dl = document.getElementById('sipSchemeList');
-if(!dl) return;
-try{
-let r = await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q));
-let j = await r.json();
-dl.innerHTML = j.map(s=>'<option value="'+s.schemeName+'">').join('');
-}catch(e){}
-}
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyJDAOOljBX23mhrfaFWBcKEvL5dna4gMTpiO81upegEr1DfuXJhaBLAjuLGkea6eOa/exec";
-  function fillFdDropdowns(){
-  let names = ["Rajendra","Komal"];
-  try{
-    if(window.familyMembers && window.familyMembers.length) names = window.familyMembers;
-    else if(window.FAMILY && window.FAMILY.length) names = window.FAMILY;
-    else{
-      let saved = localStorage.getItem("familyMembers") || localStorage.getItem("FAMILY") || localStorage.getItem("family");
-      if(saved){ let p = JSON.parse(saved); if(p.length) names = p.map(x=> typeof x==="string"? x : x.name); }
-    }
-  }catch(e){}
-  names = [...new Set(names)];
-  let f1 = document.getElementById("fdFilterOwner");
-  if(f1){ let old = f1.value; f1.innerHTML = '<option value="">ALL - બધા</option>' + names.map(n=>'<option>'+n+'</option>').join(''); f1.value = old; }
-  let f2 = document.getElementById("fdOwner");
-  if(f2){ let old2 = f2.value; f2.innerHTML = names.map(n=>'<option>'+n+'</option>').join(''); if(old2) f2.value = old2; }
-}
-// ===== NSE ALL SHARE LIST - RAJA - MF JEVU J =====
-let ALL_SHARES = [
-{name:"RELIANCE",symbol:"RELIANCE"},{name:"TCS",symbol:"TCS"},{name:"HDFC BANK",symbol:"HDFCBANK"},
-{name:"INFOSYS",symbol:"INFY"},{name:"ICICI BANK",symbol:"ICICIBANK"},{name:"TATA MOTORS",symbol:"TATAMOTORS"},
-{name:"TATA POWER",symbol:"TATAPOWER"},{name:"TATA STEEL",symbol:"TATASTEEL"},{name:"TITAN",symbol:"TITAN"},
-{name:"ASIAN PAINTS",symbol:"ASIANPAINT"},{name:"ITC",symbol:"ITC"},{name:"L&T",symbol:"LT"},
-{name:"MARUTI",symbol:"MARUTI"},{name:"AXIS BANK",symbol:"AXISBANK"},{name:"KOTAK BANK",symbol:"KOTAKBANK"},
-{name:"SBI",symbol:"SBIN"},{name:"WIPRO",symbol:"WIPRO"},{name:"TECH MAHINDRA",symbol:"TECHM"},
-{name:"HCL TECH",symbol:"HCLTECH"},{name:"SUN PHARMA",symbol:"SUNPHARMA"},{name:"ADANI ENTERPRISES",symbol:"ADANIENT"},
-{name:"ADANI PORTS",symbol:"ADANIPORTS"},{name:"GOLD ETF",symbol:"GOLDBEES"},{name:"IREDA",symbol:"IREDA"},
-{name:"NMDC",symbol:"NMDC"},{name:"IRFC",symbol:"IRFC"},{name:"CPSE ETF",symbol:"CPSEETF"},
-{name:"ALLCARGO",symbol:"ALLCARGO"},{name:"HUDCO",symbol:"HUDCO"},{name:"REC LTD",symbol:"RECLTD"},
-{name:"IRB",symbol:"IRB"},{name:"LANCER",symbol:"LANCER"},{name:"IOC - INDIAN OIL",symbol:"IOC"},
-{name:"AGL",symbol:"AGL"},{name:"BAJAJ FINANCE",symbol:"BAJFINANCE"},{name:"BAJAJ HOUSING",symbol:"BAJAJHFL"},
-{name:"NIFTY BEES",symbol:"NIFTYBEES"},{name:"HINDUNILVR",symbol:"HINDUNILVR"},{name:"NTPC",symbol:"NTPC"},
-{name:"ONGC",symbol:"ONGC"},{name:"COAL INDIA",symbol:"COALINDIA"},{name:"POWER GRID",symbol:"POWERGRID"},
-{name:"BPCL",symbol:"BPCL"},{name:"HPCL",symbol:"HPCL"},{name:"TATA CONSUMER",symbol:"TATACONSUM"},
-{name:"DMART",symbol:"DMART"},{name:"ZOMATO - ETERNAL",symbol:"ETERNAL"},{name:"PAYTM",symbol:"PAYTM"},
-{name:"HAL",symbol:"HAL"},{name:"BEL",symbol:"BEL"},{name:"SUZLON",symbol:"SUZLON"},
-{name:"YES BANK",symbol:"YESBANK"},{name:"PNB",symbol:"PNB"},{name:"BANK OF BARODA",symbol:"BANKBARODA"}
-];
-async function loadAllShares(){
-  let mine = [];
-  try{ mine = shares.map(o=>({name:o.name, symbol:(window.SYMBOL_MAP && window.SYMBOL_MAP[o.name]) || o.name})); }catch(e){ mine=[]; }
-  let all = [...ALL_SHARES, ...mine];
-  let seen = {};
-  return all.filter(o=>{ if(seen[o.symbol]) return false; seen[o.symbol]=1; return true; });
-}
-function initShareAutocomplete(){
-  let inp = document.getElementById('sName');
-  if(!inp || inp.dataset.done) return;
-  inp.dataset.done = "1";
-  inp.setAttribute('autocomplete','off');
-  inp.setAttribute('placeholder','Share નામ લખો - REL, TATA...');
-  let box = document.getElementById('sNameSuggest');
-  if(!box){
-    box = document.createElement('div');
-    box.id = 'sNameSuggest';
-    box.style.cssText = 'background:#fff;border:1px solid #ddd;border-radius:8px;max-height:220px;overflow:auto;display:none;position:relative;z-index:999';
-    inp.parentNode.insertBefore(box, inp.nextSibling);
-  }
-  inp.addEventListener('input', async ()=>{
-    let q = inp.value.trim().toUpperCase();
-    if(q.length < 2){ box.style.display='none'; box.innerHTML=''; return; }
-    let all = await loadAllShares();
-    let show = all.filter(o=> o.name.toUpperCase().includes(q) || o.symbol.toUpperCase().includes(q)).slice(0,10);
-    if(!show.length){ box.style.display='none'; return; }
-    box.style.display='block';
-    box.innerHTML = show.map(o=>`<div onclick="pickShareNSE('${o.symbol}','${o.name.replace(/'/g,'')}')" style="padding:10px;border-bottom:1px solid #eee;cursor:pointer"><b>${o.symbol}</b> - ${o.name}</div>`).join('');
-  });
-  document.addEventListener('click', (e)=>{ if(e.target!==inp && e.target.parentNode!==box) box.style.display='none'; });
-}
-function pickShareNSE(sym, nm){
-  document.getElementById('sName').value = sym;
-  let box = document.getElementById('sNameSuggest');
-  if(box){ box.style.display='none'; box.innerHTML=''; }
-  if(!window.SYMBOL_MAP) window.SYMBOL_MAP = {};
-  window.SYMBOL_MAP[sym] = sym;
-  window.SYMBOL_MAP[nm] = sym;
-}
-let MF = [
-{name:"Jio Flexi Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:824.55, inv:8001, nav:10.2655, daily:0, code:153859},
-{name:"ICICI Prudential Value Fund - Direct Plan - Growth", owner:"Rajendra", folio:"RAJENDRA - 28065193", units:260.55, inv:100000, nav:537.75, daily:0},
-{name:"Tata Digital India Fund Direct Plan Growth", owner:"Rajendra", folio:"RAJENDRA - 5524942", units:2299.99, inv:94000, nav:49.2266, daily:0},
-{name:"Tata Small Cap Fund - Direct Plan - Growth", owner:"Komal", folio:"KOMALBEN - 9135304", units:1720.38, inv:50000, nav:42.6109, daily:0},
-{name:"Mirae Asset Large and Midcap Fund - Direct Growth", owner:"Rajendra", folio:"", units:3751.519, inv:327687, nav:182.967, daily:0, code:118834},
-{name:"Mirae Asset NYSE FANG+ ETF Fund of Fund - Direct Growth", owner:"Rajendra", folio:"", units:8256.226, inv:119994, nav:46.647, daily:0},
-{name:"Mirae Asset Midcap Fund - Direct Growth", owner:"Rajendra", folio:"", units:2846.887, inv:83217, nav:182.967, daily:0, code:147445},
-{name:"Nippon India Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"Folio 1", units:4706.74, inv:597493, nav:203.474, daily:0},
-{name:"Nippon India Growth Mid Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:16.863, inv:60000, nav:822.2759, daily:0},
-{name:"Nippon India Large Cap Fund - Direct Growth", owner:"Rajendra", folio:"Folio 1", units:2876.531, inv:226000, nav:106.5014, daily:0},
-{name:"Nippon India Large Cap Fund - Direct Growth", owner:"Komal", folio:"Folio 2", units:824.529, inv:55010, nav:106.5014, daily:0},
-{name:"Nippon India Small Cap Fund - Direct Growth", owner:"Komal", folio:"Folio 2", units:421.289, inv:50000, nav:203.474, daily:0},
-{name:"Quant Multi Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:123.36, inv:60000, nav:733.3165, daily:0},
-{name:"Quant Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:2153.126, inv:510000, nav:310.5746, daily:0},
-{name:"Quant ELSS Tax Saver Fund - Direct Growth", owner:"Rajendra", folio:"", units:472.628, inv:150000, nav:473.3949, daily:0},
-{name:"Quant PSU Fund - Direct Growth", owner:"Rajendra", folio:"", units:13518.41, inv:150005, nav:10.7205, daily:0, code:152415},
-{name:"Bandhan Small Cap Fund - Direct Growth", owner:"Komal", folio:"Komalben - 4350827", units:11580.61, inv:490000, nav:56.575, daily:0},
-{name:"Bandhan Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"Rajendra - 4799767", units:3992.48, inv:185000, nav:56.575, daily:0},
-{name:"Bandhan Small Cap Fund - Direct Growth", owner:"Komal", folio:"Komalben - 7116567", units:1043.72, inv:60000, nav:56.575, daily:0},
-{name:"Bandhan Small Cap Fund - Direct Growth", owner:"Komal", folio:"Komalben - 10060201", units:918.26, inv:52500, nav:56.575, daily:0},
-{name:"Motilal Oswal BSE Enhanced Value Index Fund - Direct Growth", owner:"Rajendra", folio:"", units:2215.147, inv:55000, nav:28.0829, daily:0},
-{name:"Motilal Oswal Midcap Fund - Direct Growth", owner:"Rajendra", folio:"Rajendra", units:1043.842, inv:115015, nav:120.5351, daily:0},
-{name:"Motilal Oswal Midcap Fund - Direct Growth", owner:"Komal", folio:"Komal", units:500.022, inv:45000, nav:120.5351, daily:0},
-{name:"Motilal Oswal Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:6999.65, inv:70000, nav:17.5112, daily:0},
-{name:"Parag Parikh Flexi Cap Fund - Direct Growth", owner:"Rajendra", folio:"Rajendra", units:2153.09, inv:135000, nav:94.6945, daily:0},
-{name:"Parag Parikh ELSS Tax Saver Fund - Direct Growth", owner:"Komal", folio:"Komalben", units:2682.3, inv:60000, nav:33.2557, daily:0},
-{name:"Parag Parikh ELSS Tax Saver Fund - Direct Growth", owner:"Rajendra", folio:"Rajendra", units:896.29, inv:20000, nav:33.2557, daily:0},
-{name:"Parag Parikh Flexi Cap Fund - Direct Growth", owner:"Komal", folio:"Komalben", units:269.94, inv:25000, nav:94.6945, daily:0},
-{name:"DSP Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:809.87, inv:99716, nav:245.861, daily:0},
-{name:"DSP Large and Mid Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:70.75, inv:16451, nav:729.006, daily:0},
-{name:"SBI Small Cap Fund - Direct Growth", owner:"Rajendra", folio:"", units:1184.88, inv:156000, nav:210.0213, daily:0}
-];
-let FD = [
-{name:"Equitas FD", owner:"Rajendra", amt:73628, mat:"2027-02-18"},
-{name:"Shriram FD", owner:"Rajendra", amt:50000, mat:"2027-05-07"},
-{name:"Unity FD", owner:"Rajendra", amt:250000, mat:"2027-06-10"},
-{name:"Unity FD", owner:"Rajendra", amt:200000, mat:"2027-06-10"},
-{name:"Unity FD", owner:"Rajendra", amt:200000, mat:"2027-06-11"},
-{name:"AU FD", owner:"Rajendra", amt:283367, mat:"2027-10-02"},
-{name:"Unity FD", owner:"Rajendra", amt:200000, mat:"2027-12-13"},
-{name:"Suryoday FD", owner:"Rajendra", amt:200000, mat:"2028-07-29"},
-{name:"Suryoday FD", owner:"Rajendra", amt:200000, mat:"2028-07-29"},
-{name:"Suryoday FD", owner:"Rajendra", amt:100000, mat:"2028-08-05"},
-{name:"Equitas FD", owner:"Rajendra", amt:120000, mat:"2029-07-15"}
-];
-let MONTHLY = [{month:"Nov 2026 - Starting", date:"2026-11-23", inv:4226089, val:6717723, gain:2491634}];
-let curFilter='All'; let editIndex=-1; let selectedYear='2026';
-let familyMembers = JSON.parse(localStorage.getItem('familyMembers')||'["Rajendra","Komal"]');
-let fileAttachments = JSON.parse(localStorage.getItem('fileAttachments')||'[]');
+let MF = JSON.parse(localStorage.getItem('mf_data_v1')||'[]');
+let FD = JSON.parse(localStorage.getItem('fd_data_v1')||'[]');
+let NCD = JSON.parse(localStorage.getItem('ncd_data_v1')||'[]');
+let SHARE = JSON.parse(localStorage.getItem('share_data_v1')||'[]');
+let PREM = JSON.parse(localStorage.getItem('prem_data_v1')||'[]');
+let MONTHLY = JSON.parse(localStorage.getItem('monthly_data_v1')||'[]');
+let FILES = JSON.parse(localStorage.getItem('files_data_v1')||'[]');
+let FAMILY = JSON.parse(localStorage.getItem('familyMembers')||'["Rajendra","Komal"]');
+let mfFilter='All', mfEditIdx=-1;
+function saveAll(){ localStorage.setItem('mf_data_v1',JSON.stringify(MF)); localStorage.setItem('fd_data_v1',JSON.stringify(FD)); localStorage.setItem('ncd_data_v1',JSON.stringify(NCD)); localStorage.setItem('share_data_v1',JSON.stringify(SHARE)); localStorage.setItem('prem_data_v1',JSON.stringify(PREM)); localStorage.setItem('monthly_data_v1',JSON.stringify(MONTHLY)); localStorage.setItem('files_data_v1',JSON.stringify(FILES)); localStorage.setItem('familyMembers',JSON.stringify(FAMILY)); }
+function showPage(id){ ['pMF','pFD','pNCD','pShare','pPrem','pMonthly','pAnalysis','pFamily','pFiles'].forEach(p=>{ let e=document.getElementById(p); if(e) e.style.display=(p===id?'block':'none'); }); window.scrollTo(0,0); }
+function setMFFilter(f){ mfFilter=f; ['mfFAll','mfFRaj','mfFKom','mfFProf','mfFLoss','mfFSIP','mfFLump'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.remove('active');}); render(); }
+function calcTotals(){ let inv=MF.reduce((s,m)=>s+Number(m.inv||0),0); let tot=MF.reduce((s,m)=>s+Number(m.val||0),0); return {inv,tot,gain:tot-inv}; }
+function render(){ let c=calcTotals(); let t=document.getElementById('mfTot'); if(t) t.textContent=c.tot.toLocaleString('en-IN'); let iv=document.getElementById('mfInvTot'); if(iv) iv.textContent=c.inv.toLocaleString('en-IN'); let g=document.getElementById('mfGainTot'); if(g) g.textContent=c.gain.toLocaleString('en-IN'); let gp=document.getElementById('mfGainPct'); if(gp) gp.textContent=c.inv?((c.gain/c.inv*100).toFixed(1)):0; let xb=document.getElementById('mfXirrBox'); if(xb) xb.textContent=calcMF_XIRR().toFixed(1); let tv=document.getElementById('tMFValue'); if(tv) tv.textContent='Rs '+c.tot.toLocaleString('en-IN'); let ti=document.getElementById('tMFInv'); if(ti) ti.textContent='Rs '+c.inv.toLocaleString('en-IN');
+ let box=document.getElementById('mfList'); if(!box) return; let q=(document.getElementById('mfSearch')?.value||'').toLowerCase(); let list=MF.filter(m=>{ if(q&&!m.name.toLowerCase().includes(q)) return false; if(mfFilter==='Rajendra'&&m.owner!=='Rajendra') return false; if(mfFilter==='Komal'&&m.owner!=='Komal') return false; if(mfFilter==='Profit'&&(Number(m.val)-Number(m.inv))<0) return false; if(mfFilter==='Loss'&&(Number(m.val)-Number(m.inv))>=0) return false; if(mfFilter==='SIP'&&m.type!=='SIP') return false; if(mfFilter==='LUMPSUM'&&m.type!=='LUMPSUM') return false; return true; });
+ if(!list.length){box.innerHTML='<div class="small">MF નથી - ADD NEW MF દબાવો</div>';return;}
+ box.innerHTML=list.map((m,i)=>{ let idx=MF.indexOf(m); let gain=Number(m.val)-Number(m.inv); return `<div class="item"><b>${m.name}</b> - ${m.owner} - ${m.type}<br>Invested: Rs ${Number(m.inv).toLocaleString('en-IN')} | Units: ${m.units} | Value: Rs ${Number(m.val).toLocaleString('en-IN')}<br><b style="color:${gain>=0?'#1B5E20':'#D32F2F'}">Gain: Rs ${gain.toLocaleString('en-IN')}</b><br><button class="btnEdit" onclick="editMF(${idx})">EDIT</button><button class="btnDel" onclick="delMF(${idx})">DELETE</button></div>`; }).join(''); }
+function showMFForm(){ document.getElementById('mfForm').style.display='block'; }
+function saveMFForm(){ let n=document.getElementById('mfName').value.trim(); let inv=Number(document.getElementById('mfInv').value); let u=Number(document.getElementById('mfUnits').value); let v=Number(document.getElementById('mfVal').value); if(!n||!inv){alert('Name + Invested Amount લખો');return;} let o={name:n,owner:document.getElementById('mfOwner').value,type:document.getElementById('mfType').value,inv,u,units:u,val:v}; if(mfEditIdx>=0){MF[mfEditIdx]=o; mfEditIdx=-1;} else MF.push(o); saveAll(); render(); document.getElementById('mfForm').style.display='none'; alert('MF Saved Raja!'); }
+function editMF(i){ let m=MF[i]; mfEditIdx=i; document.getElementById('mfName').value=m.name; document.getElementById('mfOwner').value=m.owner; document.getElementById('mfType').value=m.type; document.getElementById('mfInv').value=m.inv; document.getElementById('mfUnits').value=m.units; document.getElementById('mfVal').value=m.val; showMFForm(); }
+function delMF(i){ if(!confirm('MF DELETE કરવું છે?')) return; if(!confirm('PAKKU?')) return; MF.splice(i,1); saveAll(); render(); }
+async function updateLive(){ alert('LIVE NAV - mfapi.in થી - થોડી વાર રાહ જુઓ'); try{ for(let m of MF){ let r=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(m.name.split(' ').slice(0,3).join(' '))); let j=await r.json(); if(j&&j[0]&&j[0].schemeCode){ let r2=await fetch('https://api.mfapi.in/mf/'+j[0].schemeCode); let j2=await r2.json(); if(j2&&j2.data&&j2.data[0]){ m.val=Math.round(Number(j2.data[0].nav)*Number(m.units)); } } } saveAll(); render(); document.getElementById('liveStatus').textContent='LIVE UPDATED - '+new Date().toLocaleString('en-IN'); }catch(e){ alert('Live માં Error - Internet ચેક કરો'); } }
+function exportMF(){ exportOne('MF',MF); } function exportShare(){ exportOne('SHARE',SHARE); } function exportPrem(){ exportOne('PREMIUM',PREM); } function exportMonthly(){ exportOne('MONTHLY',MONTHLY); }
+function exportOne(name,arr){ let csv=''; if(!arr.length){alert('Data નથી');return;} let keys=Object.keys(arr[0]); csv+=keys.join(',')+'\n'; arr.forEach(r=>{ csv+=keys.map(k=>'"'+String(r[k]||'').replace(/"/g,'')+'"').join(',')+'\n'; }); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name+'.csv'; a.click(); }
+function exportAll(){ exportOne('ALL_MF',MF); exportOne('ALL_FD',FD); exportOne('ALL_NCD',NCD); alert('ALL Export થઈ ગયું - MF, FD, NCD અલગ અલગ ફાઈલમાં આવશે'); }
+async function syncToCloud(){ if(!SHEET_URL) return; try{ await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({mf:MF,fd:FD,ncd:NCD,share:SHARE,prem:PREM,monthly:MONTHLY})}); alert('SYNC DONE - Cloud માં સેવ થઈ ગયું'); }catch(e){ alert('Sync Error'); } }
+async function loadFromCloud(){ alert('LOAD - Cloud માંથી લાવીએ છીએ - આ ફીચર તારી Sheet પરથી ચાલે છે'); }
+function downloadBackup(){ let d={mf:MF,fd:FD,ncd:NCD,share:SHARE,prem:PREM,monthly:MONTHLY,files:FILES,family:FAMILY,txns:mfTxns}; let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'})); a.download='RAJA_BACKUP.json'; a.click(); }
+function restoreBackup(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ try{ let d=JSON.parse(r.result); MF=d.mf||MF; FD=d.fd||FD; NCD=d.ncd||NCD; SHARE=d.share||SHARE; PREM=d.prem||PREM; MONTHLY=d.monthly||MONTHLY; if(d.txns) mfTxns=d.txns; saveAll(); saveTxns(); render(); renderFD(); renderNCD(); renderShare(); renderPrem(); renderMonthly(); alert('RESTORE DONE'); }catch(err){ alert('Backup ફાઈલ ખરાબ છે'); } }; r.readAsText(f); }
+
+// ===== SIP + LEDGER + XIRR =====
+async function loadSipSchemes(q){ if(!q||q.length<3) return; let dl=document.getElementById('sipSchemeList'); if(!dl) return; try{ let r=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q)); let j=await r.json(); dl.innerHTML=j.map(s=>'<option value="'+s.schemeName+'">').join(''); }catch(e){} }
+let mfTxns = JSON.parse(localStorage.getItem('mfTxns_v2')||'[]');
+let sipEditIdx=-1, txnEditIdx=-1;
+function saveTxns(){ localStorage.setItem('mfTxns_v2',JSON.stringify(mfTxns)); }
+function calcMF_XIRR(){ if(!mfTxns.length) return 0; let flows=mfTxns.map(t=>({d:new Date(t.date),amt: t.type==='Sell' ? Number(t.amt) : -Number(t.amt)})); let c=calcTotals(); if(c.tot>0) flows.push({d:new Date(),amt:c.tot}); if(flows.length<2) return 0; let t0=flows[0].d; let f=r=>flows.reduce((s,x)=>s+x.amt/Math.pow(1+r,(x.d-t0)/(365*86400000)),0); let r=0.1; for(let i=0;i<50;i++){ let h=0.0001; let d=(f(r+h)-f(r-h))/(2*h); if(!d) break; let nr=r-f(r)/d; if(Math.abs(nr-r)<0.000001) break; r=nr; if(r<-0.9) r=-0.9; if(r>10) r=10; } return r*100; }
+function addSIP(){ let scheme=document.getElementById('sipScheme').value.trim(); let type=document.getElementById('sipType').value; let amt=document.getElementById('sipAmount').value; let dedDate=document.getElementById('sipDate').value; let start=document.getElementById('sipStart').value; let email=document.getElementById('sipEmail')?document.getElementById('sipEmail').value:''; if(!scheme){alert('Scheme પસંદ કરો');return;} if(!amt||!dedDate||!start){alert('Amount, Deduction Date, Starting Date ભરો');return;} let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let obj={scheme:scheme,type:type,amount:Number(amt),dedDate:dedDate,start:start,email:email}; if(sipEditIdx>=0){ sips[sipEditIdx]=obj; sipEditIdx=-1; } else sips.push(obj); localStorage.setItem('sips',JSON.stringify(sips)); renderSIPs(); checkSipReminder(true); ['sipAmount','sipDate','sipStart'].forEach(id=>document.getElementById(id).value=''); alert('SIP Saved - '+scheme); }
+function renderSIPs(){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let box=document.getElementById('sipList'); if(!box) return; let sipTotal=sips.reduce((a,s)=>a+Number(s.amount||0),0); let tbox=document.getElementById('sipTotalBox'); if(tbox) tbox.textContent='Total Monthly SIP: Rs '+sipTotal; if(!sips.length){box.innerHTML='હજુ કોઈ SIP નથી';return;} box.innerHTML=sips.map((s,i)=>`<div style="border:1px solid #ccc;padding:10px;border-radius:8px;margin-bottom:8px"><b>${s.scheme}</b><br>${s.type} - Rs ${s.amount} - Date: ${s.dedDate} - Start: ${s.start}<br><button onclick="editSIP(${i})" style="background:#1565C0;color:#fff;border:none;padding:6px 12px;border-radius:6px;margin-top:6px;margin-right:6px">EDIT</button><button onclick="delSIP(${i})" style="background:red;color:#fff;border:none;padding:6px 12px;border-radius:6px;margin-top:6px">DELETE</button></div>`).join(''); }
+function editSIP(i){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let s=sips[i]; if(!s) return; sipEditIdx=i; document.getElementById('sipScheme').value=s.scheme; document.getElementById('sipType').value=s.type; document.getElementById('sipAmount').value=s.amount; document.getElementById('sipDate').value=s.dedDate; document.getElementById('sipStart').value=s.start; if(document.getElementById('sipEmail')) document.getElementById('sipEmail').value=s.email||''; window.scrollTo(0,0); alert('SIP Edit - બદલીને ADD SIP દબાવો'); }
+function delSIP(i){ if(!confirm('SIP DELETE કરવું છે?')) return; if(!confirm('PAKKU? SIP Delete થઈ જશે!')) return; let sips=JSON.parse(localStorage.getItem('sips')||'[]'); sips.splice(i,1); localStorage.setItem('sips',JSON.stringify(sips)); renderSIPs(); alert('SIP Deleted'); }
+function checkSipReminder(manual){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); if(!sips.length) return; let today=new Date(); today.setHours(0,0,0,0); let msgs=[]; sips.forEach(s=>{ let d=Number(s.dedDate||0); if(!d) return; let next=new Date(today.getFullYear(),today.getMonth(),d); if(next<today) next=new Date(today.getFullYear(),today.getMonth()+1,d); let diff=Math.ceil((next-today)/(1000*60*60*24)); if(diff===2||diff===0){ msgs.push(s.scheme+' - Rs '+s.amount+' - '+next.toLocaleDateString('en-IN')); if(diff===2&&s.email){ let body=encodeURIComponent('Jay Swaminarayan - SIP Reminder:\n\n'+s.scheme+' - Rs '+s.amount+' - Date '+next.toLocaleDateString('en-IN')+'\n2 દિવસમાં SIP કપાશે, ખાતામાં પૈસા રાખો.'); window.open('mailto:'+s.email+'?subject='+encodeURIComponent('SIP Reminder - Raja Parivar')+'&body='+body,'_blank'); } } }); if(msgs.length&&manual) alert('🔔 SIP Reminder:\n'+msgs.join('\n')); }
+function addMFTransaction(){ let fund=document.getElementById('txnFund').value; let type=document.getElementById('txnType').value; let date=document.getElementById('txnDate').value; let amt=Number(document.getElementById('txnAmt').value); let units=Number(document.getElementById('txnUnits').value); let nav=Number(document.getElementById('txnNav').value); if(!fund||!date||!amt||!units){alert('Fund + Date + Amount + Units લખો');return;} if(!nav&&amt&&units) nav=amt/units; let obj={fund,type,date,amt,units,nav}; if(txnEditIdx>=0){ mfTxns[txnEditIdx]=obj; txnEditIdx=-1; } else mfTxns.push(obj); saveTxns(); renderTxns(); renderMFMonthlyAnalysis(); render(); alert('Transaction Saved Raja!'); }
+function renderTxns(){ let box=document.getElementById('txnList'); if(!box) return; let sel=document.getElementById('txnFund'); if(sel&&MF){ sel.innerHTML=MF.map((m,i)=>'<option value="'+m.name+'">'+m.name+' - '+m.owner+'</option>').join(''); } if(!mfTxns.length){box.innerHTML='<div class="small">હજુ કોઈ Purchase/Sell નથી.</div>';return;} box.innerHTML=mfTxns.map((t,i)=>`<div class="item"><b>${t.fund}</b> - ${t.type}<br>Date: ${t.date} | Rs ${Number(t.amt).toLocaleString('en-IN')} | Units: ${t.units} | NAV: ${t.nav}<br><button class="btnEdit" style="padding:6px 12px" onclick="editTxn(${i})">EDIT</button><button class="btnDel" style="padding:6px 12px" onclick="delTxn(${i})">DELETE</button></div>`).join('')+'<div class="small"><b>MF XIRR (Ledger પરથી): '+calcMF_XIRR().toFixed(1)+'%</b></div>'; }
+function editTxn(i){ let t=mfTxns[i]; txnEditIdx=i; document.getElementById('txnFund').value=t.fund; document.getElementById('txnType').value=t.type; document.getElementById('txnDate').value=t.date; document.getElementById('txnAmt').value=t.amt; document.getElementById('txnUnits').value=t.units; document.getElementById('txnNav').value=t.nav; alert('Transaction Edit - બદલીને ADD TRANSACTION દબાવો'); }
+function delTxn(i){ if(!confirm('Transaction DELETE કરવું છે?')) return; if(!confirm('PAKKU? Portfolio + XIRR બદલાઈ જશે!')) return; mfTxns.splice(i,1); saveTxns(); renderTxns(); renderMFMonthlyAnalysis(); render(); alert('Transaction Deleted'); }
+function renderMFMonthlyAnalysis(){ let el=document.getElementById('mfMonthlyAnalysis'); if(!el) return; if(!mfTxns.length){el.innerHTML='<div class="small">હજુ કોઈ Transaction નથી.</div>';return;} let map={}; mfTxns.forEach(t=>{ let k=t.date.slice(0,7); if(!map[k]) map[k]={p:0,s:0,pc:0,sc:0}; if(t.type==='Sell'){map[k].s+=Number(t.amt); map[k].sc++;} else {map[k].p+=Number(t.amt); map[k].pc++;} }); let keys=Object.keys(map).sort(); el.innerHTML='<table><tr><th>મહિનો</th><th>Purchase</th><th>Sell</th><th>Net</th></tr>'+keys.map(k=>'<tr><td><b>'+k+'</b></td><td class="blue">Rs '+map[k].p.toLocaleString('en-IN')+' ('+map[k].pc+')</td><td class="red">Rs '+map[k].s.toLocaleString('en-IN')+' ('+map[k].sc+')</td><td><b>Rs '+(map[k].p-map[k].s).toLocaleString('en-IN')+'</b></td></tr>').join('')+'</table>'; }
+
+// ===== FD - QUARTERLY FIX =====
 let fdEditIdx=-1;
-function getFamilyList(){ let s=new Set(["Rajendra","Komal"]); familyMembers.forEach(x=>s.add(x)); MF.forEach(m=>{ if(m.folio){ if(m.folio.toLowerCase().includes('rajendra')) s.add('Rajendra'); if(m.folio.toLowerCase().includes('komal')) s.add('Komal'); } }); return [...s]; }
-function renderFamily(){ let el=document.getElementById('famList'); if(!el) return; el.innerHTML=getFamilyList().map((n,i)=>'<div class="item"><b>'+n+'</b> '+(i<2?'<span class="small">- Fix - કાઢી ન શકાય</span> <button class="btnEdit" style="padding:6px 12px;font-size:13px" onclick="editFamilyMember(\''+n+'\')">EDIT</button>':'<button class="btnEdit" style="padding:6px 12px;font-size:13px" onclick="editFamilyMember(\''+n+'\')">EDIT</button> <button class="btnDel" style="padding:6px 12px;font-size:13px" onclick="deleteFamilyMember(\''+n+'\')">DELETE</button>')+'</div>').join(''); let so=document.getElementById('sOwner'); if(so) so.innerHTML=getFamilyList().map(n=>'<option>'+n+'</option>').join(''); let po=document.getElementById('pOwner'); if(po) po.innerHTML=getFamilyList().map(n=>'<option>'+n+'</option>').join(''); }
-function addFamilyMember(){ let v=document.getElementById('famNewName').value.trim(); if(!v){alert('નામ લખો રાજા');return;} if(getFamilyList().includes(v)){alert('આ નામ પહેલેથી છે');return;} familyMembers.push(v); localStorage.setItem('familyMembers',JSON.stringify(familyMembers)); document.getElementById('famNewName').value=''; renderFamily(); saveToCloud(); alert('Family Member Added: '+v); }
-function deleteFamilyMember(n){ if(!confirm('Delete '+n+' ?'))return; familyMembers=familyMembers.filter(x=>x!==n); localStorage.setItem('familyMembers',JSON.stringify(familyMembers)); renderFamily(); saveToCloud(); }
-function renderChart(){ let c=calcTotals(); let ncdVal=ncds.reduce((s,x)=>s+Number(x.amount||0),0); let shareVal=shares.reduce((s,x)=>s+shareCalc(x).remVal,0); let fdVal=FD.reduce((s,x)=>s+Number(x.amt||0),0); let tot=c.tot+fdVal+ncdVal+Math.round(shareVal); if(!tot) tot=1; let rows=[['MF',c.tot,'#1B5E20'],['FD',fdVal,'#0D47A1'],['NCD',ncdVal,'#FF8C00'],['SHARE',Math.round(shareVal),'#6A1B9A']]; let el=document.getElementById('chartBox'); if(el) el.innerHTML=rows.map(r=>'<div class="barRow"><div class="barLabel">'+r[0]+'</div><div class="barBg"><div class="barFill" style="width:'+Math.round(r[1]/tot*100)+'%;background:'+r[2]+'"></div></div><div style="width:90px;text-align:right;font-weight:bold">'+Math.round(r[1]/tot*100)+'%</div></div><div class="small">'+r[0]+' : Rs '+Math.round(r[1]).toLocaleString('en-IN')+'</div>').join(''); }
-function saveFileAttachment(){ let cat=document.getElementById('fileCat').value; let nm=document.getElementById('fileName').value.trim(); let f=document.getElementById('fileInput').files[0]; if(!nm){alert('નામ લખો');return;} if(!f){alert('ફાઈલ પસંદ કરો');return;} if(f.size>1500000){alert('ફાઈલ 1.5 MB થી નાની રાખો રાજા, નહીંતર એપ ભારે થશે');return;} let r=new FileReader(); r.onload=()=>{ fileAttachments.push({cat:cat,name:nm,date:new Date().toISOString().slice(0,10),data:r.result,type:f.type}); localStorage.setItem('fileAttachments',JSON.stringify(fileAttachments)); document.getElementById('fileName').value=''; document.getElementById('fileInput').value=''; renderFiles(); alert('File Saved Raja!'); }; r.readAsDataURL(f); }
-function renderFiles(){ let el=document.getElementById('fileList'); if(!el) return; if(!fileAttachments.length){el.innerHTML='<div class="small">હજુ કોઈ ફાઈલ નથી.</div>';return;} el.innerHTML=fileAttachments.map((x,i)=>'<div class="item"><b>'+x.cat+' - '+x.name+'</b><br>Date: '+x.date+'<br>'+(x.type&&x.type.includes('pdf')?'<a href="'+x.data+'" target="_blank" style="font-weight:bold;color:#0D47A1">📄 PDF ખોલો</a>':'<img src="'+x.data+'" style="width:100%;max-width:300px;border-radius:10px;margin-top:6px">')+'<br><button class="btnDel" style="padding:8px 14px" onclick="deleteFileAttachment('+i+')">DELETE</button></div>').join(''); }
-function deleteFileAttachment(i){ if(!confirm('Delete This File?'))return; fileAttachments.splice(i,1); localStorage.setItem('fileAttachments',JSON.stringify(fileAttachments)); renderFiles(); }
-function updateGrandTotal(){ try{ let c=calcTotals(); let shareVal=shares.reduce((s,x)=>s+shareCalc(x).remVal,0); let ncdVal=ncds.reduce((s,x)=>s+Number(x.amount||0),0); let fdVal=FD.reduce((s,x)=>s+Number(x.amt||0),0); let el=document.getElementById('tAll'); if(el) el.textContent='Rs '+(c.tot+fdVal+ncdVal+Math.round(shareVal)).toLocaleString('en-IN'); let sv=document.getElementById('tShareVal'); if(sv) sv.textContent='Rs '+Math.round(shareVal).toLocaleString('en-IN'); let nv=document.getElementById('tNCDVal'); if(nv) nv.textContent='Rs '+ncdVal.toLocaleString('en-IN'); let fv=document.getElementById('tFDVal'); if(fv) fv.textContent='Rs '+fdVal.toLocaleString('en-IN'); renderChart(); }catch(e){} }
-function handleImportFile(ev){ let f=ev.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); if(!d || (!d.MF && !d.shares && !d.prems && !d.ncds)){ alert('Aa BACKUP file nathi'); return; } if(!confirm('IMPORT karvu?')) return; if(d.MF) MF=d.MF; if(d.MONTHLY) MONTHLY=d.MONTHLY; if(d.FD) FD=d.FD; if(d.ncds){ ncds=d.ncds; localStorage.setItem('ncds',JSON.stringify(ncds)); } if(d.shares){ shares=d.shares; localStorage.setItem('shares_v2',JSON.stringify(shares)); } if(d.prems){ prems=d.prems; localStorage.setItem('prems_v2',JSON.stringify(prems)); } if(d.premTypes){ premTypes=d.premTypes; localStorage.setItem('premTypes',JSON.stringify(premTypes)); } if(d.familyMembers){ familyMembers=d.familyMembers; localStorage.setItem('familyMembers',JSON.stringify(familyMembers)); } if(d.fileAttachments){ fileAttachments=d.fileAttachments; localStorage.setItem('fileAttachments',JSON.stringify(fileAttachments)); } render(); renderFD(); renderNCD(); renderShare(); renderPrem(); renderMonthly(); renderFamily(); renderFiles(); updateGrandTotal(); saveToCloud(); alert('IMPORT Thai Gayu Raja!'); }catch(e){ alert('File kharab che'); } }; r.readAsText(f); ev.target.value=''; }
-let ncds = JSON.parse(localStorage.getItem('ncds') || '[]');
-function fillNcdOwnerDropdown(selected){
-  let el = document.getElementById('fOwner');
-  if(!el) return;
-  el.innerHTML = getFamilyList().map(n=>'<option'+(n===selected?' selected':'')+'>'+n+'</option>').join('');
-}
-function showNcdForm(){document.getElementById('ncdFormTitle').innerText='ADD NEW NCD';['fCompany','fIsin','fCoupon','fRating','fQty','fAmount','fInvDate','fMatDate','fMatAmount'].forEach(id=>document.getElementById(id).value='');fillNcdOwnerDropdown();document.getElementById('ncdForm').style.display='block';}
-function saveNcdForm(){let n={owner:document.getElementById('fOwner').value,company:document.getElementById('fCompany').value,isin:document.getElementById('fIsin').value,coupon:document.getElementById('fCoupon').value,rating:document.getElementById('fRating').value,qty:document.getElementById('fQty').value,amount:Number(document.getElementById('fAmount').value),invDate:document.getElementById('fInvDate').value,matDate:document.getElementById('fMatDate').value,matAmount:Number(document.getElementById('fMatAmount').value),payout:document.getElementById('fPayout').value,intDate:Number(document.getElementById('fIntDate').value||5)};if(!n.owner||!n.company){alert('Please Enter Owner + Company');return;}let ei=document.getElementById('ncdForm').dataset.editIdx;if(ei!==undefined&&ei!==''&&ncds[Number(ei)]){ncds[Number(ei)]=n;}else{ncds.push(n);}document.getElementById('ncdForm').dataset.editIdx='';localStorage.setItem('ncds',JSON.stringify(ncds));document.getElementById('ncdForm').style.display='none';renderNCD();saveToCloud();}
-function editNCD(realIdx){let n=ncds[realIdx];document.getElementById('ncdFormTitle').innerText='EDIT NCD';fillNcdOwnerDropdown(n.owner);document.getElementById('fCompany').value=n.company;document.getElementById('fIsin').value=n.isin;document.getElementById('fCoupon').value=n.coupon;document.getElementById('fRating').value=n.rating;document.getElementById('fQty').value=n.qty;document.getElementById('fAmount').value=n.amount;document.getElementById('fInvDate').value=n.invDate;document.getElementById('fMatDate').value=n.matDate;document.getElementById('fMatAmount').value=n.matAmount;document.getElementById('fPayout').value=n.payout;document.getElementById('fIntDate').value=n.intDate||5;document.getElementById('ncdForm').style.display='block';document.getElementById('ncdForm').dataset.editIdx=realIdx;}
-function deleteNCD(realIdx){if(!confirm('Delete This NCD?'))return;ncds.splice(realIdx,1);localStorage.setItem('ncds',JSON.stringify(ncds));renderNCD();saveToCloud();}
-function getNcdColor(d){let diff=(new Date(d)-new Date())/(1000*60*60*24);if(diff<0)return 'background:#ffcccc';if(diff<=7)return 'background:#ff9999';if(diff<=30)return 'background:#ffcc99';if(diff<=90)return 'background:#ffff99';return 'background:#ccffcc';}
-function checkNcdInterestReminder(manual){let box=document.getElementById('ncdReminderBox');let txt=document.getElementById('ncdReminderText');if(!box||!txt)return;let today=new Date();today.setHours(0,0,0,0);let msgs=[];ncds.forEach(n=>{let d=Number(n.intDate||5);if(!d||d<1)d=5;if(d>31)d=31;let mat=new Date(n.matDate);if(isNaN(mat))return;let next=new Date(today.getFullYear(),today.getMonth(),d);if(next<today)next=new Date(today.getFullYear(),today.getMonth()+1,d);if(n.payout==='Quarterly'){while(next<today)next.setMonth(next.getMonth()+3);}if(n.payout==='Yearly'){while(next<today)next.setFullYear(next.getFullYear()+1);}if(n.payout==='On Maturity'){next=new Date(mat);}let diff=Math.ceil((next-today)/(1000*60*60*24));let ds=next.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});if(diff===0)msgs.push(`<b>🔴 આજે વ્યાજ આવે છે:</b> ${n.company} - ${n.owner} - Rs ${n.amount} (Coupon ${n.coupon}%)`);else if(diff>0&&diff<=7)msgs.push(`<b>🟡 ${diff} દિવસમાં વ્યાજ આવશે (${ds}):</b> ${n.company} - ${n.owner}`);let mDiff=Math.ceil((mat-today)/(1000*60*60*24));if(mDiff===30||mDiff===7||mDiff===0)msgs.push(`<b>🔔 Maturity:</b> ${n.company} ${mDiff===0?'આજે':mDiff+' દિવસમાં'} (${mat.toLocaleDateString('en-IN')})`);});if(msgs.length){box.style.display='block';txt.innerHTML=msgs.join('<br><br>');}else{box.style.display='none';if(manual)alert('આવતા 7 દિવસમાં કોઈ NCD વ્યાજ નથી.');}}
-function renderNCD(){let oF=(document.getElementById('ncdSearchOwner').value||'').toLowerCase();let cF=(document.getElementById('ncdSearchCompany').value||'').toLowerCase();let list=ncds.map((n,idx)=>({...n,_real:idx})).filter(n=>n.owner.toLowerCase().includes(oF)&&n.company.toLowerCase().includes(cF)).sort((a,b)=>new Date(a.matDate)-new Date(b.matDate));let html='';let tI=0,tM=0;list.forEach((n)=>{tI+=Number(n.amount||0);tM+=Number(n.matAmount||0);html+=`<div style="${getNcdColor(n.matDate)};padding:10px;margin:5px;border:1px solid #000"><b>${n.owner} | ${n.company}</b><br>ISIN: ${n.isin} | Coupon: ${n.coupon}% | Rating: ${n.rating} | Qty: ${n.qty}<br>Investment: Rs ${n.amount} | Date: ${n.invDate} | Maturity: ${n.matDate} | Maturity Amount: Rs ${n.matAmount}<br>Payout: ${n.payout} | Int Date: ${n.intDate||5} તારીખે<br><button onclick="editNCD(${n._real})">EDIT</button> <button onclick="deleteNCD(${n._real})">DELETE</button></div>`;});document.getElementById('ncdList').innerHTML=html;document.getElementById('ncdTotalInvested').innerText=tI;document.getElementById('ncdTotalMaturity').innerText=tM;document.getElementById('ncdCount').innerText=list.length;document.getElementById('ncdAnaInvested').innerText=tI;let w=list.reduce((s,n)=>s+(Number(n.amount||0)*parseFloat(n.coupon||0)),0)/(tI||1);document.getElementById('ncdAnaYield').innerText=w.toFixed(2);document.getElementById('ncdAnaNext').innerText=list.length?list[0].matDate+' - '+list[0].company:'-';let tv=document.getElementById('tNCDVal');if(tv)tv.textContent='Rs '+tI.toLocaleString('en-IN');updateGrandTotal();checkNcdInterestReminder(false);}
-function saveNcdEmail(){localStorage.setItem('ncdEmail',document.getElementById('ncdEmail').value);alert('Email Saved');}
-let shares = JSON.parse(localStorage.getItem('shares_v2')||'[]');
-if(!shares.length){
-shares=[
-{name:"TCS",owner:"Rajendra",cmp:2581.20,buys:[{date:"2026-11-26",qty:12,price:3538.86}],sells:[]},
-{name:"NSE",owner:"Rajendra",cmp:4266.00,buys:[{date:"2026-11-26",qty:8,price:1785.00}],sells:[]},
-{name:"HDFCBANK",owner:"Rajendra",cmp:864.25,buys:[{date:"2026-11-26",qty:220,price:58.24}],sells:[]},
-{name:"GOLDBEES",owner:"Rajendra",cmp:101.60,buys:[{date:"2026-11-26",qty:400,price:193.46}],sells:[]},
-{name:"IREDA",owner:"Rajendra",cmp:27.40,buys:[{date:"2026-11-26",qty:600,price:30.04}],sells:[]},
-{name:"NMDC",owner:"Rajendra",cmp:67.20,buys:[{date:"2026-11-26",qty:600,price:30.04}],sells:[]},
-{name:"IRFC",owner:"Rajendra",cmp:81.94,buys:[{date:"2026-11-26",qty:150,price:204.90}],sells:[]},
-{name:"97CQAGBL28-ND",owner:"Rajendra",cmp:1023.00,buys:[{date:"2026-11-26",qty:200,price:1023.00}],sells:[]},
-{name:"CPSEETF",owner:"Rajendra",cmp:91.16,buys:[{date:"2026-11-26",qty:320,price:91.16}],sells:[]},
-{name:"RELIANCE",owner:"Rajendra",cmp:1375.00,buys:[{date:"2026-11-26",qty:57,price:1353.81}],sells:[]},
-{name:"BAJAJHFL",owner:"Rajendra",cmp:80.19,buys:[{date:"2026-11-26",qty:200,price:161.94}],sells:[]},
-{name:"1125GSFSB39",owner:"Rajendra",cmp:103940.00,buys:[{date:"2026-11-26",qty:1,price:103940.00}],sells:[]},
-{name:"905MFL28",owner:"Rajendra",cmp:992.00,buys:[{date:"2026-11-26",qty:3,price:992.00}],sells:[]},
-{name:"915APSFC30-ND",owner:"Rajendra",cmp:105269.00,buys:[{date:"2026-11-26",qty:700,price:68.40}],sells:[]},
-{name:"ALLCARGO",owner:"Rajendra",cmp:41.51,buys:[{date:"2026-11-26",qty:100,price:375.02}],sells:[]},
-{name:"TATAPOWER",owner:"Rajendra",cmp:322.65,buys:[{date:"2026-11-26",qty:200,price:288.84}],sells:[]},
-{name:"HUDCO",owner:"Rajendra",cmp:154.61,buys:[{date:"2026-11-26",qty:31,price:345.65}],sells:[]},
-{name:"RECLTD",owner:"Rajendra",cmp:297.30,buys:[{date:"2026-11-26",qty:600,price:30.26}],sells:[]},
-{name:"IRB",owner:"Rajendra",cmp:17.25,buys:[{date:"2026-11-26",qty:100,price:53.05}],sells:[]},
-{name:"LANCER",owner:"Rajendra",cmp:10.82,buys:[{date:"2026-11-26",qty:70,price:166.78}],sells:[]},
-{name:"IOC",owner:"Rajendra",cmp:144.40,buys:[{date:"2026-11-26",qty:700,price:8.25}],sells:[]},
-{name:"AGL",owner:"Rajendra",cmp:12.57,buys:[{date:"2026-11-26",qty:1,price:5775.12}],sells:[]}
-];
-localStorage.setItem('shares_v2',JSON.stringify(shares));
-}
-let shareFilter='All'; let shareEditIdx=-1;
-function shareCalc(s){ let bQ=s.buys.reduce((a,b)=>a+Number(b.qty||0),0); let bA=s.buys.reduce((a,b)=>a+Number(b.qty||0)*Number(b.price||0),0); let sQ=s.sells.reduce((a,b)=>a+Number(b.qty||0),0); let sA=s.sells.reduce((a,b)=>a+Number(b.qty||0)*Number(b.price||0),0); let remQ=bQ-sQ; let avg=bQ?bA/bQ:0; let realised=sA - sQ*avg; let cmp=Number(s.cmp||0)|| (s.buys.length?Number(s.buys[s.buys.length-1].price):0); let unrealised=remQ*(cmp-avg); return {bQ,bA,sQ,sA,remQ,avg,realised,unrealised,cmp,remVal:remQ*cmp}; }
-function calcXIRR(s){ let flows=[]; s.buys.forEach(b=>flows.push({d:new Date(b.date),amt:-Number(b.qty)*Number(b.price)})); s.sells.forEach(b=>flows.push({d:new Date(b.date),amt:Number(b.qty)*Number(b.price)})); let c=shareCalc(s); if(c.remQ>0) flows.push({d:new Date(),amt:c.remVal}); if(flows.length<2) return 0; let t0=flows[0].d; let f=r=>flows.reduce((sum,x)=>sum+x.amt/Math.pow(1+r,(x.d-t0)/(365*86400000)),0); let r=0.1; for(let i=0;i<50;i++){ let h=0.0001; let d=(f(r+h)-f(r-h))/(2*h); if(!d) break; let nr=r-f(r)/d; if(Math.abs(nr-r)<0.000001) break; r=nr; if(r<-0.9) r=-0.9; if(r>10) r=10; } return r*100; }
-function showShareForm(){ shareEditIdx=-1; document.getElementById('shareFormTitle').innerText='ADD NEW SHARE'; document.getElementById('sName').value=''; document.getElementById('sOwner').value='Rajendra'; document.getElementById('sCMP').value=''; document.getElementById('sBuyList').innerHTML=''; document.getElementById('sSellList').innerHTML=''; addShareTxnRow('BUY'); addShareTxnRow('SELL'); document.getElementById('shareForm').style.display='block'; setTimeout(initShareAutocomplete,100); }
-function addShareTxnRow(type){ let box=document.getElementById(type==='BUY'?'sBuyList':'sSellList'); let div=document.createElement('div'); div.style.cssText='border:1px solid #ddd;padding:8px;border-radius:8px;margin:6px 0'; div.innerHTML=`<label>Date</label><input type="date" class="txn-date" value="${new Date().toISOString().slice(0,10)}"><label>Qty</label><input type="number" step="any" class="txn-qty" placeholder="Qty"><label>Price</label><input type="number" step="any" class="txn-price" placeholder="Price"><button type="button" onclick="this.parentElement.remove()" style="margin-top:6px;background:#eee;border:none;padding:8px 12px;border-radius:6px">Remove</button>`; box.appendChild(div); }
-function collectTxns(id){ let arr=[]; document.querySelectorAll('#'+id+' > div').forEach(d=>{ let date=d.querySelector('.txn-date').value, qty=Number(d.querySelector('.txn-qty').value), price=Number(d.querySelector('.txn-price').value); if(date && qty>0 && price>0) arr.push({date,qty,price}); }); return arr; }
-function saveShareForm(){ let name=document.getElementById('sName').value.trim(); if(!name){alert('Enter Share Name');return;} let buys=collectTxns('sBuyList'); let sells=collectTxns('sSellList'); if(!buys.length && !sells.length){alert('Add at least 1 BUY or SELL');return;} let obj={name,owner:document.getElementById('sOwner').value,cmp:Number(document.getElementById('sCMP').value)||0,buys,sells}; if(shareEditIdx>=0) shares[shareEditIdx]=obj; else shares.push(obj); localStorage.setItem('shares_v2',JSON.stringify(shares)); document.getElementById('shareForm').style.display='none'; renderShare(); saveToCloud(); }
-function editShare(i){ let s=shares[i]; shareEditIdx=i; document.getElementById('shareFormTitle').innerText='EDIT SHARE'; document.getElementById('sName').value=s.name; document.getElementById('sOwner').value=s.owner; document.getElementById('sCMP').value=s.cmp||''; document.getElementById('sBuyList').innerHTML=''; document.getElementById('sSellList').innerHTML=''; s.buys.forEach(b=>{addShareTxnRow('BUY'); let d=document.querySelector('#sBuyList > div:last-child'); d.querySelector('.txn-date').value=b.date; d.querySelector('.txn-qty').value=b.qty; d.querySelector('.txn-price').value=b.price;}); s.sells.forEach(b=>{addShareTxnRow('SELL'); let d=document.querySelector('#sSellList > div:last-child'); d.querySelector('.txn-date').value=b.date; d.querySelector('.txn-qty').value=b.qty; d.querySelector('.txn-price').value=b.price;}); if(!s.buys.length) addShareTxnRow('BUY'); if(!s.sells.length) addShareTxnRow('SELL'); document.getElementById('shareForm').style.display='block'; setTimeout(initShareAutocomplete,100); }
-function deleteShare(i){ if(!confirm('Delete '+shares[i].name+' ?'))return; shares.splice(i,1); localStorage.setItem('shares_v2',JSON.stringify(shares)); renderShare(); saveToCloud(); }
-function setShareFilter(f){ shareFilter=f; ['All','Raj','Kom','Prof','Loss','Hold'].forEach(k=>{let e=document.getElementById('shF'+k); if(e) e.className='chip';}); let map={All:'shFAll',Rajendra:'shFRaj',Komal:'shFKom',Profit:'shFProf',Loss:'shFLoss',Holding:'shFHold'}; document.getElementById(map[f]).className='chip active'; renderShare(); }
-function renderShare(){ let search=(document.getElementById('shareSearch').value||'').toLowerCase(); let list=shares.filter(s=>{ if(search && !s.name.toLowerCase().includes(search)) return false; if(shareFilter==='Rajendra' && s.owner!=='Rajendra') return false; if(shareFilter==='Komal' && s.owner!=='Komal') return false; let c=shareCalc(s); if(shareFilter==='Profit' && (c.realised+c.unrealised)<0) return false; if(shareFilter==='Loss' && (c.realised+c.unrealised)>=0) return false; if(shareFilter==='Holding' && c.remQ<=0) return false; return true; }); let tB=0,tS=0,tR=0,tReal=0,tUn=0; shares.forEach(s=>{let c=shareCalc(s); tB+=c.bA; tS+=c.sA; tR+=c.remVal; tReal+=c.realised; tUn+=c.unrealised;}); document.getElementById('shareCount').textContent=shares.length; document.getElementById('shareBuyTot').textContent=Math.round(tB).toLocaleString('en-IN'); document.getElementById('shareSellTot').textContent=Math.round(tS).toLocaleString('en-IN'); document.getElementById('shareRemVal').textContent=Math.round(tR).toLocaleString('en-IN'); document.getElementById('shareRealised').textContent='Rs '+Math.round(tReal).toLocaleString('en-IN'); document.getElementById('shareUnrealised').textContent='Rs '+Math.round(tUn).toLocaleString('en-IN'); let sv=document.getElementById('tShareVal'); if(sv) sv.textContent='Rs '+Math.round(tR).toLocaleString('en-IN'); let sg=document.getElementById('tShareGain'); if(sg) sg.textContent='Gain Rs '+(Math.round(tReal+tUn)).toLocaleString('en-IN'); let html=''; list.forEach((s,idx)=>{ let realIdx=shares.indexOf(s); let c=shareCalc(s); let xirr=calcXIRR(s); let cls=(c.realised+c.unrealised)>=0?'green':'red'; let buyRows=s.buys.map(b=>`<tr><td>${b.date}</td><td>BUY</td><td>${b.qty}</td><td>${b.price}</td><td>${(b.qty*b.price).toLocaleString('en-IN')}</td></tr>`).join(''); let sellRows=s.sells.map(b=>`<tr><td>${b.date}</td><td>SELL</td><td>${b.qty}</td><td>${b.price}</td><td>${(b.qty*b.price).toLocaleString('en-IN')}</td></tr>`).join(''); html+=`<div class="card"><div class="item"><b>${s.name} - ${s.owner}</b><br>Buy: ${c.bQ} Qty | Rs ${Math.round(c.bA).toLocaleString('en-IN')}<br>Sell: ${c.sQ} Qty | Rs ${Math.round(c.sA).toLocaleString('en-IN')}<br>Remaining: <b>${c.remQ} Qty</b> | Avg Price: Rs ${c.avg.toFixed(2)} | CMP: Rs ${c.cmp}<br>Realised: Rs ${Math.round(c.realised).toLocaleString('en-IN')} | Unrealised: Rs ${Math.round(c.unrealised).toLocaleString('en-IN')}<br><b class="${cls}">Total Profit: Rs ${Math.round(c.realised+c.unrealised).toLocaleString('en-IN')} | XIRR: ${xirr.toFixed(1)}%</b><div class="scrollX"><table><tr><th>Date</th><th>Type</th><th>Qty</th><th>Price</th><th>Total</th></tr>${buyRows}${sellRows}</table></div><button class="btnEdit" onclick="editShare(${realIdx})">EDIT</button><button class="btnDel" onclick="deleteShare(${realIdx})">DELETE</button></div></div>`; }); if(!list.length) html='<div class="card">No Share Found. + ADD NEW SHARE dabavo.</div>'; document.getElementById('shareList').innerHTML=html; updateGrandTotal(); }
-window.SYMBOL_MAP={'TCS':'TCS','NSE':'NSE','Infosys':'INFY','Reliance':'RELIANCE','RELIANCE':'RELIANCE','HDFC Bank':'HDFCBANK','HDFCBANK':'HDFCBANK','ICICI Bank':'ICICIBANK','Tata Motors':'TATAMOTORS','Bajaj Finance':'BAJFINANCE','BAJAJHFL':'BAJAJHFL','Titan':'TITAN','Asian Paints':'ASIANPAINT','Hindustan Unilever':'HINDUNILVR','ITC':'ITC','L&T':'LT','Maruti':'MARUTI','Axis Bank':'AXISBANK','Kotak Bank':'KOTAKBANK','SBI':'SBIN','Tata Steel':'TATASTEEL','Wipro':'WIPRO','Tech Mahindra':'TECHM','HCL Tech':'HCLTECH','Sun Pharma':'SUNPHARMA','Tata Power':'TATAPOWER','TATAPOWER':'TATAPOWER','Adani Enterprises':'ADANIENT','Adani Ports':'ADANIPORTS','Gold ETF':'GOLDBEES','GOLDBEES':'GOLDBEES','Nifty 50 ETF':'NIFTYBEES','IREDA':'IREDA','NMDC':'NMDC','IRFC':'IRFC','CPSEETF':'CPSEETF','ALLCARGO':'ALLCARGO','HUDCO':'HUDCO','RECLTD':'RECLTD','IRB':'IRB','LANCER':'LANCER','IOC':'IOC','AGL':'AGL'};
-let shareLiveRunning=false;
-async function fetchSharePriceWithTimeout(sym){
-  try{
-    if(!SHEET_URL) return 0;
-    let url = SHEET_URL + "?price=" + encodeURIComponent(sym) + "&t=" + Date.now();
-    let r = await fetch(url);
-    let t = await r.text();
-    let p = parseFloat(t);
-    if(p>0) return p;
-    return 0;
-  }catch(e){ return 0; }
-}
-async function updateShareLive(){
-  if(shareLiveRunning){ alert('SHARE LIVE already chalu che Raja, thodo wait karo'); return; }
-  if(!confirm('LIVE PRICE lavu che?')) return;
-  shareLiveRunning=true;
-  let st=document.getElementById('shareLiveStatus');
-  let updated=0, failed=[], skipped=[];
-  try{
-    for(let i=0;i<shares.length;i++){
-      let s=shares[i];
-      if(st) st.textContent='SHARE LIVE chalu che... '+(i+1)+'/'+shares.length+' - '+s.name;
-      let t=(s.type||'').toLowerCase();
-      if(t.includes('bond')){ skipped.push(s.name); continue; }
-      if(/^[0-9]/.test(s.name)){ skipped.push(s.name+' (BOND - SKIP)'); continue; }
-      if(s.name.toUpperCase()==='NSE'){ skipped.push('NSE (Unlisted - SKIP)'); continue; }
-      let sym=(window.SYMBOL_MAP && window.SYMBOL_MAP[s.name]) || s.name.toUpperCase().replace(/[^A-Z0-9]/g,'');
-      if(!sym){ failed.push(s.name); continue; }
-      let oldCmp=Number(s.cmp||0);
-      let price=await fetchSharePriceWithTimeout(sym);
-      if(price>0 && oldCmp>0 && Math.abs(price-oldCmp)/oldCmp>0.5){ failed.push(s.name+' (Galat Bhav - Juvo Rakhyo)'); }
-      else if(price>0){ s.cmp=price; s.price=price; updated++; }
-      else failed.push(s.name);
-      await new Promise(r=>setTimeout(r,250));
-    }
-  }catch(e){ failed.push('Error: '+e.message); }
-  shareLiveRunning=false;
-  try{ localStorage.setItem('shares_v2',JSON.stringify(shares)); }catch(e){}
-  try{ saveToCloud(); }catch(e){}
-  try{ renderShare(); }catch(e){}
-  if(st) st.textContent='SHARE LIVE Done: '+updated+' updated | Skip: '+skipped.length+' | Fail: '+failed.length;
-  alert('LIVE Done Raja! Updated: '+updated+' | Skip (BOND): '+skipped.join(', ')+' | Na aavya: '+failed.join(', '));
-}
-function exportShare(){ let csv='Share Name,Owner,Date,Type,Qty,Price,Total\n'; shares.forEach(s=>{ s.buys.forEach(b=>csv+=`"${s.name}",${s.owner},${b.date},BUY,${b.qty},${b.price},${b.qty*b.price}\n`); s.sells.forEach(b=>csv+=`"${s.name}",${s.owner},${b.date},SELL,${b.qty},${b.price},${b.qty*b.price}\n`); }); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-SHARE-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); }
-let premTypes = JSON.parse(localStorage.getItem('premTypes')||'["ULIP","LIFE","MEDICLAIM","MONEY BACK","VEHICLE","RETIREMENT","SHORT TERM"]');
-let prems = JSON.parse(localStorage.getItem('prems_v2')||'[]');
-let premFilter='All'; let premEditIdx=-1;
-function premColor(d){ let diff=(new Date(d)-new Date())/(1000*60*60*24); if(diff<0) return {bg:'#7B0000',color:'#fff',label:'⚫ OVERDUE - Due Date Passed'}; if(diff<=7) return {bg:'#FF5252',color:'#fff',label:'🔴 RED - 7 Days Left'}; if(diff<=30) return {bg:'#FFEB3B',color:'#000',label:'🟡 YELLOW - 1 Month Left'}; return {bg:'#C8E6C9',color:'#000',label:'🟢 GREEN - More than 1 Month'}; }
-function yearlyAmount(p){ if(p.freq==='MONTHLY') return Number(p.amount)*12; if(p.freq==='QUARTERLY') return Number(p.amount)*4; if(p.freq==='YEARLY' || p.freq==='ONE TIME') return Number(p.amount); return Number(p.amount); }
-function showPremForm(){ premEditIdx=-1; document.getElementById('premFormTitle').innerText='ADD NEW POLICY'; ['pName','pAmount','pDue','pMat','pEmail','pNote'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pOwner').value='Rajendra'; document.getElementById('pFreq').value='YEARLY'; document.getElementById('pPay').value='MANUAL'; refreshPremTypeSelect(); document.getElementById('premForm').style.display='block'; let dl=document.getElementById('premNameList'); if(dl) dl.innerHTML=[...new Set(prems.map(x=>x.name))].map(n=>`<option value="${n}">`).join(''); }
-function refreshPremTypeSelect(){ let sel=document.getElementById('pType'); if(sel) sel.innerHTML=premTypes.map(t=>`<option>${t}</option>`).join(''); let f=document.getElementById('premTypeFilter'); if(f){ let cur=f.value; f.innerHTML='<option value="">ALL TYPES</option>'+premTypes.map(t=>`<option>${t}</option>`).join(''); f.value=cur; } }
-function addPremType(){ let v=document.getElementById('pNewType').value.trim().toUpperCase(); if(!v) return; if(!premTypes.includes(v)){ premTypes.push(v); localStorage.setItem('premTypes',JSON.stringify(premTypes)); } refreshPremTypeSelect(); document.getElementById('pType').value=v; document.getElementById('pNewType').value=''; alert('New Type Added: '+v); }
-function savePremForm(){ let name=document.getElementById('pName').value.trim(); if(!name){alert('Enter Policy Name');return;} let amount=Number(document.getElementById('pAmount').value); if(!amount){alert('Enter Premium Amount');return;} let due=document.getElementById('pDue').value; if(!due){alert('Select Due Date');return;} let obj={name,owner:document.getElementById('pOwner').value,type:document.getElementById('pType').value,amount,freq:document.getElementById('pFreq').value,pay:document.getElementById('pPay').value,due,mat:document.getElementById('pMat').value,email:document.getElementById('pEmail').value,note:document.getElementById('pNote').value,photo:''}; let file=document.getElementById('pPhoto').files[0]; let done=()=>{ if(premEditIdx>=0) prems[premEditIdx]=obj; else prems.push(obj); localStorage.setItem('prems_v2',JSON.stringify(prems)); document.getElementById('premForm').style.display='none'; renderPrem(); saveToCloud(); }; if(file){ let r=new FileReader(); r.onload=()=>{obj.photo=r.result; done();}; r.readAsDataURL(file); } else { if(premEditIdx>=0 && prems[premEditIdx].photo) obj.photo=prems[premEditIdx].photo; done(); } }
-function editPrem(i){ let p=prems[i]; premEditIdx=i; document.getElementById('premFormTitle').innerText='EDIT POLICY'; refreshPremTypeSelect(); document.getElementById('pName').value=p.name; document.getElementById('pOwner').value=p.owner; document.getElementById('pType').value=p.type; document.getElementById('pAmount').value=p.amount; document.getElementById('pFreq').value=p.freq; document.getElementById('pPay').value=p.pay; document.getElementById('pDue').value=p.due; document.getElementById('pMat').value=p.mat||''; document.getElementById('pEmail').value=p.email||''; document.getElementById('pNote').value=p.note||''; document.getElementById('premForm').style.display='block'; }
-function deletePrem(i){ if(!confirm('Delete '+prems[i].name+' ?'))return; prems.splice(i,1); localStorage.setItem('prems_v2',JSON.stringify(prems)); renderPrem(); saveToCloud(); }
-function setPremFilter(f){ premFilter=f; ['All','Raj','Kom','Auto','Man','Month'].forEach(k=>{let e=document.getElementById('prF'+k); if(e) e.className='chip';}); let map={All:'prFAll',Rajendra:'prFRaj',Komal:'prFKom',AUTO:'prFAuto',MANUAL:'prFMan',ThisMonth:'prFMonth'}; document.getElementById(map[f]).className='chip active'; renderPrem(); }
-function renderPrem(){ refreshPremTypeSelect(); let search=(document.getElementById('premSearch').value||'').toLowerCase(); let typeF=document.getElementById('premTypeFilter').value||''; let now=new Date(); let sorted=[...prems].sort((a,b)=>new Date(a.due)-new Date(b.due)); let list=sorted.filter(p=>{ if(search && !p.name.toLowerCase().includes(search)) return false; if(typeF && p.type!==typeF) return false; if(premFilter==='Rajendra' && p.owner!=='Rajendra') return false; if(premFilter==='Komal' && p.owner!=='Komal') return false; if(premFilter==='AUTO' && p.pay!=='AUTO') return false; if(premFilter==='MANUAL' && p.pay!=='MANUAL') return false; if(premFilter==='ThisMonth'){ let d=new Date(p.due); if(d.getFullYear()!==now.getFullYear()||d.getMonth()!==now.getMonth()) return false; } return true; }); let yearly=list.reduce((s,p)=>s+yearlyAmount(p),0); let thisMonth=prems.filter(p=>{let d=new Date(p.due); return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();}).length; document.getElementById('premCount').textContent=prems.length; document.getElementById('premYearlyTot').textContent=Math.round(yearly).toLocaleString('en-IN'); document.getElementById('premThisMonth').textContent=thisMonth; let tv=document.getElementById('tPremVal'); if(tv) tv.textContent='Rs '+Math.round(prems.reduce((s,p)=>s+yearlyAmount(p),0)).toLocaleString('en-IN'); let alerts=list.filter(p=>{let diff=(new Date(p.due)-now)/(1000*60*60*24); return diff<=30;}); let ab=document.getElementById('premAlertBox'); if(alerts.length){ ab.innerHTML='<div style="background:#FFEB3B;padding:10px;border-radius:8px;margin-top:8px"><b>🔔 REMINDER - '+alerts.length+' Policy Due Soon</b><br>'+alerts.map(p=>p.name+' - Due '+p.due+' - Rs '+p.amount+(p.email?' - Email: '+p.email:'')).join('<br>')+'<br><button onclick="sendPremReminder()" style="margin-top:6px;background:#1565C0;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold">SEND EMAIL REMINDER - Gmail Kholshe</button></div>'; } else ab.innerHTML='<div style="background:#C8E6C9;padding:10px;border-radius:8px;margin-top:8px">✅ No Policy Due in Next 30 Days</div>'; let html=''; list.forEach(p=>{ let realIdx=prems.indexOf(p); let c=premColor(p.due); let diff=Math.ceil((new Date(p.due)-now)/(1000*60*60*24)); let diffTxt=diff<0?Math.abs(diff)+' Days Overdue':diff+' Days Left'; html+=`<div class="card" style="background:${c.bg};color:${c.color}"><div class="item" style="background:${c.bg};color:${c.color}"><b>${p.name} - ${p.owner}</b><br>Type: ${p.type} | Frequency: ${p.freq} | Payment: ${p.pay}<br>Premium: Rs ${Number(p.amount).toLocaleString('en-IN')} | Yearly: Rs ${yearlyAmount(p).toLocaleString('en-IN')}<br>Due Date: <b>${p.due}</b> - ${diffTxt} - ${c.label}<br>Maturity: ${p.mat||'-'} | Email: ${p.email||'-'}<br>Note: ${p.note||'-'}<br>${p.photo?`<img src="${p.photo}" style="width:100%;max-width:300px;border-radius:10px;margin-top:6px">`:''}<br><button class="btnEdit" onclick="editPrem(${realIdx})">EDIT</button><button class="btnDel" onclick="deletePrem(${realIdx})">DELETE</button></div></div>`; }); if(!list.length) html='<div class="card">No Policy Found. + ADD NEW POLICY dabavo.</div>'; document.getElementById('premList').innerHTML=html; }
-function sendPremReminder(){ let now=new Date(); let dueList=prems.filter(p=>{let diff=(new Date(p.due)-now)/(1000*60*60*24); return diff<=30;}); if(!dueList.length){alert('No Due Policy');return;} let emails=[...new Set(dueList.map(p=>p.email).filter(Boolean))].join(','); let body=encodeURIComponent('Jay Swaminarayan - Premium Reminder:\n\n'+dueList.map(p=>p.name+' - '+p.type+' - Rs '+p.amount+' - Due '+p.due+' - '+p.pay).join('\n')); window.open('mailto:'+emails+'?subject='+encodeURIComponent('Premium Reminder - Raja Parivar')+'&body='+body,'_blank'); }
-function exportPrem(){ let csv='Policy Name,Owner,Type,Amount,Frequency,Payment Type,Due Date,Maturity Date,Email,Note,Yearly Amount\n'; prems.forEach(p=>csv+=`"${p.name}",${p.owner},${p.type},${p.amount},${p.freq},${p.pay},${p.due},${p.mat||''},${p.email||''},"${(p.note||'').replace(/"/g,'')}",${yearlyAmount(p)}\n`); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-PREMIUM-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); }
-function getYearOf(m){ if(m.date && m.date.length>=4) return m.date.slice(0,4); let mm=m.month.match(/20\d\d/); return mm?mm[0]:'2026'; }
-function showFdForm(){
-  fdEditIdx=-1;
-  document.getElementById('fdFormTitle').innerText='ADD NEW FD';
-  document.getElementById('fdOwner').value='Rajendra';
-  document.getElementById('fdName').value='';
-  document.getElementById('fdAmt').value='';
-  document.getElementById('fdMat').value='';
-  document.getElementById('fdForm').style.display='block';
-}
-function saveFdForm(){
-  let name=document.getElementById('fdName').value.trim();
-  let amt=Number(document.getElementById('fdAmt').value);
-  let mat=document.getElementById('fdMat').value;
-  let owner=document.getElementById('fdOwner').value;
-  if(!name||!amt||!mat){alert('Name + Amount + Date lakho Raja');return;}
-  let obj={name,owner,amt,mat};
-  if(fdEditIdx>=0) FD[fdEditIdx]=obj; else FD.push(obj);
-  document.getElementById('fdForm').style.display='none';
-  renderFD(); updateGrandTotal(); saveToCloud();
-}
-function editFD(i){
-  let f=FD[i]; fdEditIdx=i;
-  document.getElementById('fdFormTitle').innerText='EDIT FD';
-  document.getElementById('fdOwner').value=f.owner||'Rajendra';
-  document.getElementById('fdName').value=f.name;
-  document.getElementById('fdAmt').value=f.amt;
-  document.getElementById('fdMat').value=f.mat;
-  document.getElementById('fdForm').style.display='block';
-}
-function deleteFD(i){
-  if(!confirm('Delete '+FD[i].name+' ?'))return;
-  FD.splice(i,1); renderFD(); updateGrandTotal(); saveToCloud();
-}
-function show(t){ ['Total','MF','FD','NCD','Share','Prem','Monthly','Analysis','Family','Files'].forEach(x=>{ var p=document.getElementById('p'+x); if(p) p.style.display = x===t ? 'block':'none'; var tb=document.getElementById('t'+x); if(tb) tb.className = x===t ? 'tab active':'tab'; }); var m=document.getElementById('mfList'); if(m) m.style.display = t==='MF' ? 'block':'none'; var s=document.getElementById('sipTotalBox'); if(s) s.style.display = t==='MF' ? 'block':'none'; var sl=document.getElementById('sipList'); if(sl) sl.style.display = t==='MF' ? 'block':'none'; if(t==='MF') render(); if(t==='Monthly') renderMonthly(); if(t==='Analysis') renderAnalysis(); if(t==='Share') renderShare(); if(t==='Prem') renderPrem(); if(t==='NCD') renderNCD(); if(t==='FD') renderFD(); if(t==='Family') renderFamily(); if(t==='Files') renderFiles(); if(t==='Total'){ render(); renderChart(); } }
-function calcTotals(){ let tot=0, invTot=0, daily=0; MF.forEach(m=>{ tot+=m.units*m.nav; invTot+=m.inv; daily+=(m.daily||0); }); return {tot:Math.round(tot), inv:invTot, gain:Math.round(tot-invTot), daily:Math.round(daily)}; }
-function setFilter(f){ curFilter=f; ['All','Raj','Kom','Prof','Loss'].forEach(k=>{ let el=document.getElementById('f'+k); if(el) el.className='btnFilter'; }); let map={All:'fAll',Rajendra:'fRaj',Komal:'fKom',Profit:'fProf',Loss:'fLoss'}; let el=document.getElementById(map[f]); if(el) el.className='btnFilter active'; render(); }
-function render(){ let html=''; let c=calcTotals(); let search=(document.getElementById('mfSearch')?document.getElementById('mfSearch').value.toLowerCase():''); let shown=0; MF.forEach((m,i)=>{ let cur=m.units*m.nav; let gain=cur-m.inv; let ow=m.owner||((m.folio||'').split('-')[0]||'').trim()||'-'; let owLow=ow.toLowerCase(); if(!search && curFilter==='Rajendra' && !(owLow.includes('rajendra') || owLow.includes('raj'))) return; if(!search && curFilter==='Komal' && !(owLow.includes('komal') || owLow.includes('komalben'))) return; if(!search && curFilter==='Profit' && gain<0) return; if(!search && curFilter==='Loss' && gain>=0) return; if(search && !m.name.toLowerCase().includes(search) && !(m.folio||'').toLowerCase().includes(search) && !owLow.includes(search)) return; shown++; let pct=(gain/m.inv*100).toFixed(1); let cls=gain>=0?'green':'red'; let sign=gain>=0?'+':''; let dCls=(m.daily||0)>=0?'green':'red'; let dSign=(m.daily||0)>=0?'+':''; html+='<div class="card"><div class="item"><b>'+(i+1)+'. '+m.name+'</b><br>Owner: <b>'+ow+'</b><br>Folio: '+(m.folio||'-')+'<br>Units: '+m.units+' | NAV: <b>'+m.nav+'</b><br>Invested: Rs '+m.inv.toLocaleString('en-IN')+' | Value: Rs '+Math.round(cur).toLocaleString('en-IN')+'<br>Gain: <span class="'+cls+'">Rs '+Math.round(gain).toLocaleString('en-IN')+' ('+sign+pct+'%)</span><br><b>Today Daily: <span class="'+dCls+'">'+dSign+'Rs '+Math.round(m.daily||0).toLocaleString('en-IN')+'</span></b><br>'+(m.realized?'<b>Realized Profit: Rs '+Math.round(m.realized).toLocaleString('en-IN')+'</b><br>':'')+'<button class="btnEdit" onclick="editFund('+i+')">EDIT - ALL</button><button class="btnSell" onclick="sellFund('+i+')">SELL</button>'+(m.lastSell?'<button class="btnEdit" onclick="undoSell('+i+')">UNDO SELL</button>':'')+'<button class="btnDel" onclick="deleteFund('+i+')">DELETE</button></div></div>'; }); if(shown===0) html='<div class="card">No Fund Found in this Filter. ALL dabavo.</div>'; document.getElementById('mfList').innerHTML=html; document.getElementById('mfCount').textContent=MF.length; let tg=c.tot-c.inv; let tp=(tg/c.inv*100).toFixed(1); document.getElementById('mfTotal').textContent='Rs '+c.tot.toLocaleString('en-IN'); let gEl=document.getElementById('mfGain'); gEl.textContent='Rs '+tg.toLocaleString('en-IN')+' ('+(tg>=0?'+':'')+tp+'%)'; gEl.className=tg>=0?'green':'red'; let dEl=document.getElementById('dailyTotal'); if(dEl){ dEl.textContent=(c.daily>=0?'+ Rs ':'- Rs ')+Math.abs(c.daily).toLocaleString('en-IN'); dEl.style.color=c.daily>=0?'#1B5E20':'#D32F2F'; } let tD=document.getElementById('tDaily'); if(tD){ tD.textContent=(c.daily>=0?'+ Rs ':'- Rs ')+Math.abs(c.daily).toLocaleString('en-IN'); } document.getElementById('tMFVal').textContent='Rs '+c.tot.toLocaleString('en-IN'); let shareVal=shares.reduce((s,x)=>s+shareCalc(x).remVal,0); let ncdVal=ncds.reduce((s,x)=>s+Number(x.amount||0),0); let fdVal=FD.reduce((s,x)=>s+Number(x.amt||0),0); document.getElementById('tAll').textContent='Rs '+(c.tot+fdVal+ncdVal+Math.round(shareVal)).toLocaleString('en-IN'); document.getElementById('tMFGain').textContent='Rs '+tg.toLocaleString('en-IN')+' ('+(tg>=0?'+':'')+tp+'%)'; document.getElementById('mNowVal').textContent='Rs '+c.tot.toLocaleString('en-IN'); document.getElementById('mNowInv').textContent='Rs '+c.inv.toLocaleString('en-IN'); document.getElementById('mNowGain').textContent='Rs '+tg.toLocaleString('en-IN'); updateGrandTotal(); }
-function sellFund(i){
-  let m = MF[i];
-  let u = prompt("Ketla Units Vechva chhe? Total Units: " + m.units, "");
-  if(u===null) return;
-  u = parseFloat(u);
-  if(!u || u<=0 || u>m.units){ alert("Khota Units!"); return; }
-  let nav = prompt("Kya NAV par Vechya?", m.nav);
-  if(nav===null) return;
-  nav = parseFloat(nav);
-  if(!nav || nav<=0){ alert("Khoto NAV!"); return; }
-  let sellVal = u * nav;
-  let cost = (m.inv / m.units) * u;
-  let profit = sellVal - cost;
-  // Undo mate save kariye chhiye
-  m.lastSell = {units: u, nav: nav, cost: cost, profit: profit};
-  m.units = m.units - u;
-  m.inv = m.inv - cost;
-  m.realized = (m.realized||0) + profit;
-  if(m.units < 0.001){ m.units = 0; m.inv = 0; }
-  render(); saveToCloud();
-  alert("SELL Thai Gayu!\nMali Rakam: Rs " + Math.round(sellVal).toLocaleString('en-IN') + "\nRealized Profit: Rs " + Math.round(profit).toLocaleString('en-IN'));
+function fdQuarterlyAmt(f){ let amt=Number(f.amt||0); let rate=Number(f.rate||0); if(!rate&&f.matAmt){ let intr=Number(f.matAmt)-amt; let yrs=1; try{ let d1=new Date(f.invDate||f.mat); let d2=new Date(f.mat); yrs=Math.max(0.5,(d2-d1)/(365*86400000)); }catch(e){} rate=(intr/amt*100/yrs); } return Math.round(amt*rate/400); }
+function fdMonthlyAmt(f){ return Math.round(fdQuarterlyAmt(f)/3); }
+function fdShowForm(i){ fdEditIdx=i; let form=document.getElementById('fdForm'); form.style.display='block'; if(i!==null&&FD[i]){ let f=FD[i]; document.getElementById('fdName').value=f.name; document.getElementById('fdOwner').value=f.owner||'Rajendra'; document.getElementById('fdAmt').value=f.amt; document.getElementById('fdRate').value=f.rate; document.getElementById('fdInv').value=f.invDate; document.getElementById('fdMat').value=f.mat; document.getElementById('fdMatAmt').value=f.matAmt; document.getElementById('fdIntDate').value=f.intDate||5; document.getElementById('fdNote').value=f.note||''; } else { ['fdName','fdAmt','fdRate','fdInv','fdMat','fdMatAmt','fdNote'].forEach(id=>document.getElementById(id).value=''); document.getElementById('fdIntDate').value=5; } }
+function saveFDForm(){ let name=document.getElementById('fdName').value.trim(); let amt=Number(document.getElementById('fdAmt').value); if(!name||!amt){alert('FD Name + Amount લખો');return;} let o={name,owner:document.getElementById('fdOwner').value,amt,rate:Number(document.getElementById('fdRate').value),invDate:document.getElementById('fdInv').value,mat:document.getElementById('fdMat').value,matAmt:Number(document.getElementById('fdMatAmt').value),intDate:document.getElementById('fdIntDate').value,note:document.getElementById('fdNote').value}; if(fdEditIdx>=0&&fdEditIdx!==null){FD[fdEditIdx]=o;} else FD.push(o); fdEditIdx=-1; saveAll(); renderFD(); document.getElementById('fdForm').style.display='none'; alert('FD Saved!'); }
+function fdDelete(i){ if(!confirm('FD DELETE કરવું છે?')) return; if(!confirm('PAKKU?')) return; FD.splice(i,1); saveAll(); renderFD(); }
+function renderFD(){ let box=document.getElementById('fdListBox'); if(!box) return; let tot=FD.reduce((s,x)=>s+Number(x.amt||0),0); let matTot=FD.reduce((s,x)=>s+Number(x.matAmt||x.amt||0),0); let cEl=document.getElementById('fdCount'); if(cEl) cEl.textContent=FD.length; let tEl=document.getElementById('fdTotalInvested'); if(tEl) tEl.textContent=tot.toLocaleString('en-IN'); let mEl=document.getElementById('fdTotalMaturity'); if(mEl) mEl.textContent=matTot.toLocaleString('en-IN'); let tm=document.getElementById('tFDMaturity'); if(tm) tm.textContent='Rs '+matTot.toLocaleString('en-IN');
+ let today=new Date(); let tDay=today.getDate(); let remHtml=''; FD.forEach((f,i)=>{ let d=Number(f.intDate||5); let diff=d-tDay; let isSoon=(diff>=0&&diff<=7)||(diff<0&&diff>=-2); if(!isSoon) return; let note=f.note||''; if(note.includes('MATURITY')) return; let isMonthly=note.toLowerCase().includes('monthly'); let isQuarterly=note.toLowerCase().includes('quarterly'); let show=true; if(isQuarterly&&f.invDate){ let p=String(f.invDate).split(/[\/-]/); let invM,invY; if(p[0].length===4){invY=Number(p[0]); invM=Number(p[1]);} else {invM=Number(p[1]); invY=Number(p[2]);} let curM=today.getMonth()+1; let curY=today.getFullYear(); let totalMonths=(curY-invY)*12+(curM-invM); if(totalMonths%3!==0) show=false; if(totalMonths<=0) show=false; } if(show){ let amtTxt=isMonthly?fdMonthlyAmt(f):fdQuarterlyAmt(f); remHtml+='<div style="background:#FFF3CD;border:1px solid #FFC107;border-radius:12px;padding:10px;margin-bottom:8px">⏰ <b>'+f.name+'</b> - વ્યાજ <b>'+d+' તારીખે</b> આવશે - Rs '+amtTxt.toLocaleString('en-IN')+'</div>'; } });
+ let html=remHtml; let filt=document.getElementById('fdFilterOwner')?.value||''; let list=FD.filter(f=>!filt||f.owner===filt);
+ list.forEach((f)=>{ let idx=FD.indexOf(f); let q=fdQuarterlyAmt(f); let m=fdMonthlyAmt(f); html+='<div class="item"><b>'+f.name+'</b><br>Name: '+(f.owner||'Rajendra')+'<br>Investment Date: '+(f.invDate||'-')+'<br>Amount: Rs '+Number(f.amt).toLocaleString('en-IN')+'<br>Rate: '+(f.rate||'-')+'%<br>Int Date: '+(f.intDate||5)+' તારીખે<br>Maturity Date: '+f.mat+'<br>Maturity Amount: Rs '+Number(f.matAmt||f.amt).toLocaleString('en-IN')+'<br><b style="color:#1B5E20">Quarterly વ્યાજ: Rs '+q.toLocaleString('en-IN')+' / 3 મહિને | Monthly: Rs '+m.toLocaleString('en-IN')+'</b><br><b style="color:#1B5E20">'+(f.note||'')+'</b><br><button class="btnEdit" onclick="fdShowForm('+idx+')">EDIT</button><button class="btnDel" onclick="fdDelete('+idx+')">DELETE</button></div>'; }); box.innerHTML=html;
+ let sel=document.getElementById('fdFilterOwner'); if(sel){ let old=sel.value; sel.innerHTML='<option value="">ALL - બધા</option>'+FAMILY.map(n=>'<option>'+n+'</option>').join(''); sel.value=old; }
 }
 
-function undoSell(i){
-  let m = MF[i];
-  if(!m.lastSell){ alert("Undo karva mate koi SELL nathi!"); return; }
-  if(!confirm('Chhellu SELL Undo karvu chhe?\nUnits: ' + m.lastSell.units + ' @ NAV ' + m.lastSell.nav + ' ?')) return;
-  m.units = m.units + m.lastSell.units;
-  m.inv = m.inv + m.lastSell.cost;
-  m.realized = (m.realized||0) - m.lastSell.profit;
-  m.lastSell = null;
-  render(); saveToCloud();
-  alert("SELL Undo Thai Gayu! Pachu avi gayu.");
-}
-function deleteFund(i){ if(confirm('Delete '+MF[i].name+' - '+(MF[i].folio||'')+' ?')){ MF.splice(i,1); render(); saveToCloud(); alert('Deleted. TOTAL auto updated.'); } }
-function editFund(i){ editIndex=i; let m=MF[i]; document.getElementById('eName').value=m.name; document.getElementById('eFolio').value=m.folio||''; let ow=m.owner||((m.folio||'').split('-')[0]||'').trim()||'Rajendra'; let eO=document.getElementById('eOwner'); if(eO) eO.value=ow; document.getElementById('eUnits').value=m.units; document.getElementById('eNav').value=m.nav; document.getElementById('eInv').value=m.inv; document.getElementById('editBox').style.display='flex'; }
-function closeEdit(){ document.getElementById('editBox').style.display='none'; editIndex=-1; }
-function saveEdit(){ if(editIndex<0) return; let m=MF[editIndex]; let n=document.getElementById('eName').value.trim(); if(n) m.name=n; m.folio=document.getElementById('eFolio').value.trim(); let u=parseFloat(document.getElementById('eUnits').value); let nv=parseFloat(document.getElementById('eNav').value); let iv=parseFloat(document.getElementById('eInv').value); if(u>0) m.units=u; if(nv>0) m.nav=nv; if(iv>0) m.inv=iv; closeEdit(); render(); saveToCloud(); alert('Saved! TOTAL auto updated.'); }
-function renderFD(){
-  let box=document.getElementById('fdListBox'); if(!box) return;
-  let tot=FD.reduce((s,x)=>s+Number(x.amt||0),0);
-  let matTot=FD.reduce((s,x)=>s+Number(x.matAmt||x.amt||0),0);
-  let cEl=document.getElementById('fdCount'); if(cEl) cEl.textContent=FD.length;
-  let tEl=document.getElementById('fdTotalInvested'); if(tEl) tEl.textContent=tot.toLocaleString('en-IN');
-  let mEl=document.getElementById('fdTotalMaturity'); if(mEl) mEl.textContent=matTot.toLocaleString('en-IN');
-  let today=new Date(); let tDay=today.getDate();
-  let remHtml='';
-  FD.forEach((f,i)=>{
-  let d=Number(f.intDate||5);
-  let diff=d-tDay;
-  let isSoon=(diff>=0 && diff<=7) || (diff<0 && diff>=-2);
-  if(!isSoon) return;
-  if((f.note||'').includes('MATURITY')) return;
+// ===== NCD / SHARE / PREM / MONTHLY / FAMILY / FILES =====
+let ncdEditIdx=-1; function showNcdForm(){ document.getElementById('ncdForm').style.display='block'; } function saveNcdForm(){ let comp=document.getElementById('fCompany').value.trim(); let amt=Number(document.getElementById('fAmount').value); if(!comp||!amt){alert('Company + Amount લખો');return;} let o={owner:document.getElementById('fOwner').value,company:comp,coupon:Number(document.getElementById('fCoupon').value),amt,invDate:document.getElementById('fInvDate').value,mat:document.getElementById('fMatDate').value,matAmt:Number(document.getElementById('fMatAmount').value),payout:document.getElementById('fPayout').value,intDate:document.getElementById('fIntDate').value}; NCD.push(o); saveAll(); renderNCD(); document.getElementById('ncdForm').style.display='none'; alert('NCD Saved!'); }
+function renderNCD(){ let box=document.getElementById('ncdList'); if(!box) return; let tot=NCD.reduce((s,x)=>s+Number(x.amt||0),0); let mt=NCD.reduce((s,x)=>s+Number(x.matAmt||x.amt||0),0); document.getElementById('ncdTotalInvested').textContent=tot.toLocaleString('en-IN'); document.getElementById('ncdTotalMaturity').textContent=mt.toLocaleString('en-IN'); document.getElementById('ncdCount').textContent=NCD.length; let qo=(document.getElementById('ncdSearchOwner')?.value||'').toLowerCase(); let qc=(document.getElementById('ncdSearchCompany')?.value||'').toLowerCase(); let list=NCD.filter(n=>(!qo||String(n.owner).toLowerCase().includes(qo))&&(!qc||String(n.company).toLowerCase().includes(qc))); box.innerHTML=list.map((n,i)=>{ let idx=NCD.indexOf(n); return `<div class="item"><b>${n.company}</b> - ${n.owner}<br>Coupon: ${n.coupon}% | Amount: Rs ${Number(n.amt).toLocaleString('en-IN')} | Maturity: Rs ${Number(n.matAmt).toLocaleString('en-IN')} - ${n.mat}<br>Payout: ${n.payout} | Int Date: ${n.intDate}<br><button class="btnDel" onclick="NCD.splice(${idx},1);saveAll();renderNCD();">DELETE</button></div>`; }).join('')||'<div class="small">NCD નથી</div>'; let an=document.getElementById('ncdAnalysis'); if(an) an.innerHTML='Total: Rs '+tot.toLocaleString('en-IN')+' | Avg Coupon: '+(NCD.length?(NCD.reduce((s,x)=>s+Number(x.coupon||0),0)/NCD.length).toFixed(1):0)+'%'; }
+let shareEditIdx=-1; function showShareForm(){ document.getElementById('shareForm').style.display='block'; } function saveShareForm(){ let n=document.getElementById('sName').value.trim(); if(!n){alert('Share Name લખો');return;} let bq=Number(document.getElementById('sBuyQty').value||0); let bp=Number(document.getElementById('sBuyPrice').value||0); let sq=Number(document.getElementById('sSellQty').value||0); let sp=Number(document.getElementById('sSellPrice').value||0); let cmp=Number(document.getElementById('sCMP').value||bp); let o={name:n,owner:document.getElementById('sOwner').value,buyQty:bq,buyPrice:bp,sellQty:sq,sellPrice:sp,cmp}; SHARE.push(o); saveAll(); renderShare(); document.getElementById('shareForm').style.display='none'; alert('Share Saved!'); }
+function renderShare(){ let box=document.getElementById('shareList'); if(!box) return; let buy=SHARE.reduce((s,x)=>s+Number(x.buyQty||0)*Number(x.buyPrice||0),0); let sell=SHARE.reduce((s,x)=>s+Number(x.sellQty||0)*Number(x.sellPrice||0),0); document.getElementById('shareCount').textContent=SHARE.length; document.getElementById('shareBuyTot').textContent=buy.toLocaleString('en-IN'); document.getElementById('shareSellTot').textContent=sell.toLocaleString('en-IN'); let q=(document.getElementById('shareSearch')?.value||'').toLowerCase(); let list=SHARE.filter(s=>!q||s.name.toLowerCase().includes(q)); box.innerHTML=list.map((s,i)=>{ let idx=SHARE.indexOf(s); let rem=(Number(s.buyQty)-Number(s.sellQty)); let unreal=rem*Number(s.cmp||0)-rem*Number(s.buyPrice||0); return `<div class="item"><b>${s.name}</b> - ${s.owner}<br>Buy: ${s.buyQty} x Rs ${s.buyPrice} | Sell: ${s.sellQty} x Rs ${s.sellPrice} | CMP: Rs ${s.cmp}<br>Remaining: ${rem} | Unrealised: Rs ${unreal.toLocaleString('en-IN')}<br><button class="btnDel" onclick="SHARE.splice(${idx},1);saveAll();renderShare();">DELETE</button></div>`; }).join('')||'<div class="small">Share નથી</div>'; }
+function showPremForm(){ document.getElementById('premForm').style.display='block'; } function savePremForm(){ let n=document.getElementById('pName').value.trim(); let amt=Number(document.getElementById('pAmount').value); if(!n||!amt){alert('Policy Name + Amount લખો');return;} let o={name:n,owner:document.getElementById('pOwner').value,type:document.getElementById('pType').value,amt,freq:document.getElementById('pFreq').value,pay:document.getElementById('pPay').value,due:document.getElementById('pDue').value,mat:document.getElementById('pMat').value,note:document.getElementById('pNote').value}; PREM.push(o); saveAll(); renderPrem(); document.getElementById('premForm').style.display='none'; alert('Policy Saved!'); }
+function renderPrem(){ let box=document.getElementById('premList'); if(!box) return; let tot=PREM.reduce((s,x)=>s+Number(x.amt||0),0); document.getElementById('premCount').textContent=PREM.length; document.getElementById('premYearlyTot').textContent=tot.toLocaleString('en-IN'); let q=(document.getElementById('premSearch')?.value||'').toLowerCase(); let list=PREM.filter(p=>!q||p.name.toLowerCase().includes(q)); let today=new Date(); let alertHtml=''; PREM.forEach(p=>{ if(!p.due) return; let d=new Date(p.due); let diff=Math.ceil((d-today)/(86400000)); if(diff<=30&&diff>=0) alertHtml+=`<div style="background:#FFF3CD;padding:8px;border-radius:8px;margin-bottom:6px">🔔 <b>${p.name}</b> - Due: ${p.due} - Rs ${Number(p.amt).toLocaleString('en-IN')} - ${diff} દિવસ બાકી</div>`; }); let ab=document.getElementById('premAlertBox'); if(ab) ab.innerHTML=alertHtml; box.innerHTML=list.map((p,i)=>{ let idx=PREM.indexOf(p); return `<div class="item"><b>${p.name}</b> - ${p.owner} - ${p.type}<br>Amount: Rs ${Number(p.amt).toLocaleString('en-IN')} | ${p.freq} | ${p.pay}<br>Due: ${p.due} | Maturity: ${p.mat}<br>${p.note||''}<br><button class="btnDel" onclick="PREM.splice(${idx},1);saveAll();renderPrem();">DELETE</button></div>`; }).join('')||'<div class="small">Policy નથી</div>'; }
+function saveMonth(){ let c=calcTotals(); MONTHLY.push({date:new Date().toISOString().slice(0,10),val:c.tot,inv:c.inv,gain:c.gain}); saveAll(); renderMonthly(); alert('Month Saved!'); }
+function renderMonthly(){ let box=document.getElementById('monthlyList'); if(!box) return; box.innerHTML=MONTHLY.map((m,i)=>`<div class="item"><b>${m.date}</b> - Value: Rs ${Number(m.val).toLocaleString('en-IN')} | Invested: Rs ${Number(m.inv).toLocaleString('en-IN')} | Gain: Rs ${Number(m.gain).toLocaleString('en-IN')} <button class="btnDel" onclick="MONTHLY.splice(${i},1);saveAll();renderMonthly();">DELETE</button></div>`).join('')||'<div class="small">Monthly History નથી</div>'; let yb=document.getElementById('yearButtons'); if(yb) yb.innerHTML=''; let at=document.getElementById('analysisTable'); if(at) at.innerHTML='<p>Monthly History માંથી Analysis બનશે.</p>'; let as=document.getElementById('analysisSummary'); if(as) as.innerHTML=''; }
+function addFamilyMember(){ let n=document.getElementById('famNewName').value.trim(); if(!n) return; if(!FAMILY.includes(n)) FAMILY.push(n); saveAll(); renderFamily(); document.getElementById('famNewName').value=''; }
+function renderFamily(){ let box=document.getElementById('famList'); if(!box) return; box.innerHTML=FAMILY.map((n,i)=>`<div class="item">${n} <button class="btnDel" onclick="FAMILY.splice(${i},1);saveAll();renderFamily();renderFD();">DELETE</button></div>`).join(''); }
+function saveFileAttachment(){ let n=document.getElementById('fileName').value.trim(); let cat=document.getElementById('fileCat').value; let inp=document.getElementById('fileInput'); if(!n||!inp.files[0]){alert('Name + File પસંદ કરો');return;} let r=new FileReader(); r.onload=()=>{ FILES.push({name:n,cat,data:r.result}); saveAll(); renderFiles(); alert('File Saved!'); }; r.readAsDataURL(inp.files[0]); }
+function renderFiles(){ let box=document.getElementById('fileList'); if(!box) return; box.innerHTML=FILES.map((f,i)=>`<div class="item"><b>${f.name}</b> - ${f.cat} <a href="${f.data}" target="_blank">OPEN</a> <button class="btnDel" onclick="FILES.splice(${i},1);saveAll();renderFiles();">DELETE</button></div>`).join('')||'<div class="small">File નથી</div>'; }
 
-  let note=f.note||'';
-let isMonthly=note.toLowerCase().includes('monthly');
-let isQuarterly=note.toLowerCase().includes('quarterly');
-  let isMaturityOnly=note.includes('Maturity');
-  if(isMaturityOnly) return;
-
-  let show=true;
-  if(isQuarterly && f.invDate){
-    let p=String(f.invDate).split(/[\/-]/);
-    let invM, invY;
-    if(p[0].length===4){ invY=Number(p[0]); invM=Number(p[1]); }
-    else{ invM=Number(p[1]); invY=Number(p[2]); }
-    let curM=today.getMonth()+1;
-    let curY=today.getFullYear();
-    let totalMonths=(curY-invY)*12 + (curM-invM);
-    if(totalMonths % 3 !== 0) show=false;
- if(totalMonths <= 0) show=false; 
-  }   
-  if(show){
-    let intr=Number(f.matAmt||f.amt)-Number(f.amt||0);
-    let amtTxt=isMonthly ? Math.round(intr/12) : Math.round(intr/4);
-    remHtml+='<div style="background:#FFF3CD;border:1px solid #FFC107;border-radius:12px;padding:10px;margin-bottom:8px">⏰ <b>'+f.name+'</b> - વ્યાજ <b>'+d+' તારીખે</b> આવશે - Rs '+amtTxt.toLocaleString('en-IN')+'</div>';
-  }
-});
-  let html=remHtml+'<button id="fdAddBtn" onclick="fdShowForm(null)" style="width:100%;background:#1565C0;color:white;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;margin:10px 0">+ ADD NEW FD</button>';
-  FD.forEach((f,i)=>{
-    html+='<div class="item" data-fd-idx="'+i+'"><b>'+(i+1)+'. '+f.name+'</b><br>Name: '+(f.owner||'Rajendra')+'<br>Investment Date: '+(f.invDate||'-')+'<br>Amount: Rs '+Number(f.amt).toLocaleString('en-IN')+'<br>Rate: '+(f.rate||'-')+'%<br>Int Date: '+(f.intDate||5)+' તારીખે<br>Maturity Date: '+f.mat+'<br>Maturity Amount: Rs '+Number(f.matAmt||f.amt).toLocaleString('en-IN')+'<br><b style="color:#1B5E20">'+(f.note||'')+'</b><br><button class="btnEdit" onclick="fdShowForm('+i+')">EDIT - ALL</button><button class="btnDel" onclick="fdDelete('+i+')">DELETE</button></div>';
-  });
-  box.innerHTML=html;
-}
-function fdDelete(i){ i=Number(i); if(!confirm('Delete This FD - '+FD[i].name+' ?'))return; FD.splice(i,1); renderFD(); updateGrandTotal(); saveToCloud(); alert('FD Deleted - TOTAL auto updated'); }
-function renderMonthly(){ let html=''; for(let i=MONTHLY.length-1;i>=0;i--){ let mm=MONTHLY[i]; let prev = i>0 ? MONTHLY[i-1] : null; if(!prev){ html+='<div class="card"><div class="item"><b>'+mm.month+'</b> - '+mm.date+'<br>Invested: Rs '+mm.inv.toLocaleString('en-IN')+'<br>MF Value: Rs '+mm.val.toLocaleString('en-IN')+'<br>Total Profit: <b>Rs '+mm.gain.toLocaleString('en-IN')+'</b><br>Starting Month - Ahi thi saruvat<br><button class="btnDel" onclick="deleteMonth('+i+')">DELETE THIS MONTH</button></div></div>'; } else { let newInv = mm.inv - prev.inv; let valChange = mm.val - prev.val; let marketGain = valChange - newInv; let profitChange = mm.gain - prev.gain; let invCls = newInv>=0 ? 'blue' : 'red'; let mktCls = marketGain>=0 ? 'green' : 'red'; html+='<div class="card"><div class="item"><b>'+mm.month+'</b> - '+mm.date+'<br>Invested: Rs '+mm.inv.toLocaleString('en-IN')+' | MF Value: Rs '+mm.val.toLocaleString('en-IN')+'<br>Total Profit: <b>Rs '+mm.gain.toLocaleString('en-IN')+'</b><br><hr><span class="'+invCls+'">1. Aa mahine NAVU NAKHYU: Rs '+newInv.toLocaleString('en-IN')+'</span><br><span class="'+mktCls+'">2. Market thi VADHYU / GHATYU: Rs '+marketGain.toLocaleString('en-IN')+'</span><br><b>3. Total Value Change: Rs '+valChange.toLocaleString('en-IN')+'</b><br>Total Profit Change: Rs '+profitChange.toLocaleString('en-IN')+'<br><button class="btnDel" onclick="deleteMonth('+i+')">DELETE THIS MONTH</button></div></div>'; } } document.getElementById('monthlyList').innerHTML=html; }
-function setYear(y){ selectedYear=y; renderAnalysis(); }
-function renderAnalysis(){ let years=[...new Set(MONTHLY.map(m=>getYearOf(m)))].sort(); if(!years.includes(selectedYear) && years.length) selectedYear=years[years.length-1]; let yb=''; years.forEach(y=>{ yb+='<button class="btnYear '+(y===selectedYear?'active':'')+'" onclick="setYear(\''+y+'\')">'+y+'</button>'; }); yb+='<button class="btnYear '+(selectedYear==='ALL'?'active':'')+'" onclick="setYear(\'ALL\')">ALL YEARS</button>'; document.getElementById('yearButtons').innerHTML=yb; let list = selectedYear==='ALL' ? MONTHLY : MONTHLY.filter(m=>getYearOf(m)===selectedYear); if(!list.length){ document.getElementById('analysisSummary').innerHTML='<div class="card">Aa varsh ma haju koi mahino save nathi thayo.</div>'; document.getElementById('analysisTable').innerHTML=''; return; } let first=list[0]; let last=list[list.length-1]; let sumNewYear=0; let totalMarketGain=0; list.forEach((mm,ii)=>{ let gi = MONTHLY.indexOf(mm); let p = gi>0 ? MONTHLY[gi-1] : null; if(!p) return; if(ii===0 && selectedYear!=='ALL' && gi>0){ let newInv = mm.inv - p.inv; let valCh = mm.val - p.val; sumNewYear += newInv; totalMarketGain += (valCh - newInv); } else if(ii>0){ let prevInList = list[ii-1]; let newInv = mm.inv - prevInList.inv; let valCh = mm.val - prevInList.val; sumNewYear += newInv; totalMarketGain += (valCh - newInv); } }); if(selectedYear==='ALL'){ sumNewYear = last.inv - MONTHLY[0].inv; totalMarketGain = (last.val - MONTHLY[0].val) - sumNewYear; } let status = list.length>=12 ? selectedYear+' - 1 VARSH PURU - 12 Mahina Thai Gaya' : selectedYear+' - '+list.length+' / 12 Mahina Thaya - '+(12-list.length)+' Mahina Baki Che'; let html='<div class="totalBox"><b>'+status+'</b><br>Starting: '+first.month+' - Value Rs '+first.val.toLocaleString('en-IN')+'<br>Latest: '+last.month+' - Value Rs '+last.val.toLocaleString('en-IN')+'<br><hr><b>AA VARSH MA:</b><br>Total Navu Nakhyu: <b>Rs '+sumNewYear.toLocaleString('en-IN')+'</b><br>Market thi Vadhyu: <b>Rs '+totalMarketGain.toLocaleString('en-IN')+'</b><br>Total Value Vadhi: <b>Rs '+(last.val-first.val).toLocaleString('en-IN')+'</b><br>Chokkho Profit: <b>Rs '+last.gain.toLocaleString('en-IN')+'</b></div>'; document.getElementById('analysisSummary').innerHTML=html; let t='<table><tr><th>No</th><th>Mahino</th><th>Total Investment</th><th>Aa Mahine Navu</th><th>Value</th><th>Chokkho Profit</th><th>Market Gain</th></tr>'; list.forEach((mm,ii)=>{ let gi = MONTHLY.indexOf(mm); let p = gi>0 ? MONTHLY[gi-1] : null; let newInv=0; let mkt=0; if(ii===0){ if(p){ newInv = mm.inv - p.inv; let valCh = mm.val - p.val; mkt = valCh - newInv; } } else { let prevInList=list[ii-1]; newInv = mm.inv - prevInList.inv; let valCh = mm.val - prevInList.val; mkt = valCh - newInv; } let mktCls=mkt>=0?'green':'red'; t+='<tr><td>'+(ii+1)+'</td><td><b>'+mm.month+'</b></td><td>Rs '+mm.inv.toLocaleString('en-IN')+'</td><td>Rs '+newInv.toLocaleString('en-IN')+'</td><td><b>Rs '+mm.val.toLocaleString('en-IN')+'</b></td><td>Rs '+mm.gain.toLocaleString('en-IN')+'</td><td class="'+mktCls+'">Rs '+mkt.toLocaleString('en-IN')+'</td></tr>'; }); t+='</table>'; document.getElementById('analysisTable').innerHTML=t; }
-function saveMonth(){ let c=calcTotals(); let d=new Date(); let monthName=d.toLocaleString('en-IN',{month:'long'})+' '+d.getFullYear(); let label=prompt('Month nu naam lakho - e.g. Nov 2026, Dec 2026:', monthName); if(!label) return; let dateStr=d.toISOString().slice(0,10); MONTHLY.push({month:label, date:dateStr, inv:c.inv, val:c.tot, gain:c.tot-c.inv}); selectedYear=getYearOf(MONTHLY[MONTHLY.length-1]); renderMonthly(); saveToCloud(); alert('Month Saved! '+label); }
-function deleteMonth(i){ if(confirm('Delete '+MONTHLY[i].month+' ?')){ MONTHLY.splice(i,1); renderMonthly(); saveToCloud(); } }
-function exportMonthly(){ let csv='Month,Date,Invested,MF Value,Total Profit,New Investment Added,Market Gain,Total Value Change\n'; MONTHLY.forEach((mm,i)=>{ let prev=i>0?MONTHLY[i-1]:null; let newInv=prev?mm.inv-prev.inv:0; let valCh=prev?mm.val-prev.val:0; let mkt=prev?valCh-newInv:0; csv+=mm.month+','+mm.date+','+mm.inv+','+mm.val+','+mm.gain+','+newInv+','+mkt+','+valCh+'\n'; }); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-MONTHLY-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); }
-function exportAll(){ try{ let c=calcTotals(); let wb=XLSX.utils.book_new(); let shareVal=shares.reduce((s,x)=>s+shareCalc(x).remVal,0); let ncdVal=ncds.reduce((s,x)=>s+Number(x.amount||0),0); let fdVal=FD.reduce((s,x)=>s+Number(x.amt||0),0); let premYearly=prems.reduce((s,p)=>s+yearlyAmount(p),0); let totalData=[["RAJA PARIVAR PORTFOLIO - "+new Date().toISOString().slice(0,10)],[],["TOTAL PORTFOLIO"],["MF Value", c.tot],["MF Invested", c.inv],["MF Gain", c.tot-c.inv],["Today Daily Profit", c.daily],["FD Invested", fdVal],["NCD Invested", ncdVal],["SHARE Remaining Value", Math.round(shareVal)],["PREMIUM Yearly Total", premYearly],["GRAND TOTAL", c.tot+fdVal+ncdVal+Math.round(shareVal)]]; let ws1=XLSX.utils.aoa_to_sheet(totalData); XLSX.utils.book_append_sheet(wb, ws1, "TOTAL"); let mfData=[["No","Fund Name","Owner","Folio","Units","NAV","Invested","Current Value","Gain","Gain %","Today Daily"]]; MF.forEach((m,i)=>{ let cur=Math.round(m.units*m.nav); let gain=cur-m.inv; let pct=(gain/m.inv*100).toFixed(1)+"%"; let ow=m.owner||((m.folio||'').split('-')[0]||'').trim(); mfData.push([i+1,m.name,ow,m.folio,m.units,m.nav,m.inv,cur,gain,pct,Math.round(m.daily||0)]); }); mfData.push([]); mfData.push(["Total Invested", c.inv, "Total Value", c.tot, "Total Gain", c.tot-c.inv, "Today Daily", c.daily]); let ws2=XLSX.utils.aoa_to_sheet(mfData); XLSX.utils.book_append_sheet(wb, ws2, "MF"); let monData=[["Month","Date","Invested","MF Value","Total Profit","New Investment Added","Market Gain","Total Value Change"]]; MONTHLY.forEach((mm,i)=>{ let prev=i>0?MONTHLY[i-1]:null; let newInv=prev?mm.inv-prev.inv:0; let valCh=prev?mm.val-prev.val:0; let mkt=prev?valCh-newInv:0; monData.push([mm.month,mm.date,mm.inv,mm.val,mm.gain,newInv,mkt,valCh]); }); let ws3=XLSX.utils.aoa_to_sheet(monData); XLSX.utils.book_append_sheet(wb, ws3, "MONTHLY"); let fdData=[["No","FD Name","Amount","Maturity Date"]]; FD.forEach((f,i)=>{ fdData.push([i+1,f.name,f.amt,f.mat]); }); fdData.push([]); fdData.push(["Total Invested",fdVal]); let ws4=XLSX.utils.aoa_to_sheet(fdData); XLSX.utils.book_append_sheet(wb, ws4, "FD"); let anaData=[["No","Month","Total Investment","New Added This Month","Value","Net Profit","Market Gain"]]; MONTHLY.forEach((mm,i)=>{ let prev=i>0?MONTHLY[i-1]:null; let newInv=prev?mm.inv-prev.inv:0; let valCh=prev?mm.val-prev.val:0; let mkt=prev?valCh-newInv:0; anaData.push([i+1,mm.month,mm.inv,newInv,mm.val,mm.gain,mkt]); }); let ws5=XLSX.utils.aoa_to_sheet(anaData); XLSX.utils.book_append_sheet(wb, ws5, "ANALYSIS"); let ncdData=[["Owner","Company","ISIN","Coupon","Rating","Qty","Investment","Inv Date","Maturity","Maturity Amount","Payout"]]; ncds.forEach(n=>ncdData.push([n.owner,n.company,n.isin,n.coupon,n.rating,n.qty,n.amount,n.invDate,n.matDate,n.matAmount,n.payout])); let ws6=XLSX.utils.aoa_to_sheet(ncdData); XLSX.utils.book_append_sheet(wb, ws6, "NCD"); let shData=[["Share Name","Owner","Date","Type","Qty","Price","Total","Avg Price","Remaining Qty","Realised","Unrealised","XIRR %"]]; shares.forEach(s=>{ let cc=shareCalc(s); s.buys.forEach(b=>shData.push([s.name,s.owner,b.date,"BUY",b.qty,b.price,b.qty*b.price,cc.avg,cc.remQ,cc.realised,cc.unrealised,calcXIRR(s)])); s.sells.forEach(b=>shData.push([s.name,s.owner,b.date,"SELL",b.qty,b.price,b.qty*b.price,cc.avg,cc.remQ,cc.realised,cc.unrealised,calcXIRR(s)])); }); let ws7=XLSX.utils.aoa_to_sheet(shData); XLSX.utils.book_append_sheet(wb, ws7, "SHARE"); let prData=[["Policy Name","Owner","Type","Amount","Frequency","Payment","Due Date","Maturity","Email","Note","Yearly Amount"]]; [...prems].sort((a,b)=>new Date(a.due)-new Date(b.due)).forEach(p=>prData.push([p.name,p.owner,p.type,p.amount,p.freq,p.pay,p.due,p.mat||'',p.email||'',p.note||'',yearlyAmount(p)])); let ws8=XLSX.utils.aoa_to_sheet(prData); XLSX.utils.book_append_sheet(wb, ws8, "PREMIUM"); XLSX.writeFile(wb, 'RAJA-PARIVAR-ALL-'+new Date().toISOString().slice(0,10)+'.xlsx'); alert('EXPORT ALL Done!'); }catch(e){ alert('Export All ma Internet joiye che.'); } }
-// POINT 1 - SIP SAVE
-function addSIP(){
-let scheme = document.getElementById('sipScheme').value;
-let type = document.getElementById('sipType').value;
-let amt = document.getElementById('sipAmount').value;
-let dedDate = document.getElementById('sipDate').value;
-let start = document.getElementById('sipStart').value;
-if(!scheme){ alert('Scheme pasand karo'); return; }
-if(!amt || !dedDate || !start){ alert('Please fill Amount, Deduction Date and Starting Date'); return; }
-let sips = JSON.parse(localStorage.getItem('sips') || '[]');
-sips.push({scheme:scheme, type:type, amount:Number(amt), dedDate:dedDate, start:start});
-localStorage.setItem('sips', JSON.stringify(sips));renderSIPs();
-document.getElementById('sipAmount').value='';
-document.getElementById('sipDate').value='';
-document.getElementById('sipStart').value='';
-alert('SIP Saved - ' + scheme + ' - ' + type + ' Rs ' + amt + ' - Deduction Date ' + dedDate);
-}
-function renderSIPs(){
-  let sips = JSON.parse(localStorage.getItem('sips') || '[]');
-  let box = document.getElementById('sipList');
-  if(!box) return;
-let sipTotal = sips.reduce((a,s)=>a+Number(s.amount||0),0);
-let tbox = document.getElementById('sipTotalBox');
-if(tbox) tbox.textContent = 'Total Monthly SIP: Rs ' + sipTotal;
-  if(!sips.length){ box.innerHTML = 'Haju koi SIP nathi'; return; }
-  box.innerHTML = sips.map((s,i)=>`<div style="border:1px solid #ccc;padding:10px;border-radius:8px;margin-bottom:8px"><b>${s.scheme}</b><br>${s.type} - Rs ${s.amount} - Date: ${s.dedDate} - Start: ${s.start}<br><button onclick="delSIP(${i})" style="background:red;color:#fff;border:none;padding:6px 12px;border-radius:6px;margin-top:6px">DELETE</button></div>`).join('');
-}
-function delSIP(i){
-  let sips = JSON.parse(localStorage.getItem('sips') || '[]');
-  sips.splice(i,1);
-  localStorage.setItem('sips', JSON.stringify(sips));
-  renderSIPs();
-}
-  async function addMF(){
-  let q=prompt('New Fund -  API ma Search karo:\nThodu naam lakho - e.g. Motilal Midcap, Nippon Small, Quant PSU');
-  if(!q) return;
-  try{
-    document.getElementById('liveStatus').textContent='Searching MF List... '+q;
-    let s=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q));
-    let sj=await s.json();
-    if(!sj || !sj.length){ alert('No Fund Found.'); return; }
-    let list = sj; // 10 ni limit kadhi - badhi j scheme
-    // SIP Scheme dropdown ma pan aaj list bhari de
-let sel = document.getElementById('sipScheme');
-if(sel){
-sel.innerHTML = '<option value="">Select Scheme</option>';
-list.forEach(function(m){
-sel.innerHTML += '<option value="' + m.schemeName + '">' + m.schemeName + '</option>';
-});
-}
-
-    let old = document.getElementById('mfPickBox');
-    if(old) old.remove();
-    let box = document.createElement('div');
-    box.id = 'mfPickBox';
-    box.style.cssText = 'position:fixed;top:10%;left:5%;right:5%;background:#fff;padding:15px;border-radius:12px;z-index:9999;max-height:80%;overflow:auto;box-shadow:0 0 20px #000';
-    box.innerHTML = '<h3>MF pasand karo - ' + list.length + ' scheme mali</h3><input id="mfPickSearch" placeholder="Ahi andar Search karo... e.g. Small, Flexi" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"><div id="mfPickList"></div>';
-
-    async function afterPick(chosen){
-      box.remove();
-      let r=await fetch('https://api.mfapi.in/mf/'+chosen.schemeCode);
-      let j=await r.json();
-      let nav=parseFloat(j.data[0].nav);
-      let ownerPick=prompt('Owner Name pasand karo - Number lakho:\n1. Rajendra\n2. Komal\n3. Tirth\n4. Krisha\n5. Sudhaben- Mother\n6. Bhaskarbhai-Father\n7. Renukaben- Mother in law');
-      let owners=['Rajendra','Komal','Tirth','Krisha','Sudhaben- Mother','Bhaskarbhai-Father','Renukaben- Mother in law'];
-      let owner=owners[parseInt(ownerPick)-1]||'Rajendra';
-      let folio=prompt('Folio Number lakho (fakt number):')||'';
-      let units=parseFloat(prompt('Units lakho:'));
-      if(!units) return;
-      let inv=parseFloat(prompt('Invested / Cost lakho:'));
-      if(!inv) return;
-      MF.push({name:chosen.schemeName,folio:folio,owner:owner,units:units,inv:inv,nav:nav,daily:0,code:chosen.schemeCode});
-      render(); saveToCloud();
-      alert('New Fund Added!\n'+chosen.schemeName+'\nOwner: '+owner+'\nNAV: '+nav);
-    }
-
-    function showMFList(filter){
-      let div = document.getElementById('mfPickList'); div.innerHTML='';
-      let f = list.filter(x => x.schemeName.toLowerCase().includes((filter||'').toLowerCase()));
-      f.forEach((x,i)=>{
-        let b=document.createElement('button');
-        b.innerText=(i+1)+'. '+x.schemeName;
-        b.style.cssText='display:block;width:100%;text-align:left;padding:12px;margin-top:8px;background:#f2f2f2;border:1px solid #ccc;border-radius:8px;font-size:14px';
-        b.onclick=()=>afterPick(x);
-        div.appendChild(b);
-      });
-      if(!f.length) div.innerHTML='<p>Koi MF nathi malyo</p>';
-    }
-  document.body.appendChild(box);
-showMFList('');
-box.querySelector('#mfPickSearch').oninput = (e)=>showMFList(e.target.value);
-let c=document.createElement('button');
-c.innerText='CANCEL'; c.style.cssText='display:block;width:100%;padding:12px;margin-top:10px;background:#000;color:#fff;border-radius:8px';
-c.onclick=()=>box.remove(); box.appendChild(c);
-  }catch(e){ alert('Internet / MF API ma problem che.'); }
-  document.getElementById('liveStatus').textContent='LIVE OFF - Your NAV is showing.';
-}
-function exportExcel(){ let csv='No,Fund Name,Owner,Folio,Units,NAV,Invested,Current Value,Gain,Gain %,Today Daily\n'; MF.forEach((m,i)=>{ let cur=m.units*m.nav; let gain=cur-m.inv; let pct=(gain/m.inv*100).toFixed(1); let ow=m.owner||((m.folio||'').split('-')[0]||'').trim(); csv+=(i+1)+',"'+m.name+'","'+ow+'","'+m.folio+'",'+m.units+','+m.nav+','+m.inv+','+Math.round(cur)+','+Math.round(gain)+','+pct+'%,'+Math.round(m.daily||0)+'\n'; }); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-MF-Backup-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); alert('Excel downloaded'); }
-function downloadBackup(){ let data={date:new Date().toISOString(),MF:MF,MONTHLY:MONTHLY,FD:FD,ncds:ncds,shares:shares,prems:prems,premTypes:premTypes,familyMembers:familyMembers,fileAttachments:fileAttachments}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-BACKUP-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert('BACKUP downloaded'); }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-function cleanTokens(s){ let stop=new Set(['fund','direct','growth','plan','the','of','and','-']); return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w && !stop.has(w)); }
-function pickBest(list, wantName){ let want=cleanTokens(wantName); let best=null, bestScore=-999; list.forEach(c=>{ let low=c.schemeName.toLowerCase(); if(!low.includes('direct') || !low.includes('growth')) return; let cand=cleanTokens(c.schemeName); let match=want.filter(w=>cand.includes(w)).length; let extra=cand.filter(w=>!want.includes(w)).length; let missing=want.filter(w=>!cand.includes(w)).length; let score=match*10 - extra*6 - missing*10; if(cand.join(' ')===want.join(' ')) score+=20; if(score>bestScore){ bestScore=score; best=c; } }); return best; }
-async function fetchNavByCode(code){ for(let t=0;t<2;t++){ try{ let r=await fetch('https://api.mfapi.in/mf/'+code); let j=await r.json(); if(j && j.data && j.data.length){ let nav=parseFloat(j.data[0].nav); if(nav>0) return nav; } }catch(e){} await sleep(400); } return 0; }
-let liveRunning=false;
-async function updateLive(){ if(liveRunning){alert('LIVE already chalu che Raja, thodo wait karo');return;} liveRunning=true; try{ document.getElementById('liveStatus').textContent='LIVE Updating... '+MF.length+' funds, thodo wait karo...'; let updated=0; let failed=[]; for(let m of MF){ try{ let nav=0; if(m.code){ nav=await fetchNavByCode(m.code); } if(!nav){ let base=m.name.replace(' - Direct Growth','').replace(' - Direct Plan - Growth','').replace(' Direct Plan Growth',''); for(let attempt=0;attempt<2 && !nav;attempt++){ try{ let s=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(base)); let sj=await s.json(); if(sj && sj.length){ let b=pickBest(sj, base); if(b){ m.code=b.schemeCode; nav=await fetchNavByCode(b.schemeCode); } } }catch(e){} if(!nav) await sleep(500); } } if(nav>0 && m.nav>0 && Math.abs(nav-m.nav)/m.nav < 0.5){ if(Math.abs(nav - m.nav) > 0.0001){ m.daily = (nav - m.nav) * m.units; m.prevNav = m.nav; m.nav=nav; } updated++; } else { if(nav>0 && m.nav===0){ m.nav=nav; updated++; } else failed.push(m.name); } }catch(e){ failed.push(m.name); } await sleep(250); document.getElementById('liveStatus').textContent='LIVE Updating... '+updated+'/'+MF.length+' done...'; } render(); saveToCloud(); document.getElementById('liveStatus').textContent='LIVE Done: '+updated+'/'+MF.length+' funds updated.'+(failed.length?' | Fail: '+failed.length:''); if(failed.length) alert('LIVE Done Raja!\nUpdated: '+updated+'/'+MF.length+'\nFail thayela: '+failed.slice(0,3).join('\n')); else alert('LIVE Done Raja! '+updated+'/'+MF.length+' updated'); }catch(e){ alert('LIVE ma problem: '+e.message); } liveRunning=false; }
-function getAllData(){ return {MF:MF, MONTHLY:MONTHLY, FD:FD, ncds:ncds, shares:shares, prems:prems, premTypes:premTypes, familyMembers:familyMembers, fileAttachments:fileAttachments, time:Date.now()}; }
-function saveToCloud(){ try{ let d=getAllData(); localStorage.setItem('RAJA_CLOUD', JSON.stringify(d)); localStorage.setItem('RAJA_CLOUD_TIME', String(d.time)); let el=document.getElementById('syncStatus'); if(el) el.textContent='SYNC: Saved - '+new Date().toLocaleTimeString(); if(SHEET_URL){ fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(d)}).catch(()=>{}); } }catch(e){} }
-async function loadFromCloud(){ try{ if(SHEET_URL){ let r=await fetch(SHEET_URL+"?t="+Date.now()); let d=await r.json(); if(d && d.MF){ applyCloudData(d); return; } } }catch(e){} }
-function applyCloudData(d){ try{ if(!d.MF) return; let localTime=Number(localStorage.getItem('RAJA_CLOUD_TIME')||0); if(d.time && d.time<=localTime) return; if(d.MF && d.MF.length && Number(d.MF[0].nav||0)>0) MF=d.MF; if(d.MONTHLY) MONTHLY=d.MONTHLY; if(d.FD) FD=d.FD; if(d.ncds){ ncds=d.ncds; localStorage.setItem('ncds',JSON.stringify(ncds)); } if(d.shares){ shares=d.shares; localStorage.setItem('shares_v2',JSON.stringify(shares)); } if(d.prems){ prems=d.prems; localStorage.setItem('prems_v2',JSON.stringify(prems)); } if(d.premTypes){ premTypes=d.premTypes; localStorage.setItem('premTypes',JSON.stringify(premTypes)); } if(d.familyMembers){ familyMembers=d.familyMembers; localStorage.setItem('familyMembers',JSON.stringify(familyMembers)); } if(d.fileAttachments){ fileAttachments=d.fileAttachments; localStorage.setItem('fileAttachments',JSON.stringify(fileAttachments)); } if(d.time) localStorage.setItem('RAJA_CLOUD_TIME', d.time); render(); renderFD(); renderMonthly(); renderNCD(); renderShare(); renderPrem(); renderFamily(); renderFiles(); let el=document.getElementById('syncStatus'); if(el) el.textContent='SYNC: Loaded from Cloud - '+new Date().toLocaleTimeString(); }catch(e){} }
-function manualSync(){ let s=localStorage.getItem('RAJA_CLOUD'); if(s){ try{ applyCloudData(JSON.parse(s)); alert('SYNC Done Raja!'); return; }catch(e){} } loadFromCloud(); alert('SYNC Checking... 10 second pachi page refresh karo'); }
-function fdShowForm(idx){ document.querySelectorAll('#fdEditBox').forEach(e=>e.remove()); let cur = (idx!==null && idx!==undefined && FD[idx]) ? FD[idx] : null; fdEditIdx = cur ? Number(idx) : -1; let famNames=[]; try{ if(typeof familyMembers!=='undefined' && Array.isArray(familyMembers)) famNames=familyMembers.map(x=>typeof x==='string'?x:(x.name||x.member||x.owner||'')); }catch(e){} famNames=famNames.concat(FD.map(x=>x.owner||'')); famNames=famNames.concat(['Rajendra']); famNames=[...new Set(famNames.filter(x=>x))]; let curOwner=cur?(cur.owner||'Rajendra'):'Rajendra'; let optHtml=''; famNames.forEach(n=>{ optHtml+='<option '+(n===curOwner?'selected':'')+'>'+n+'</option>'; }); let box=document.createElement('div'); box.id='fdEditBox'; box.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px'; box.innerHTML='<div style="background:white;width:100%;max-width:420px;border-radius:18px;padding:16px;max-height:90vh;overflow:auto">'+'<b style="font-size:18px">'+(cur?'EDIT FD':'ADD NEW FD')+'</b><br><br>'+'<label>1. Bank Name</label><input id="f1" value="'+(cur?cur.name.replace(' FD',''):'Equitas')+'" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>2. કોના નામની?</label><select id="f2" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+optHtml+'</select>'+'<label>3. Investment Date</label><input id="f3" type="date" value="'+(cur?(cur.invDate||''):'2026-02-18')+'" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>4. Amount</label><input id="f4" type="number" value="'+(cur?cur.amt:73628)+'" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>5. Interest Rate %</label><input id="f5" type="number" step="0.1" value="'+(cur?(cur.rate||7.5):7.5)+'" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>6. Maturity Date</label><input id="f6" type="date" value="'+(cur?cur.mat:'2027-02-18')+'" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>7. Maturity Amount</label><input id="f7" type="number" value="'+(cur?(cur.matAmt||''):'')+'" placeholder="સર્ટિફિકેટમાં લખેલી રકમ" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:10px">'+'<label>8. Interest Type</label><select id="f8" style="width:100%;padding:10px;margin:4px 0 14px;border:1px solid #ccc;border-radius:10px"><option>Quarterly - દર 3 મહિને વ્યાજ</option><option>Monthly - દર મહિને વ્યાજ</option><option>Maturity - પાકે ત્યારે જ</option></select>'+'<label>9. Interest Date - વ્યાજ કઈ તારીખે આવે? (1-31)</label><input id="f9" type="number" min="1" max="31" value="'+(cur?(cur.intDate||5):5)+'" oninput="if(this.value>31) this.value=31;" style="width:100%;padding:10px;margin:4px 0 14px;border:1px solid #ccc;border-radius:10px">'+'<div style="display:flex;gap:10px"><button id="fdSave" style="flex:1;background:#1565C0;color:white;padding:12px;border:none;border-radius:10px;font-weight:bold">SAVE</button><button id="fdCancel" style="flex:1;background:#eee;padding:12px;border:none;border-radius:10px;font-weight:bold">બંધ કરો</button></div></div>'; document.body.appendChild(box); document.getElementById('fdCancel').onclick=()=>box.remove(); document.getElementById('fdSave').onclick=()=>{ let nm=document.getElementById('f1').value, ow=document.getElementById('f2').value, id2=document.getElementById('f3').value, am=Number(document.getElementById('f4').value||0), rt=document.getElementById('f5').value, dt=document.getElementById('f6').value, ma=Number(document.getElementById('f7').value||am), tp=document.getElementById('f8').value; let intD=Number(document.getElementById('f9').value||5); if(!nm||!am||!dt){alert('Bank + Amount + Maturity Date lakho');return;} let intr=ma-am; let note=tp.includes('Quarterly')?'Interest: QUARTERLY - દર 3 મહિને Rs '+Math.round(intr/4).toLocaleString('en-IN')+' આવશે':tp.includes('Monthly')?'Interest: MONTHLY - દર મહિને Rs '+Math.round(intr/12).toLocaleString('en-IN')+' આવશે':'Interest: MATURITY - પાકે ત્યારે જ Rs '+intr.toLocaleString('en-IN')+' મળશે'; let obj={name:nm+' FD',owner:ow,invDate:id2,amt:am,rate:rt,mat:dt,matAmt:ma,note:note,intDate:intD}; if(fdEditIdx>=0) FD[fdEditIdx]=obj; else FD.push(obj); box.remove(); renderFD(); updateGrandTotal(); saveToCloud(); alert('સેવ થઈ ગયું રાજા'); }; }
-try{ let s=localStorage.getItem('RAJA_CLOUD'); if(s){ let d=JSON.parse(s); if(d.MF) MF=d.MF; if(d.MONTHLY) MONTHLY=d.MONTHLY; if(d.FD) FD=d.FD; if(d.ncds) ncds=d.ncds; if(d.shares) shares=d.shares; if(d.prems) prems=d.prems; if(d.premTypes) premTypes=d.premTypes; if(d.familyMembers) familyMembers=d.familyMembers; if(d.fileAttachments) fileAttachments=d.fileAttachments; } }catch(e){}
-render(); renderFD(); renderMonthly(); renderNCD(); renderShare(); renderPrem(); renderFamily(); renderFiles(); renderSIPs();
-setInterval(()=>{ if(SHEET_URL) loadFromCloud(); }, 30000);
+// ===== START - CHECKING FIX - ફક્ત 1 વાર જ ચાલશે, વારંવાર નહીં =====
+render(); renderFD(); renderMonthly(); renderNCD(); renderShare(); renderPrem(); renderFamily(); renderFiles(); renderSIPs(); renderTxns(); renderMFMonthlyAnalysis(); checkSipReminder(false);
 </script>
 </body>
 </html>
