@@ -113,9 +113,9 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 </div><!-- POINT 1 - SIP ADD FORM -->
 <div class="card"><h3>➕ SIP ADD FORM</h3>
 
-<label>Select Scheme - કયા ફંડમાં SIP?</label>
-<select id="sipScheme" style="width:100%;padding:12px;border-radius:8px"></select>
-
+<label>Select Scheme - કયા ફંડમાં SIP?</
+<input id="sipScheme" list="sipSchemeList" placeholder="Scheme lakho - e.g. nippon" oninput="loadSipSchemes(this.value)" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+<datalist id="sipSchemeList"></datalist>
 <label>SIP Type</label>
 <select id="sipType" style="width:100%;padding:12px;border-radius:8px">
 <option value="Monthly">Monthly</option>
@@ -248,6 +248,16 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 <div id="fileList" style="margin-top:12px"></div></div>
 </div>
 <script>
+async function loadSipSchemes(q){
+if(!q || q.length<3) return;
+let dl = document.getElementById('sipSchemeList');
+if(!dl) return;
+try{
+let r = await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q));
+let j = await r.json();
+dl.innerHTML = j.map(s=>'<option value="'+s.schemeName+'">').join('');
+}catch(e){}
+}
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyJDAOOljBX23mhrfaFWBcKEvL5dna4gMTpiO81upegEr1DfuXJhaBLAjuLGkea6eOa/exec";
   function fillFdDropdowns(){
   let names = ["Rajendra","Komal"];
