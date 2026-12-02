@@ -565,7 +565,58 @@ function renderSIPs(){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); 
 function addSipInstallment(i){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let s=sips[i]; if(!s) return; let d=prompt('Installment Date - YYYY-MM-DD', new Date().toISOString().slice(0,10)); if(!d) return; let amt=prompt('Paisa ketla kapaya?', s.amount); if(!amt) return; let units=prompt('Units ketla malya? (Statement ma che)', '0'); if(units===null) return; if(!s.transactions) s.transactions=[]; s.transactions.push({date:d, amount:Number(amt), units:Number(units||0)}); localStorage.setItem('sips', JSON.stringify(sips)); renderSIPs(); alert('SIP Installment Saved! XIRR auto update thashe.'); }
 function editSIP(i){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let s=sips[i]; if(!s) return; let amt=prompt('SIP Amount badalvu hoy to lakho', s.amount); if(amt===null) return; let dd=prompt('Deduction Date (1-31)', s.dedDate); if(dd===null) return; s.amount=Number(amt); s.dedDate=dd; localStorage.setItem('sips', JSON.stringify(sips)); renderSIPs(); alert('SIP Updated!'); }
 function delSIP(i){ if(!confirm('Delete This SIP?'))return; if(!confirm('Pakku Raja? SIP delete thai jashe.'))return; let sips=JSON.parse(localStorage.getItem('sips')||'[]'); sips.splice(i,1); localStorage.setItem('sips', JSON.stringify(sips)); renderSIPs(); }
-async function addMF(){ let q=prompt('New Fund -  API ma Search karo:\nThodu naam lakho - e.g. Motilal Midcap, Nippon Small, Quant PSU'); if(!q) return; try{ document.getElementById('liveStatus').textContent='Searching MF List... '+q; let s=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q)); let sj=await s.json(); if(!sj || !sj.length){ alert('No Fund Found.'); return; } let list = sj; let sel = document.getElementById('sipScheme'); if(sel){ sel.innerHTML = '<option value="">Select Scheme</option>'; list.forEach(function(m){ sel.innerHTML += '<option value="' + m.schemeName + '">' + m.schemeName + '</option>'; }); } let old = document.getElementById('mfPickBox'); if(old) old.remove(); let box = document.createElement('div'); box.id = 'mfPickBox'; box.style.cssText = 'position:fixed;top:10%;left:5%;right:5%;background:#fff;padding:15px;border-radius:12px;z-index:9999;max-height:80%;overflow:auto;box-shadow:0 0 20px #000'; box.innerHTML = '<h3>MF pasand karo - ' + list.length + ' scheme mali</h3><input id="mfPickSearch" placeholder="Ahi andar Search karo... e.g. Small, Flexi" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"><div id="mfPickList"></div>'; async function afterPick(chosen){ box.remove(); let r=await fetch('https://api.mfapi.in/mf/'+chosen.schemeCode); let j=await r.json(); let nav=parseFloat(j.data[0].nav); let ownerPick=prompt('Owner Name pasand karo - Number lakho:\n1. Rajendra\n2. Komal\n3. Tirth\n4. Krisha\n5. Sudhaben- Mother\n6. Bhaskarbhai-Father\n7. Renukaben- Mother in law'); let owners=['Rajendra','Komal','Tirth','Krisha','Sudhaben- Mother','Bhaskarbhai-Father','Renukaben- Mother in law']; let owner=owners[parseInt(ownerPick)-1]||'Rajendra'; let folio=prompt('Folio Number lakho (fakt number):')||''; let units=parseFloat(prompt('Units lakho:')); if(!units) return; let inv=parseFloat(prompt('Invested / Cost lakho:')); if(!inv) return; MF.push({name:chosen.schemeName,folio:folio,owner:owner,units:units,inv:inv,nav:nav,daily:0,code:chosen.schemeCode}); render(); saveToCloud(); alert('New Fund Added!\n'+chosen.schemeName+'\nOwner: '+owner+'\nNAV: '+nav); } function showMFList(filter){ let div = document.getElementById('mfPickList'); div.innerHTML=''; let f = list.filter(x => x.schemeName.toLowerCase().includes((filter||'').toLowerCase())); f.forEach((x,i)=>{ let b=document.createElement('button'); b.innerText=(i+1)+'. '+x.schemeName; b.style.cssText='display:block;width:100%;text-align:left;padding:12px;margin-top:8px;background:#f2f2f2;border:1px solid #ccc;border-radius:8px;font-size:14px'; b.onclick=()=>afterPick(x); div.appendChild(b); }); if(!f.length) div.innerHTML='<p>Koi MF nathi malyo</p>'; } document.body.appendChild(box); showMFList(''); box.querySelector('#mfPickSearch').oninput = (e)=>showMFList(e.target.value); let c=document.createElement('button'); c.innerText='CANCEL'; c.style.cssText='display:block;width:100%;padding:12px;margin-top:10px;background:#000;color:#fff;border-radius:8px'; c.onclick=()=>box.remove(); box.appendChild(c); }catch(e){ alert('Internet / MF API ma problem che.'); } document.getElementById('liveStatus').textContent='LIVE OFF - Your NAV is showing.'; }
+async function addMF(){
+  let old = document.getElementById('mfPickBox');
+  if(old) old.remove();
+  let box = document.createElement('div');
+  box.id = 'mfPickBox';
+  box.style.cssText = 'position:fixed;top:10%;left:5%;right:5%;background:#fff;padding:15px;border-radius:12px;z-index:9999;max-height:80%;overflow:auto;box-shadow:0 0 20px #000';
+  box.innerHTML = '<h3>MF pasand karo - SIP jevu j</h3><input id="mfPickSearch" placeholder="Ahi naam lakho - e.g. Nippon, Motilal, Quant..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"><div id="mfPickList" style="margin-top:10px"></div>';
+  document.body.appendChild(box);
+  async function showMFList(filter){
+    let div = document.getElementById('mfPickList');
+    if(!filter || filter.length<3){ div.innerHTML='<p>3 akshar lakho Raja - e.g. nippon</p>'; return; }
+    div.innerHTML='<p>Searching... thodo wait karo</p>';
+    try{
+      let s=await fetch('https://api.mfapi.in/mf/search?q='+encodeURIComponent(filter));
+      let sj=await s.json();
+      let list = sj || [];
+      div.innerHTML='';
+      let f = list.filter(x=>x.schemeName.toLowerCase().includes('direct') && x.schemeName.toLowerCase().includes('growth'));
+      if(!f.length) f = list;
+      f.slice(0,20).forEach((x,i)=>{
+        let b=document.createElement('button');
+        b.innerText=(i+1)+'. '+x.schemeName;
+        b.style.cssText='display:block;width:100%;text-align:left;padding:12px;margin-top:8px;background:#f2f2f2;border:1px solid #ccc;border-radius:8px;font-size:14px';
+        b.onclick=()=>afterPick(x);
+        div.appendChild(b);
+      });
+      if(!f.length) div.innerHTML='<p>Koi MF nathi malyo</p>';
+    }catch(e){ div.innerHTML='<p>Internet / MF API ma problem che.</p>'; }
+  }
+  async function afterPick(chosen){
+    box.remove();
+    let r=await fetch('https://api.mfapi.in/mf/'+chosen.schemeCode);
+    let j=await r.json();
+    let nav=parseFloat(j.data[0].nav);
+    let ownerPick=prompt('Owner Name pasand karo - Number lakho:\n1. Rajendra\n2. Komal\n3. Tirth\n4. Krisha\n5. Sudhaben- Mother\n6. Bhaskarbhai-Father\n7. Renukaben- Mother in law');
+    let owners=['Rajendra','Komal','Tirth','Krisha','Sudhaben- Mother','Bhaskarbhai-Father','Renukaben- Mother in law'];
+    let owner=owners[parseInt(ownerPick)-1]||'Rajendra';
+    let folio=prompt('Folio Number lakho (fakt number):')||'';
+    let units=parseFloat(prompt('Units lakho:'));
+    if(!units) return;
+    let inv=parseFloat(prompt('Invested / Cost lakho:'));
+    if(!inv) return;
+    MF.push({name:chosen.schemeName,folio:folio,owner:owner,units:units,inv:inv,nav:nav,daily:0,code:chosen.schemeCode});
+    render(); saveToCloud();
+    alert('New Fund Added!\n'+chosen.schemeName+'\nOwner: '+owner+'\nNAV: '+nav);
+  }
+  box.querySelector('#mfPickSearch').oninput = (e)=>showMFList(e.target.value);
+  let c=document.createElement('button');
+  c.innerText='CANCEL'; c.style.cssText='display:block;width:100%;padding:12px;margin-top:10px;background:#000;color:#fff;border-radius:8px';
+  c.onclick=()=>box.remove(); box.appendChild(c);
+  box.querySelector('#mfPickSearch').focus();
+}
 function exportExcel(){ let csv='No,Fund Name,Owner,Folio,Units,NAV,Invested,Current Value,Gain,Gain %,Today Daily\n'; MF.forEach((m,i)=>{ let cur=m.units*m.nav; let gain=cur-m.inv; let pct=(gain/m.inv*100).toFixed(1); let ow=m.owner||((m.folio||'').split('-')[0]||'').trim(); csv+=(i+1)+',"'+m.name+'","'+ow+'","'+m.folio+'",'+m.units+','+m.nav+','+m.inv+','+Math.round(cur)+','+Math.round(gain)+','+pct+'%,'+Math.round(m.daily||0)+'\n'; }); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-MF-Backup-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); alert('Excel downloaded'); }
 function downloadBackup(){ let sips=JSON.parse(localStorage.getItem('sips')||'[]'); let data={date:new Date().toISOString(),MF:MF,MONTHLY:MONTHLY,FD:FD,ncds:ncds,shares:shares,prems:prems,premTypes:premTypes,familyMembers:familyMembers,fileAttachments:fileAttachments,sips:sips}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='RAJA-BACKUP-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert('BACKUP downloaded'); }
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
