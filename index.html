@@ -134,6 +134,7 @@ td{border:1px solid #FFE082;padding:8px 4px;text-align:center;background:#FFF8E1
 
 <button onclick="addSIP()" style="background:#008000;color:#fff;font-weight:bold;padding:12px;border-radius:8px;width:100%;margin-top:10px">ADD SIP</button>
 </div>
+<div class="card"><h3>📋 SAVED SIP LIST</h3><div id="sipList"></div></div>
 </div><div id="mfList"></div>
 </div>
 <div id="pFD" style="display:none">
@@ -650,11 +651,24 @@ if(!scheme){ alert('Scheme pasand karo'); return; }
 if(!amt || !dedDate || !start){ alert('Please fill Amount, Deduction Date and Starting Date'); return; }
 let sips = JSON.parse(localStorage.getItem('sips') || '[]');
 sips.push({scheme:scheme, type:type, amount:Number(amt), dedDate:dedDate, start:start});
-localStorage.setItem('sips', JSON.stringify(sips));
+localStorage.setItem('sips', JSON.stringify(sips));renderSIPs();
 document.getElementById('sipAmount').value='';
 document.getElementById('sipDate').value='';
 document.getElementById('sipStart').value='';
 alert('SIP Saved - ' + scheme + ' - ' + type + ' Rs ' + amt + ' - Deduction Date ' + dedDate);
+}
+function renderSIPs(){
+  let sips = JSON.parse(localStorage.getItem('sips') || '[]');
+  let box = document.getElementById('sipList');
+  if(!box) return;
+  if(!sips.length){ box.innerHTML = 'Haju koi SIP nathi'; return; }
+  box.innerHTML = sips.map((s,i)=>`<div style="border:1px solid #ccc;padding:10px;border-radius:8px;margin-bottom:8px"><b>${s.scheme}</b><br>${s.type} - Rs ${s.amount} - Date: ${s.dedDate} - Start: ${s.start}<br><button onclick="delSIP(${i})" style="background:red;color:#fff;border:none;padding:6px 12px;border-radius:6px;margin-top:6px">DELETE</button></div>`).join('');
+}
+function delSIP(i){
+  let sips = JSON.parse(localStorage.getItem('sips') || '[]');
+  sips.splice(i,1);
+  localStorage.setItem('sips', JSON.stringify(sips));
+  renderSIPs();
 }
   async function addMF(){
   let q=prompt('New Fund -  API ma Search karo:\nThodu naam lakho - e.g. Motilal Midcap, Nippon Small, Quant PSU');
