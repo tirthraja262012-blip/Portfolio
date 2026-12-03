@@ -663,10 +663,10 @@ async function loadFromCloud(){ try{ if(SHEET_URL){ let r=await fetch(SHEET_URL+
 function applyCloudData(d){ try{ if(!d.MF) return; let localTime=Number(localStorage.getItem('RAJA_CLOUD_TIME')||0); if(d.time && d.time<=localTime) return; if(d.MF && d.MF.length && Number(d.MF[0].nav||0)>0) MF=d.MF; if(d.MONTHLY) MONTHLY=d.MONTHLY; if(d.FD) FD=d.FD; if(d.ncds){ ncds=d.ncds; localStorage.setItem('ncds',JSON.stringify(ncds)); } if(d.shares){ shares=d.shares; localStorage.setItem('shares_v2',JSON.stringify(shares)); } if(d.prems){ prems=d.prems; localStorage.setItem('prems_v2',JSON.stringify(prems)); } if(d.premTypes){ premTypes=d.premTypes; localStorage.setItem('premTypes',JSON.stringify(premTypes)); } if(d.familyMembers){ familyMembers=d.familyMembers; localStorage.setItem('familyMembers',JSON.stringify(familyMembers)); } if(d.fileAttachments){ fileAttachments=d.fileAttachments; localStorage.setItem('fileAttachments',JSON.stringify(fileAttachments)); } if(d.sips){ localStorage.setItem('sips', JSON.stringify(d.sips)); } if(d.time) localStorage.setItem('RAJA_CLOUD_TIME', d.time); render(); renderFD(); renderMonthly(); renderNCD(); renderShare(); renderPrem(); renderFamily(); renderFiles(); renderSIPs(); if(typeof updateSyncTime==='function') updateSyncTime(); }catch(e){} }
 async function manualSync(){ try{ saveToCloud(); await new Promise(r=>setTimeout(r,1500)); alert('SYNC Done Raja! Sheet ma moklai gayu. 10 second pachi Sheet refresh karo'); }catch(e){ alert('SYNC Done Raja!'); } }
 async function syncFromSheet() {
-  if (!confirm("Sheet ma thi 13 FD App ma lavvi chhe?")) return;
+  if (!confirm("Sheet ma thi FD ane NCD App ma lavvi chhe?")) return;
   try {
     await loadFromCloud();
-    alert("SYNC Done Raja! 13 FD App ma avi gaya!");
+    alert("SYNC Done Raja! FD ane NCD App ma avi gaya!");
     location.reload();
   } catch(e) {
     alert("Sync ma bhul: " + e.message);
