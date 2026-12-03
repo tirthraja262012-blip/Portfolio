@@ -650,7 +650,7 @@ function exportFDOnly(){
   f.invDate || f.date || "",
   f.amt || f.amount || f.Amount || "",
   f.rate || f.Rate || "",
-  f.type || f.Type || "",
+ (f.note && f.note.includes("QUARTERLY") ? "Quarterly" : f.note && f.note.includes("MONTHLY") ? "Monthly" : f.note && f.note.includes("MATURITY") ? "Maturity" : f.type || ""),
   f.intDate || f.interestDate || "",
   f.mat || f.maturityDate || "",
 f.matAmt || f.maturityAmount || f.maturity || ""
