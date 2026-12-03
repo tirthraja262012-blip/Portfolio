@@ -669,9 +669,9 @@ async function syncFromSheet() {
     let d = await r.json();
     // Apps Script kabhi-kabhi data andar mokle chhe
     if (d.data) d = d.data;
-    if (!d || !d.FD) { alert("Sheet ma FD malya nahi Raja! Sheet kholo ane ek var SYNC NOW dabavo."); return; }
+if (!d || !(d.FD || d.fd)) { alert("Sheet ma FD malya nahi Raja! Sheet kholo ane ek var SYNC NOW dabavo."); return; }
     // FORCE - Time check nahi, Sheet j saachu
-    FD = d.FD;
+    FD = d.FD || d.fd;
     if (d.ncds) { ncds = d.ncds; localStorage.setItem('ncds', JSON.stringify(ncds)); }
     if (d.MF) MF = d.MF;
     if (d.MONTHLY) MONTHLY = d.MONTHLY;
