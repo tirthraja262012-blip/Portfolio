@@ -639,21 +639,22 @@ setInterval(()=>{ if(SHEET_URL && !document.hidden) loadFromCloud(); }, 300000);
 <button onclick="exportFDOnly()" style="background:#0a7a42;color:#fff;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;margin:10px 0">EXPORT ONLY FD - 8 COLUMN</button>
 <script>
 function exportFDOnly(){
-  var headers = ["Bank","નામ","Investment Date","Amount","Rate","Type","Interest Date","Maturity Amount"];
+  var headers = ["Bank","નામ","Investment Date","Amount","Rate","Type","Interest Date","Maturity Date","Maturity Amount"];
   var csv = headers.join(",") + "\n";
   // FD વાળો Data સીધો App માંથી લેશે, ટેબલ માંથી નહીં - એટલે MF ભેગું નહીં થાય
   if(typeof FD !== "undefined" && FD.length > 0){
     FD.forEach(function(f){
-      var row = [
-        f.bank || f.Bank || "",
-        f.name || f.holder || "",
-        f.date || f.invDate || "",
-        f.amount || f.Amount || "",
-        f.rate || f.Rate || "",
-        f.type || f.Type || "",
-        f.interestDate || f.intDate || "",
-        f.maturity || f.maturityAmount || ""
-      ];
+    var row = [
+  f.name || f.bank || f.Bank || "",
+  f.owner || f.holder || "",
+  f.invDate || f.date || "",
+  f.amt || f.amount || f.Amount || "",
+  f.rate || f.Rate || "",
+  f.type || f.Type || "",
+  f.intDate || f.interestDate || "",
+  f.mat || f.maturityDate || "",
+f.matAmt || f.maturityAmount || f.maturity || ""
+ ];
       csv += row.join(",") + "\n";
     });
   }
