@@ -29,7 +29,7 @@ input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:1
 </div>
 <script>
 const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxiKKhWLdvMn4x1a78Eq2YW9NFb0skTR9uLnNDyGdznXYKhAqmMEoLzJFCsTm9S2Phf/exec";
-const SHEET_ID = "1XtGeM-KI3Q6h_ctI1Qto0kdnWs1V3KF0i";
+const SHEET_ID = "1XtGeM-KI3Q6h_ctIQ1o0kdnWs1V3KF0i";
 const TABS = [{k:"MF",sheet:"Mutual_Funds",key:"Fund_Name"},{k:"Stocks",sheet:"Stocks",key:"Stock_Name"},{k:"FD",sheet:"FD",key:"Bank_Name"},{k:"NCD",sheet:"NCD_Bonds",key:"Issuer_Name"},{k:"Policy",sheet:"Insurance",key:"Policy_Name"},{k:"Cards",sheet:"Credit_Card",key:"Bank_Card_Name"},{k:"Reminders",sheet:"ALL",key:""}];
 let cur="MF", DATA={};
 const gurl=s=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(s)}`;
