@@ -1,41 +1,48 @@
-<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raja Parivar Portfolio</title><style>*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#f6f2e8;color:#222}header{background:#7a1f1f;color:#fff;padding:16px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9}.top{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px #0001}.card b{font-size:18px}.tabs{display:flex;gap:6px;overflow:auto;padding:0 12px 10px}.tabs button{border:0;padding:10px 14px;border-radius:20px;background:#fff;white-space:nowrap;font-weight:700}.tabs button.on{background:#7a1f1f;color:#fff}.box{padding:0 12px 20px}.item{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px}.item b{font-size:15px}.mut{color:#666;font-size:13px}.green{color:#0a7a3a}.red{color:#c00}.pill{display:inline-block;padding:3px 8px;border-radius:10px;background:#fff2cc;font-size:12px;font-weight:700}.warn{background:#fff3cd;border:1px solid #f0d26a}.urg{background:#fde2e2;border:1px solid #f0a0a0}input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:8px 0}</style></head><body>
-<header><h1>🙏 RAJA PARIVAR PORTFOLIO</h1><p>Jay Swaminarayan | Family Portfolio Master</p></header>
-<div class="top"><div class="card">TOTAL INVESTED<br><b>₹1,08,35,010</b><div class="mut">All 5 Asset Classes</div></div><div class="card">CURRENT VALUE<br><b>₹1,51,87,448</b><div class="mut green">Profit ₹43,52,439 | +40.17%</div></div><div class="card">MF<br><b>₹44,46,323 / ₹66,64,744</b><div class="mut">41 Schemes</div></div><div class="card">STOCKS<br><b>₹8,36,091 / ₹6,45,073</b><div class="mut">34 Stocks</div></div><div class="card">FD Active<br><b>₹17,93,628 / ₹19,02,800</b><div class="mut">11 Active + 1 Matured</div></div><div class="card">NCD & BONDS<br><b>₹26,04,835 / ₹26,00,000</b><div class="mut">20 NCD</div></div><div class="card">INSURANCE<br><b>Cover ₹1,31,45,759</b><div class="mut">8 Active Policies | ULIP Value ₹33,74,831</div></div><div class="card">FIXED INCOME<br><b>₹43,93,628</b><div class="mut">FD Principal + NCD Face Value</div></div></div>
-<div class="tabs" id="tabs"></div><div class="box"><input id="search" placeholder="Search - નામથી શોધો... Ex: Mirae, Suryoday, Kosamattam"><div id="list">Loading Sheet... 30 sec રાહ જુઓ...</div></div>
+<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIRTH RAJA - Family Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#FFF8E7;color:#2B1A0A}
+header{background:#4A0E0E;color:#D4AF37;padding:14px;text-align:center}
+header img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;background:#fff}
+header h1{margin:6px 0 0;font-size:22px}header p{margin:2px 0;color:#FFE9A8;font-size:13px}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px;background:#fff}
+.tabs button{white-space:nowrap;padding:9px 14px;border:1px solid #D4AF37;border-radius:20px;background:#FFF8E7;font-weight:700;cursor:pointer}
+.tabs button.on{background:#4A0E0E;color:#D4AF37}
+.wrap{padding:12px}.card{background:#fff;border:1px solid #F0D9A0;border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px}.muted{color:#777;font-size:12px}.big{font-size:20px;font-weight:800}
+input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn{background:#4A0E0E;color:#D4AF37;border:0;padding:11px;border-radius:10px;font-weight:800;width:100%;cursor:pointer}
+.small{padding:7px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.del{color:#b00}.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.grid div{font-size:12px;color:#555}.grid b{color:#222}
+</style></head>
+<body>
+<header>
+<img src="https://tirthraja262012-blip.github.io/Portfolio/logo.jpg" onerror="this.style.display='none'">
+<h1>👑 TIRTH RAJA 👑</h1><p>Family Portfolio • Premium Manager</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="wrap">
+<div class="card"><div class="row"><div><span class="muted">TOTAL NET WORTH</span><div class="big" id="net">₹0</div></div><div><span class="muted">Reminder</span><div class="big" id="remC">0</div></div></div><div class="muted" id="totLine"></div></div>
+<div id="remBox"></div>
+<button class="btn" onclick="openAdd()" style="margin-bottom:12px">+ ADD NEW ENTRY</button>
+<div id="list">Loading... Sheet માંથી ડેટા આવે છે...</div>
+</div>
 <script>
-const SID="1XtGeM-KI3Q6h_ctIQ1o0kdnWs1V3KF0i";
-const TABS=["Dashboard","Reminders","Mutual_Funds","Stocks","FD","NCD_Bonds","Insurance"];
-let DATA={}, CUR="Reminders";
-function csvParse(t){let r=[],row=[],cur="",q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c=='"'){if(q&&t[i+1]=='"'){cur+='"';i++}else q=!q}else if(c==','&&!q){row.push(cur);cur=""}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);r.push(row);row=[];cur=""}else cur+=c}if(cur||row.length){row.push(cur);r.push(row)}return r}
-async function load(sheet){let url=`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`;let res=await fetch(url);let txt=await res.text();let rows=csvParse(txt);let h=rows[0];return rows.slice(1).filter(x=>x.join("").trim()).map(x=>{let o={};h.forEach((k,i)=>o[k.trim()]=x[i]);return o})}
-function fmt(n){n=parseFloat(String(n||0).replace(/,/g,""));if(!n)return "₹0";return "₹"+Math.round(n).toLocaleString("en-IN")}
-function dstr(s){if(!s)return "";let d=new Date(s);if(isNaN(d))return s;return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
-function daysLeft(s){let d=new Date(s);return Math.ceil((d-new Date())/86400000)}
-async function init(){
-  document.getElementById("tabs").innerHTML=TABS.map(t=>`<button onclick="show('${t}',this)" class="${t==CUR?'on':''}">${t=="Mutual_Funds"?"MF - 41":t=="NCD_Bonds"?"NCD - 20":t=="Stocks"?"Stocks - 34":t=="FD"?"FD - 11":t=="Insurance"?"Policy - 8":t}</button>`).join("");
-  try{for(let t of ["Mutual_Funds","Stocks","FD","NCD_Bonds","Insurance"]){DATA[t]=await load(t)}}catch(e){document.getElementById("list").innerHTML="Sheet ખુલતી નથી. Share - Anyone with link છે એ ચેક કરો. પણ TOTAL ઉપર બરાબર છે.";return}
-  render();
-}
-function show(t,el){CUR=t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("on"));el.classList.add("on");render()}
-function render(){
-  let q=(document.getElementById("search").value||"").toLowerCase();
-  let h="";
-  if(CUR=="Dashboard"){h=`<div class="item"><b>Dashboard - Checked by Me</b><div class="mut">Rajendra: Invested ₹48,59,203 / Current ₹67,30,250<br>Komal: ₹40,06,750 / ₹42,68,968<br>Renukaben: ₹8,00,000 / ₹8,00,000<br>Sudhaben: ₹14,924 / ₹13,399<br><br>MF 41 | Stocks 34 | FD 11 Active | NCD 20 | Policy 8</div></div>`}
-  if(CUR=="Reminders"){
-    let rem=[];
-    (DATA["Insurance"]||[]).forEach(x=>{let d=daysLeft(x.Next_Due_Date);if(x.Status=="Active")rem.push({d,txt:`<b>PREMIUM DUE - ${x.Policy_Name}</b><div class="mut">${x.Owner} | ${x.Company} | Premium ${fmt(x.Premium_Amount)} | ${x.Payment_Mode} | Due: ${dstr(x.Next_Due_Date)} | ${d<0?"OVERDUE":d+" દિવસ બાકી"}</div>`,urg:d<=15})});
-    (DATA["FD"]||[]).forEach(x=>{let d=daysLeft(x.Maturity_Date);if(x.Status=="Active")rem.push({d,txt:`<b>FD MATURITY - ${x.Bank_Name}</b><div class="mut">${x.Owner} | FD No: ${x.FD_Number} | Principal ${fmt(x.Principal_Amount)} | Maturity ${fmt(x.Maturity_Amount)} | Maturity: ${dstr(x.Maturity_Date)} | ${d} દિવસ બાકી</div>`,urg:d<=30})});
-    (DATA["NCD_Bonds"]||[]).forEach(x=>{let d=daysLeft(x.Next_Interest_Date);if(x.Status=="Active")rem.push({d,txt:`<b>NCD INTEREST - ${x.Issuer_Name}</b><div class="mut">${x.Owner} | Next Interest ${fmt(x.Next_Interest_Amount)} | Date: ${dstr(x.Next_Interest_Date)} | ${d<0?"OVERDUE":d+" દિવસ બાકી"} | Coupon ${(parseFloat(x.Coupon_Rate)*100).toFixed(2)}%</div>`,urg:d<=15})});
-    rem.sort((a,b)=>a.d-b.d);
-    h=rem.length?rem.map(r=>`<div class="item ${r.urg?'urg':'warn'}">${r.txt}</div>`).join(""):"<div class='item'>No Reminder</div>";
-  }
-  if(CUR=="Mutual_Funds")h=(DATA["Mutual_Funds"]||[]).filter(x=>(x.Fund_Name||"").toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.Fund_Name}</b><div class="mut">${x.Owner} | ${x.Type} | ${x.Platform} | Folio: ${x.Folio_No}</div><div>Invested ${fmt(x.Invested_Amount)} | Current ${fmt(x.Current_Value)} | <span class="${parseFloat(x.Profit_Loss)>=0?'green':'red'}">P/L ${fmt(x.Profit_Loss)}</span></div><div class="mut">Units ${x.Units} | NAV ${x.Live_NAV} | XIRR ${(parseFloat(x.XIRR)*100).toFixed(1)}%</div></div>`).join("");
-  if(CUR=="Stocks")h=(DATA["Stocks"]||[]).filter(x=>(x.Stock_Name||"").toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.Stock_Name} (${x.Ticker})</b><div class="mut">${x.Owner} | ${x.Platform} | Qty ${x.Qty}</div><div>Invested ${fmt(x.Invested_Value)} | Current ${fmt(x.Current_Value)} | <span class="${parseFloat(x.Profit_Loss)>=0?'green':'red'}">P/L ${fmt(x.Profit_Loss)}</span></div></div>`).join("");
-  if(CUR=="FD")h=(DATA["FD"]||[]).filter(x=>(x.Bank_Name||"").toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.Bank_Name}</b> <span class="pill">${x.Status}</span><div class="mut">${x.Owner} | FD No: ${x.FD_Number} | ${(parseFloat(x.Interest_Rate)*100).toFixed(2)}% | ${x.Payout_Type}</div><div>Principal ${fmt(x.Principal_Amount)} | Maturity ${fmt(x.Maturity_Amount)} | Qtr Interest ${fmt(x.Quarterly_Interest)}</div><div class="mut">Start: ${dstr(x.Start_Date)} | Maturity: ${dstr(x.Maturity_Date)} | ${x.Notes||""}</div></div>`).join("");
-  if(CUR=="NCD_Bonds")h=(DATA["NCD_Bonds"]||[]).filter(x=>(x.Issuer_Name||"").toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.Issuer_Name}</b> <span class="pill">${x.Status}</span><div class="mut">${x.Owner} | ISIN: ${x.ISIN} | ${x.Interest_Frequency} | Coupon ${(parseFloat(x.Coupon_Rate)*100).toFixed(2)}%</div><div>Invested ${fmt(x.Invested_Amount)} | Face ${fmt(x.Face_Value)}</div><div class="mut">Next Interest: ${fmt(x.Next_Interest_Amount)} on ${dstr(x.Next_Interest_Date)} | Next Principal: ${fmt(x.Next_Principal_Amount)} on ${dstr(x.Next_Principal_Date)} | Maturity: ${dstr(x.Maturity_Date)}</div><div class="mut">${x.Notes||""}</div></div>`).join("");
-  if(CUR=="Insurance")h=(DATA["Insurance"]||[]).filter(x=>(x.Policy_Name||"").toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.Policy_Name}</b> <span class="pill">${x.Status}</span><div class="mut">${x.Company} | ${x.Policy_Type} | Owner: ${x.Owner} | Policy No: ${x.Policy_Number}</div><div>Sum Assured ${fmt(x.Sum_Assured)} | Premium ${fmt(x.Premium_Amount)} | ${x.Payment_Mode}</div><div class="mut">Next Due: ${dstr(x.Next_Due_Date)} | Maturity: ${dstr(x.Maturity_Date)} | Fund Value: ${fmt(x.Fund_Value)} | ${x.Notes||""}</div></div>`).join("");
-  document.getElementById("list").innerHTML=h||"<div class='item'>કંઈ મળ્યું નથી</div>";
-}
-document.getElementById("search").addEventListener("input",render);
-init();
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxiKKhWLdvMn4x1a78Eq2YW9NFb0skTR9uLnNDyGdznXYKhAqmMEoLzJFCsTm9S2Phf/exec";
+const SHEET_ID = "1XtGeM-KI3Q6h_ctI1Qto0kdnWs1V3KF0i";
+const TABS = [{k:"MF",sheet:"MF",key:"Scheme_Name"},{k:"Stocks",sheet:"Stocks",key:"Stock_Name"},{k:"FD",sheet:"FD",key:"Bank_Name"},{k:"NCD",sheet:"NCD",key:"Issuer"},{k:"Policy",sheet:"Insurance",key:"Policy_Name"},{k:"Reminders",sheet:"ALL",key:""}];
+let cur="MF", DATA={};
+const gurl=s=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(s)}`;
+function csv(t){let rows=[],r=[""],q=false;for(let c of t){if(c=='"'){q=!q;r[r.length-1]+=c}else if(c=="\n"&&!q){rows.push(r);r=[""]}else if(c==","&&!q){r.push("")}else r[r.length-1]+=c}rows.push(r);let h=rows[0].map(x=>x.replace(/"/g,"").trim());return rows.slice(1).filter(x=>x.join("").trim()).map(x=>{let o={};h.forEach((k,i)=>o[k]=(x[i]||"").replace(/^"|"$/g,""));return o})}
+function fmt(n){if(n==null)return "₹0";let s=String(n).replace(/[^0-9.\-]/g,"");let v=parseFloat(s);if(!v)return "₹0";return "₹"+Math.round(v).toLocaleString("en-IN")}
+function num(n){let v=parseFloat(String(n||"").replace(/[^0-9.\-]/g,""));return isNaN(v)?0:v}
+async function load(){for(let t of TABS){if(t.k=="Reminders")continue;try{let r=await fetch(gurl(t.sheet));let tx=await r.text();DATA[t.k]=csv(tx);}catch(e){DATA[t.k]=[]}}renderTabs();render();}
+function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(t=>`<button class="${t.k==cur?'on':''}" onclick="cur='${t.k}';render()">${t.k}</button>`).join("")}
+function getRem(){let out=[];let today=new Date();today.setHours(0,0,0,0);let check=(arr,dk,nk,ak,typ)=>{(arr||[]).forEach(x=>{let d=new Date(x[dk]);if(isNaN(d))return;d.setHours(0,0,0,0);let diff=Math.ceil((d-today)/86400000);if(diff>=-1&&diff<=15)out.push({diff,date:x[dk],name:x[nk]||"-",amt:fmt(x[ak]),typ})})};check(DATA.FD,"Maturity_Date","Bank_Name","Maturity_Amount","FD");check(DATA.NCD,"Maturity_Date","Issuer","Maturity_Amount","NCD");check(DATA.Policy,"Next_Premium_Date","Policy_Name","Premium_Amount","Policy");return out.sort((a,b)=>a.diff-b.diff)}
+function render(){renderTabs();let net=0;["MF","Stocks","FD","NCD","Policy"].forEach(k=>{(DATA[k]||[]).forEach(x=>{net+=num(x.Current_Value||x.Maturity_Amount||x.Invested_Amount||x.Premium_Amount||x.Sum_Assured||0)})});document.getElementById("net").innerText=fmt(net);document.getElementById("totLine").innerText=`MF ${(DATA.MF||[]).length} • Stocks ${(DATA.Stocks||[]).length} • FD ${(DATA.FD||[]).length} • NCD ${(DATA.NCD||[]).length} • Policy ${(DATA.Policy||[]).length}`;let rems=getRem();document.getElementById("remC").innerText=rems.length;document.getElementById("remBox").innerHTML=rems.length?`<div class="card" style="border-color:#D4AF37"><b>⏰ Reminders - 15 દિવસની અંદર</b>${rems.map(r=>`<div class="row" style="padding:6px 0;border-bottom:1px solid #eee"><span>${r.typ} - ${r.name}<br><span class="muted">${r.date}</span></span><b>${r.amt} • ${r.diff==0?'આજે':r.diff<0?'ગઈ કાલે':r.diff+' દિવસ બાકી'}</b></div>`).join("")}</div>`:"";if(cur=="Reminders"){document.getElementById("list").innerHTML=rems.length?rems.map(r=>`<div class="card"><b>${r.typ} - ${r.name}</b><div class="muted">${r.date} • ${r.amt}</div></div>`).join(""):"<div class='card'>કોઈ Reminder નથી</div>";return}let arr=DATA[cur]||[];let cfg=TABS.find(t=>t.k==cur);document.getElementById("list").innerHTML=arr.length?arr.map((x,i)=>{let title=x[cfg.key]||"Entry "+(i+1);let amt=x.Current_Value||x.Maturity_Amount||x.Invested_Amount||x.Premium_Amount||x.Sum_Assured||"";let sub=Object.keys(x).map(k=>`<div>${k}: <b>${x[k]}</b></div>`).join("");return `<div class="card"><div class="row"><b>${title}</b><b>${fmt(amt)}</b></div><div class="grid" style="margin-top:8px">${sub}</div><div class="row" style="margin-top:8px"><button class="small" onclick="doEdit('${cur}',${i})">✏️ Edit</button><button class="small del" onclick="doDel('${cur}',${i})">🗑️ Delete</button></div></div>`}).join(""):"<div class='card'>કોઈ એન્ટ્રી નથી. + ADD થી ઉમેરો.</div>"}
+function openAdd(){let keys=Object.keys(DATA[cur][0]||{});if(cur=="Reminders"){alert("Reminder માટે FD/NCD/Policy માં ADD કરો");return}if(!keys.length){alert("પહેલા Sheet માં એક એન્ટ્રી હોવી જોઈએ");return}let vals=keys.map(k=>`<label class="muted">${k}</label><input id="f_${k}" placeholder="${k}">`).join("");document.getElementById("list").innerHTML=`<div class="card"><h3>+ ADD - ${cur}</h3>${vals}<button class="btn" onclick="saveAdd()">Sheet માં Save કરો</button></div>`+document.getElementById("list").innerHTML;window.scrollTo(0,0)}
+async function saveAdd(){let keys=Object.keys(DATA[cur][0]||{});let row=keys.map(k=>document.getElementById("f_"+k).value);await fetch(WEBAPP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({sheet:TABS.find(t=>t.k==cur).sheet,action:"add",row})});alert("Sheet માં આવી ગયું!");setTimeout(()=>location.reload(),1500)}
+async function doDel(tab,i){if(!confirm("Delete કરવું છે? Sheet માંથી પણ ડીલીટ થશે."))return;let cfg=TABS.find(t=>t.k==tab);let key=DATA[tab][i][cfg.key];await fetch(WEBAPP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({sheet:cfg.sheet,action:"delete",key})});alert("Delete થઈ ગયું!");setTimeout(()=>location.reload(),1200)}
+async function doEdit(tab,i){let x=DATA[tab][i];let cfg=TABS.find(t=>t.k==tab);let keys=Object.keys(x);let newVals={};for(let k of keys){let v=prompt(k+" - નવી વેલ્યુ (જૂની: "+x[k]+")",x[k]);if(v==null)return;newVals[k]=v}if(!confirm("આ ફેરફાર Sheet માં Save કરવો છે?"))return;await fetch(WEBAPP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({sheet:cfg.sheet,action:"delete",key:x[cfg.key]})});await new Promise(r=>setTimeout(r,800));await fetch(WEBAPP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({sheet:cfg.sheet,action:"add",row:keys.map(k=>newVals[k])})});alert("Edit થઈ ગયું!");setTimeout(()=>location.reload(),1200)}
+load();
 </script></body></html>
