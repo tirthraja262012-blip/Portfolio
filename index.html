@@ -6,7 +6,7 @@
 .kpi .card::before{content:"";position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0));pointer-events:none}
 .kpi .card > *{position:relative;z-index:1}
 @keyframes waterMove{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(250%) skewX(-20deg)}}
-.kpi .card::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);animation:waterMove 3s ease-in-out infinite;pointer-events:none}
+.kpi .card::after{content:"";position:absolute;top:0;bottom:0;width:60%;background:linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);animation:waterMove 2.2s ease-in-out infinite;pointer-events:none;z-index:2}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(180deg,#FFF8E7,#FFEFD0);color:#2B1A0A}
 header{background:linear-gradient(135deg,#2B0505,#4A0E0E,#6B1A1A);color:#D4AF37;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
 header:before{content:"✨ 👑 ✨";position:absolute;top:6px;left:0;right:0;font-size:13px;opacity:.8}
